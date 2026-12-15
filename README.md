@@ -122,4 +122,3 @@ What I studied, and what I made with it.
 - Every number in a README comes from a committed result file.
 - Failed predictions and noisy measurements go in the report, with the reason if I know it.
 - One issue, one branch, one pull request.
-

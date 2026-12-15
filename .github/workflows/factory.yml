@@ -19,7 +19,11 @@ jobs:
       - name: Path rules
         run: bash ci/check-paths.sh origin/main
       - name: Specification
-        run: bash ci/check-spec.sh
+        run: |
+          if [ -d docs/spec ]; then bash ci/check-spec.sh; else echo "No docs/spec: quick track, specification gate not applicable."; fi
+      - name: Quick-track size
+        run: |
+          if [ -d docs/spec ]; then echo "docs/spec exists: not a quick-track change, size gate not applicable."; else bash ci/check-quick.sh origin/main; fi
       - name: Unit tests and lint
         run: bash ci/test.sh
       - name: Acceptance tests
