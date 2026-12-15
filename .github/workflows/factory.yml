@@ -1,0 +1,26 @@
+name: factory
+on:
+  push:
+    branches: ["factory/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Path rules
+        run: bash ci/check-paths.sh origin/main
+      - name: Specification
+        run: bash ci/check-spec.sh
+      - name: Unit tests and lint
+        run: bash ci/test.sh
+      - name: Acceptance tests
+        run: bash ci/test-acceptance.sh
