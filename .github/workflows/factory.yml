@@ -1,0 +1,31 @@
+name: factory
+on:
+  push:
+    branches: ["factory/**"]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: false
+      - name: Path rules
+        run: bash ci/check-paths.sh origin/main
+      - name: Specification
+        run: |
+          if [ -d docs/spec ]; then bash ci/check-spec.sh; else echo "No docs/spec: quick track, specification gate not applicable."; fi
+      - name: Quick-track size
+        run: |
+          if [ -d docs/spec ]; then echo "docs/spec exists: not a quick-track change, size gate not applicable."; else bash ci/check-quick.sh origin/main; fi
+      - name: Unit tests and lint
+        run: bash ci/test.sh
+      - name: Acceptance tests
+        run: bash ci/test-acceptance.sh

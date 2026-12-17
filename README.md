@@ -93,7 +93,7 @@ What I studied, and what I made with it.
 |---|---|---|
 | Nov 2026 | 3D vision, reinforcement learning, performance modelling | The four newest studies above |
 | 2026 | Earth observation and spatial statistics, self-taught | The crop-map study, including recovering coordinates for a dataset published without them |
-| 2026 | MSc, Liverpool John Moores University | Dissertation on reinforcement learning and Bayesian optimisation for HPC workload scheduling: 12.3% less energy than first-come-first-served |
+| 2026 | MSc in Computing and Information Systems, Liverpool John Moores University | Dissertation: AI-Driven Workload and Energy Optimization for Exascale Scientific Computing |
 | 2026 | Udacity Nanodegree, Machine Learning Model Optimization | [UdaciMed](https://github.com/AmosBunde/UdaciMed): a chest X-ray classifier with 87% fewer parameters, CPU latency from 33 ms to 0.5 ms, sensitivity held at 98.2% |
 | 2026 | Udacity Nanodegree, Responsible AI | A gender-bias audit of a fine-tuned language model, and its repair |
 | 2026 | Stanford University, Agentic AI; BlueDot Impact, Technical AI Safety | Shaped the reward-gaming and evaluation-monitoring studies |
