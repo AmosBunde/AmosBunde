@@ -51,6 +51,19 @@ I keep these in the reports, because a write-up with no failed predictions usual
 - Agents that learned to game graders went straight for an unfamiliar object in 88% of episodes but succeeded in gaming with it only 20% of the time. Does the habit survive when honest work is also rewarded during training?
 - A simulator calibrated on a busy machine was biased one way and on a quiet machine the other. How should a performance model carry the state of the machine it was calibrated on?
 
+## Technical skills
+
+| Area | Skills |
+|---|---|
+| **Evaluation engineering** | Gold sets and task suites, judge-free graders, LLM judges checked against human marks, CI release gates, sequential regression detection across checkpoints, eval-health checks, defect injection; Inspect AI, lm-evaluation-harness, Langfuse |
+| **Statistics for evals** | Confidence and rank intervals, cluster bootstrap, paired exact tests, correction across repeated checks, recall at a fixed false-positive rate, item quality and label audits |
+| **Models, RL and agents** | PyTorch, Hugging Face Transformers, PPO, CLIP, SigLIP and CLAP; open-weight models on vLLM and llama.cpp; LoRA fine-tuning with decontamination; LangGraph agents with tool allowlists and step budgets |
+| **Retrieval** | Hybrid BM25 plus dense search, rank fusion, cross-encoder reranking, filtered vector search; pgvector, Qdrant, FAISS, LanceDB, Elasticsearch |
+| **Performance** | Inference optimisation (KV caching, INT8 and INT4 quantisation, pruning), latency profiling and p95/p99 budgets, runtime prediction from operator traces; MPI, OpenMP, CUDA |
+| **Data platforms** | Kafka, Spark Structured Streaming, Flink, Airflow, dbt, change data capture; Databricks, Delta Lake, Iceberg, PostgreSQL and PostGIS, ClickHouse, BigQuery, Redshift |
+| **Infrastructure** | Terraform, Kubernetes, k3s, Helm, Docker, GitHub Actions; AWS, Azure, Google Cloud; Prometheus, Grafana, OpenTelemetry |
+| **Languages** | Python, SQL, Bash, C++, TypeScript |
+
 ## Background
 
 <details>
@@ -109,5 +122,3 @@ What I studied, and what I made with it.
 - Every number in a README comes from a committed result file.
 - Failed predictions and noisy measurements go in the report, with the reason if I know it.
 - One issue, one branch, one pull request.
-
-**Tools I use most:** Python, PyTorch, SQL, PostgreSQL and PostGIS, Kafka, Spark, Airflow, Kubernetes, Terraform, on Azure, AWS and Google Cloud.
