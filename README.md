@@ -1,7 +1,11 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" alt="Amos Bunde. How wrong is a test set that sits next to its training data?" width="100%">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
+    <img src="assets/terminal-light.svg" alt="Terminal window. $ whoami: Amos Bunde. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya. focus: evaluation and measurement, with plans written before experiments. links: iam-amos.io, linkedin.com/in/amos-bunde, orcid.org/0009-0003-3419-5715. $ cat mission.txt: How wrong is a test set that sits next to its training data? Place every test item at its distance from the training data, then draw the curve. $ ls ./studies/: crop-maps, novel-view-3d, reward-gaming, eval-monitor, runtime-simulator, regenerated-benchmark, honest-abstention." width="720">
+  </picture>
+</p>
+
+## `$ cat held-out-distance.md`
 
 A model is usually scored on test data that sits next to its training data: neighbouring fields, neighbouring camera positions, workloads of the same size. Deployment asks for something further away. I went back to the per-item results of three of my studies, placed every test item at its actual distance from the training data, and drew the curve.
 
@@ -20,7 +24,7 @@ A model is usually scored on test data that sits next to its training data: neig
 
 I am Head of Data and AI at Inkomoko in Nairobi, with twelve years in data, machine learning and platform engineering. [Portfolio](https://iam-amos.io) | [LinkedIn](https://www.linkedin.com/in/amos-bunde) | [ORCID](https://orcid.org/0009-0003-3419-5715)
 
-## The studies
+## `$ ls ./studies`
 
 Each is small and complete: a plan written before the experiments ran, tests, committed result files, and a `REPORT.md` that says which predictions failed.
 
@@ -29,12 +33,12 @@ Each is small and complete: a plan written before the experiments ran, tests, co
 | [How much does a random split overstate crop-map accuracy?](https://github.com/AmosBunde/crop-map-spatial-validation) | Macro-F1 fell from 0.29 to 0.21 when a whole image tile was held out instead of random fields (3,286 fields, Busia County, Kenya). [Interactive write-up](https://iam-amos.io/work/crop-map-spatial-validation/). | PyTorch, PostGIS, rasterio |
 | [Does the usual held-out-view test flatter a 3D reconstruction?](https://github.com/AmosBunde/Novel-View_3D-reconstruction-evaluation) | Holding out a whole patch of viewing directions cost 1.9 dB of PSNR, while depth error rose only 3%. Radiance field and structure from motion written from scratch. | PyTorch, OpenCV |
 | [If an agent learns to game one grader, does it game another?](https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments) | Agents trained to game three exploit types gamed an unseen fourth in 20% of episodes. Agents trained without exploits never did. | PyTorch, PPO from scratch |
-| [Real regression, or a broken measurement?](https://github.com/AmosBunde/Eval-Fleet_training-run-monitor) | A monitor for evaluations during training caught all 11 regressions of 5 points or more, with false alerts on 3 of 18 clean runs against 17 of 18 for a simple drop rule. | PyTorch, SciPy |
+| Real regression, or a broken measurement? | A monitor for evaluations during training caught all 11 regressions of 5 points or more, with false alerts on 3 of 18 clean runs against 17 of 18 for a simple drop rule. | PyTorch, SciPy |
 | [Can you predict a model's runtime without running it?](https://github.com/AmosBunde/Tensor-Workload_runtime-simulator) | A trace-driven simulator held about 20% error on workloads larger than any it was fitted on, where gradient boosting rose to 50%. Timing noise was high (30% repeat error) and is reported. | PyTorch, CPU only |
 | [Can a regenerated benchmark still rank models?](https://github.com/AmosBunde/Procedural-Multimodal_benchmark-reliability-suite) | Nine open image-text and audio-text models on a benchmark generated from a seed. Regenerated test sets behaved like fresh samples, but 72 items per task fixed the top model only about half the time, and two of six image tasks could not rank any model. | PyTorch, open_clip |
 | [Does standard accuracy punish honest abstention?](https://github.com/AmosBunde/grounding-conditional-eval) | One retrieval fix read as a 4.5-point regression under standard accuracy and an 8.5-point gain under GC-Accuracy. Technical report and open benchmark. | Python |
 
-### Predictions I got wrong
+### `$ cat predictions-i-got-wrong.md`
 
 I keep these in the reports, because a write-up with no failed predictions usually means the predictions were written afterwards.
 
@@ -43,7 +47,7 @@ I keep these in the reports, because a write-up with no failed predictions usual
 - I expected paired item-level tests to detect regressions earlier than unpaired ones. They did not, at matched false-alarm rates.
 - I expected a simulator calibrated only on microbenchmarks to beat a regressor on an unseen thread count. It lost.
 
-## Open questions
+## `$ cat open-questions.md`
 
 - Can a model be both structured and competitive beside its training data? The growth-curve forest kept a flat curve by discarding local signal; the harder goal is to keep the curve flat without the loss.
 - Does the near-training part of an error-against-distance curve predict the far part, so the gap can be estimated before far data exists?
@@ -51,7 +55,7 @@ I keep these in the reports, because a write-up with no failed predictions usual
 - Agents that learned to game graders went straight for an unfamiliar object in 88% of episodes but succeeded in gaming with it only 20% of the time. Does the habit survive when honest work is also rewarded during training?
 - A simulator calibrated on a busy machine was biased one way and on a quiet machine the other. How should a performance model carry the state of the machine it was calibrated on?
 
-## Technical skills
+## `$ cat technical-skills.md`
 
 | Area | Skills |
 |---|---|
@@ -64,7 +68,7 @@ I keep these in the reports, because a write-up with no failed predictions usual
 | **Infrastructure** | Terraform, Kubernetes, k3s, Helm, Docker, GitHub Actions; AWS, Azure, Google Cloud; Prometheus, Grafana, OpenTelemetry |
 | **Languages** | Python, SQL, Bash, C++, TypeScript |
 
-## Background
+## `$ ls ./background`
 
 <details>
 <summary><b>Production systems I have led</b></summary>
@@ -116,7 +120,7 @@ What I studied, and what I made with it.
 
 </details>
 
-## How I work
+## `$ cat how-i-work.md`
 
 - The plan, the splits and the metrics are written down before the full run.
 - Every number in a README comes from a committed result file.
