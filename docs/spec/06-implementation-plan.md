@@ -1,8 +1,10 @@
 # 06 Implementation plan
 
-Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue (#13), one branch (`13-terminal-profile`), one pull request.
+Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume.
 
-## Tasks
+Criteria named in T-1 to T-31 are AC-1 to AC-27 as they stood when those tasks were written. All of them are withdrawn (`01-prd.md`, "Withdrawn criteria"); the tasks are kept as a record. The sections for T-32 onward use AC-30 to AC-56; AC-39 was withdrawn on 2026-12-23 (PRD decision D-35).
+
+## Tasks for issue #13
 
 | # | Task | Paths | Prefix | Satisfies | Status |
 |---|---|---|---|---|---|
@@ -24,7 +26,7 @@ Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, th
 
 T-5 to T-10 may be one `[impl]` commit or several; T-5 and T-6 come before T-7 so that the README never points to a missing image, and T-10 comes after T-5 because the motif coordinates are read from the old banner.
 
-## Coverage
+## Coverage for issue #13
 
 | Criterion | Tasks |
 |---|---|
@@ -50,9 +52,159 @@ T-5 to T-10 may be one `[impl]` commit or several; T-5 and T-6 come before T-7 s
 | AC-20 | T-13 |
 | AC-21 | T-12 |
 
-## Done when
+## Done when, for issue #13
 
 - `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
 - The Checks workflow is green on the pull request.
 - The pull request carries the four screenshots and the five-second note for AC-19 to AC-21.
 - The diff against `main` touches only `README.md`, `assets/`, `tests/acceptance/` and `docs/spec/`, plus `ci/` and `.github/` from the `[init]` commit `5742c30`, which the owner accepted as part of this pull request on 2026-12-23.
+
+## Tasks for issue #15, first direction (withdrawn)
+
+Appended on 2026-12-23 and withdrawn the same day by the owner (decision D-20 of `01-prd.md`). Decisions D-1 to D-13 named below were those of commit `d79fac6` and no longer apply.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-16 | Amend the six specification documents for #15: criteria AC-1, AC-3, AC-4, AC-6 to AC-11 and AC-13 to AC-21 amended, AC-2, AC-5 and AC-12 unchanged, AC-22 to AC-27 added, decisions D-1 to D-13 recorded. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. List the changed sections in a comment on issue #15. | `docs/spec/` | `[spec]` | none directly: defines AC-1 to AC-27 as they now stand | done in `d79fac6`; superseded by T-32 |
+| T-17 | Update the constants copied from the PRD: the 22 header lines (Appendix A), the 28 link targets (Appendix E), the four commands (Appendix F), the first-screen block (Appendix G), the eight headings and ten summaries (the last appendix of the PRD as it stood at commit `d79fac6`), the header and button file names. Remove the baseline constants and the heading-edit table. | `tests/acceptance/_spec.py` | `[test]` | AC-4, AC-6, AC-13, AC-23, AC-25, AC-26 | withdrawn on 2026-12-23, not started |
+| T-18 | Remove the line-pin test, its helper and the fixture folder. Add the check that `tests/acceptance/fixtures/` does not exist. | `tests/acceptance/test_readme.py`, `tests/acceptance/_support.py`, `tests/acceptance/fixtures/` | `[test]` | AC-3 | withdrawn on 2026-12-23, not started |
+| T-19 | Amend the README tests: header block with the new file names and `width="400"`; eight headings, none inside `<details>`; 28 link targets; private repository across the ten SVG files; six `<picture>` elements; `code` allowed; old images absent and exactly ten files in `assets/`. | `tests/acceptance/test_readme.py` | `[test]` | AC-1, AC-2, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, AC-10 | withdrawn on 2026-12-23, not started |
+| T-20 | Add the README tests for the command bar block, the first-screen block and the collapsed sections, with helpers that return the line spans of `<details>` elements and the rows of a Markdown table. | `tests/acceptance/test_readme.py` or `tests/acceptance/test_command_bar.py`, `tests/acceptance/_support.py` | `[test]` | AC-23, AC-25, AC-26 | withdrawn on 2026-12-23, not started |
+| T-21 | Add the button-image tests, parametrised over the eight files: root, size, title, prohibitions, the one label, the one chip, colours by role, theme parity. | `tests/acceptance/test_command_bar.py` | `[test]` | AC-7, AC-24 | withdrawn on 2026-12-23, not started |
+| T-22 | Amend the header-image tests for the new files: view box 400 by 536; 22 lines; x within 16 to 384; opacity attributes only on carets; caret and cursor fill; style-sheet rules of AC-16 with the 5-second bound and `fill-opacity` allowed in `@keyframes`; 150 circles in the motif. | `tests/acceptance/test_header_svg.py` | `[test]` | AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18 | withdrawn on 2026-12-23, not started |
+| T-23 | Add the typed-command tests: `at-N` and `for-M` classes against their rules; 32 keys on the grid with rising delays; 37 carets on the grid that tile the time from 0 to the third output; three output groups and their members; the two `ps` prompts; the one cursor; the pace ranges. | `tests/acceptance/test_header_svg.py`, `tests/acceptance/_support.py` | `[test]` | AC-22 | withdrawn on 2026-12-23, not started |
+| T-24 | Run `ci/test-acceptance.sh` and confirm the tests collect, and fail only because the new images and the new README do not exist yet. | none | none | precondition for AC-1 to AC-18 and AC-22 to AC-26 | withdrawn on 2026-12-23, not started |
+| T-25 | Draw `assets/header-dark.svg` to `03-trd.md` Interface 4 and `05-design-brief.md` Surface 1: root, title, style sheet with the 38 delay rules and 5 duration rules, frame, title bar, motif copied from `assets/terminal-dark.svg` with the new transform, 22 lines at the given positions, 32 keys and 37 carets from the schedule tables, three output groups, cursor, dark palette. | `assets/header-dark.svg` | `[impl]` | AC-7, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-22 | withdrawn on 2026-12-23, not started |
+| T-26 | Produce `assets/header-light.svg` from T-25 by replacing each of the nine dark palette values with its light counterpart. Change nothing else. | `assets/header-light.svg` | `[impl]` | AC-7, AC-11, AC-12, AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-22 | withdrawn on 2026-12-23, not started |
+| T-27 | Write the eight button images to `03-trd.md` Interface 5: the dark `studies` file as given, then the other three words, then the four light files by replacing the four colour values. | `assets/cmd-*.svg` | `[impl]` | AC-7, AC-24 | withdrawn on 2026-12-23, not started |
+| T-28 | Edit `README.md` to `03-trd.md` Interfaces 1 to 3: new header block; command bar block; introduction line moved up; heading and list of three studies; the six sections wrapped in `<details>` with the summaries of the last appendix of the PRD as it stood at commit `d79fac6`; the opening paragraph split; the two lead-ins moved into their summaries. Move text by cutting and pasting, and confirm with `git diff --word-diff` that no word of prose was added or removed other than the heading, the list and the three bold summaries. | `README.md` | `[impl]` | AC-1, AC-2, AC-3, AC-4, AC-5, AC-6, AC-8, AC-9, AC-23, AC-25, AC-26 | withdrawn on 2026-12-23, not started |
+| T-29 | Delete `assets/terminal-dark.svg` and `assets/terminal-light.svg`. | `assets/` | `[impl]` | AC-10 | withdrawn on 2026-12-23, not started |
+| T-30 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-1 to AC-18, AC-22 to AC-26 | withdrawn on 2026-12-23, not started |
+| T-31 | Push the branch and open its page on GitHub. Take the three screenshots (light desktop, dark desktop, 360 px) and measure the header width at 360 px. Watch the typing with motion on in a Chromium browser and in Firefox, and in Safari if one is at hand, and time its end; reload with the reduced-motion setting of the operating system or the browser on (not DevTools media emulation) and take one screenshot. Check the eight headings. Follow the four buttons, by pointer and by keyboard, and open and close the ten sections. Attach the evidence to the pull request. If a line overruns, the pace reads badly or a caret remains at rest, correct both header files alike within AC-11 to AC-18 and AC-22 and repeat T-30 and this task. | pull request, and `assets/header-*.svg` if a correction is needed | none, or `[impl]` for a correction | AC-19, AC-20, AC-21, AC-27 | withdrawn on 2026-12-23, not started |
+
+T-17 to T-23 may be one `[test]` commit or several, and T-25 to T-29 one `[impl]` commit or several. T-25 to T-27 come before T-28 so that the README never points to a missing image, and T-29 comes after T-25 and T-28 because the motif coordinates are read from the old header and the old README points to the old files.
+
+## Coverage for issue #15, first direction (withdrawn)
+
+| Criterion | Tasks |
+|---|---|
+| AC-1 | T-19, T-28 |
+| AC-2 | T-19, T-28 |
+| AC-3 | T-18, T-28 |
+| AC-4 | T-17, T-19, T-28 |
+| AC-5 | T-19, T-28 |
+| AC-6 | T-17, T-19, T-28 |
+| AC-7 | T-19, T-21, T-25, T-26, T-27 |
+| AC-8 | T-19, T-28 |
+| AC-9 | T-19, T-28 |
+| AC-10 | T-19, T-29 |
+| AC-11 | T-22, T-25, T-26 |
+| AC-12 | T-22, T-25, T-26 |
+| AC-13 | T-17, T-22, T-25, T-26 |
+| AC-14 | T-22, T-25, T-26 |
+| AC-15 | T-22, T-25, T-26 |
+| AC-16 | T-22, T-25, T-26 |
+| AC-17 | T-22, T-25, T-26 |
+| AC-18 | T-22, T-26 |
+| AC-19 | T-31 |
+| AC-20 | T-31 |
+| AC-21 | T-31 |
+| AC-22 | T-23, T-25, T-26 |
+| AC-23 | T-17, T-20, T-28 |
+| AC-24 | T-21, T-27 |
+| AC-25 | T-17, T-20, T-28 |
+| AC-26 | T-17, T-20, T-28 |
+| AC-27 | T-31 |
+
+## Done when, for issue #15, first direction (withdrawn)
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- The Checks workflow is green on the pull request.
+- The pull request carries the three screenshots with the measured header width, the reduced-motion screenshot, the timing note or recording with the list of browsers, and the note on the four buttons and ten sections, for AC-19, AC-20, AC-21 and AC-27.
+- The diff against `main` touches only `README.md`, `assets/`, `tests/acceptance/` and `docs/spec/`. Nothing under `.github/` or `ci/` changes.
+- The owner has seen decisions D-1 to D-13 and has either accepted them or had them changed through this specification.
+
+## Tasks for issue #15: the README rebuilt from the resume
+
+Appended on 2026-12-23. Decisions D-20 to D-34 are in `01-prd.md`.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-32 | Rewrite the specification for the owner's direction of 2026-12-23: the README rebuilt from the resume. Withdraw AC-1 to AC-27, define AC-30 to AC-56, record decisions D-20 to D-34 and the fact inventory. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. List the changed sections in a comment on issue #15. | `docs/spec/` | `[spec]` | none directly: defines AC-30 to AC-56 | done in the commit that adds this row |
+| T-33 | Obtain the owner's answer on the decisions marked "to confirm": D-23 (the two resume passages left out), D-24 (removed content and the analysis folder) and D-31 (sections and order). If an answer changes the text of the page, amend PRD Appendices E to G first. | issue #15 | none | precondition for AC-34, AC-35, AC-40 | done on 2026-12-23: the owner approved the specification with one change (D-35), made in T-47 |
+| T-34 | Replace the constants module: the 20 header lines (Appendix A), the alt text (B), the link bar table (C), the six headings and seven role openings (D), the 101 fact strings (E), the eleven link targets (F), the strings of AC-40, the two private repository names, the two palettes and the ten image paths. Remove every constant of AC-1 to AC-18. | `tests/acceptance/_spec.py` | `[test]` | AC-31 to AC-37, AC-40, AC-44, AC-47, AC-49 | done in `7de2ac4` |
+| T-35 | Delete the fixture folder and the helpers that read it. Add helpers that split the README at heading lines, list its link targets, tokenise its HTML tags, strip tags and link targets, and read the text nodes of an SVG. | `tests/acceptance/fixtures/`, `tests/acceptance/_support.py` | `[test]` | AC-34, AC-35, AC-36, AC-38, AC-42, AC-43 | done in `7de2ac4` |
+| T-36 | Write the README structure tests: header block, alt text, link bar block, six headings, and the counts per section. | `tests/acceptance/test_readme.py` | `[test]` | AC-30, AC-31, AC-32, AC-33, AC-34 | done in `7de2ac4` |
+| T-37 | Write the README content tests: fact inventory with the number check, exact link set, private repository names, the email and telephone patterns, the removed strings, images, allowed HTML, and the contents of `assets/`. Those that also cover images are parametrised over the ten image files. | `tests/acceptance/test_readme.py` | `[test]` | AC-35, AC-36, AC-37, AC-38, AC-40, AC-41, AC-42, AC-43 | done in `7de2ac4` |
+| T-38 | Write the button-image tests, parametrised over the eight files: root and view box by name, size, title, prohibitions, the one label, the one chip, colours by role, theme parity. | `tests/acceptance/test_buttons_svg.py` | `[test]` | AC-44 | done in `7de2ac4` |
+| T-39 | Write the header-image tests, parametrised over both files: view box 400 by 486 and size; prohibitions; the 20 lines and their length; type and positions; colours and contrast; the style-sheet rules with the 5-second bound; title; theme parity. | `tests/acceptance/test_header_svg.py` | `[test]` | AC-45, AC-46, AC-47, AC-48, AC-49, AC-50, AC-51, AC-52 | done in `7de2ac4` |
+| T-40 | Write the typed-command tests: `at-N` and `for-M` classes against their rules; 20 keys on the grid with rising delays; 23 carets on the grid that tile the time from 0 to the second output; two output groups and their members; the one `ps` prompt; the one cursor; the pace ranges. | `tests/acceptance/test_header_svg.py`, `tests/acceptance/_support.py` | `[test]` | AC-53 | done in `7de2ac4` |
+| T-41 | Run `ci/test-acceptance.sh` and confirm the tests collect, and fail only because the new images and the new README do not exist yet. | none | none | precondition for AC-30 to AC-53 other than AC-39 | done on 2026-12-23 at `7de2ac4`: 130 tests failed and 4 passed, the 4 being guards the earlier page already met; recorded in a comment on issue #15 |
+| T-42 | Draw `assets/header-dark.svg` to `03-trd.md` Interface 4 and `05-design-brief.md` Surface 1: root, title, style sheet with the 24 delay rules and 5 duration rules, frame, title bar, window dots, 20 lines at the given positions, 20 keys and 23 carets from the schedule tables, two output groups, cursor, dark palette. Produce `assets/header-light.svg` from it by replacing each of the seven dark palette values with its light counterpart and changing nothing else. | `assets/header-dark.svg`, `assets/header-light.svg` | `[impl]` | AC-37, AC-38, AC-45, AC-46, AC-47, AC-48, AC-49, AC-50, AC-51, AC-52, AC-53 | done in `edf8d93` |
+| T-43 | Write the eight button images to `03-trd.md` Interface 5: the dark `resume` file as given, then the other three names with their widths, then the four light files by replacing the four colour values. | `assets/btn-*.svg` | `[impl]` | AC-37, AC-38, AC-44 | done in `edf8d93` |
+| T-44 | Replace `README.md` with the text of PRD Appendix G, byte for byte, and delete `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Confirm with a comparison against the appendix that no character differs, the en dashes, middle dots and the diaeresis included. | `README.md`, `assets/` | `[impl]` | AC-30, AC-31, AC-32, AC-33, AC-34, AC-35, AC-36, AC-37, AC-38, AC-40, AC-41, AC-42, AC-43 | done in `edf8d93` |
+| T-45 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39 | done on 2026-12-23 at `edf8d93`: 134 acceptance tests passed and the other three scripts exit 0; recorded in the description of pull request #16 |
+| T-46 | Push the branch and open its page on GitHub. Take the three screenshots (light desktop, dark desktop, 360 px) and measure the header width at 360 px. Watch the typing with motion on in a Chromium browser and in Firefox, and in Safari if one is at hand, and time its end; reload with the reduced-motion setting of the browser or the operating system on (not DevTools media emulation) and take one screenshot. Signed out, follow the four buttons, the six study links and the writing link, tab through the buttons, and open and close the two folded blocks. Record all of it in pull request #16. If a line overruns the window or the pace reads badly, correct both header files alike within AC-45 to AC-53 and repeat T-45 and this task. | pull request #16; `assets/header-*.svg` if a correction is needed | none, or `[impl]` | AC-54, AC-55, AC-56 | done on 2026-12-23, except Firefox and Safari, which were not available (T-50). Evidence: the comment of 2026-12-23 on pull request #16 (https://github.com/AmosBunde/AmosBunde/pull/16#issuecomment-8002105934), from a headless Chromium browser, signed out. AC-54: the dark and the light header each served in its theme at 1280 px and shown 400 px wide; at 360 px the header is 294 px wide (type about 10.3 px), the page is 360 px wide with no sideways scroll, and the buttons wrap two and two; the six headings render as headings in monospace and none as mathematics. AC-55: the typing plays in order and the picture is still from about 3.35 s; with the browser's reduced-motion setting the complete header shows from the first frame. AC-56: the six study repositories, the resume file, `iam-amos.io` and its writing page answer with status 200; the ORCID record loads in a browser; the four buttons are reached with Tab in order; both folded blocks open and close. The LinkedIn target shows "Profile Not Found" to a signed-out visitor: an open finding (PRD A-32, T-51). No correction to the header files was needed. |
+
+T-34 to T-40 may be one `[test]` commit or several, and T-42 to T-44 one `[impl]` commit or several. T-42 and T-43 come before T-44 so that the README never points to a missing image. T-33 comes before T-34 so that the tests are written against text the owner has accepted.
+
+## Coverage for issue #15: the README rebuilt from the resume
+
+| Criterion | Tasks |
+|---|---|
+| AC-30 | T-36, T-44 |
+| AC-31 | T-34, T-36, T-44 |
+| AC-32 | T-34, T-36, T-44 |
+| AC-33 | T-34, T-36, T-44 |
+| AC-34 | T-33, T-35, T-36, T-44 |
+| AC-35 | T-33, T-34, T-37, T-44 |
+| AC-36 | T-34, T-37, T-44 |
+| AC-37 | T-37, T-42, T-43, T-44 |
+| AC-38 | T-37, T-42, T-43, T-44 |
+| AC-39 | none: withdrawn on 2026-12-23 (PRD decision D-35) |
+| AC-40 | T-33, T-37, T-44 |
+| AC-41 | T-37, T-44 |
+| AC-42 | T-37, T-44 |
+| AC-43 | T-35, T-37, T-44 |
+| AC-44 | T-38, T-43 |
+| AC-45 | T-39, T-42 |
+| AC-46 | T-39, T-42 |
+| AC-47 | T-34, T-39, T-42 |
+| AC-48 | T-39, T-42 |
+| AC-49 | T-39, T-42 |
+| AC-50 | T-39, T-42 |
+| AC-51 | T-39, T-42 |
+| AC-52 | T-39, T-42 |
+| AC-53 | T-40, T-42 |
+| AC-54 | T-46 |
+| AC-55 | T-46, T-50 |
+| AC-56 | T-46, T-51 |
+
+## Done when, for issue #15: the README rebuilt from the resume
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- The Checks workflow is green on pull request #16.
+- The pull request carries the three screenshots with the measured header width, the reduced-motion screenshot, the timing note or recording with the list of browsers, and the note on the eleven link targets and the two folded blocks, for AC-54, AC-55 and AC-56.
+- The diff against `main` touches only `README.md`, `assets/`, `tests/acceptance/` and `docs/spec/`. Nothing under `.github/` or `ci/` changes.
+- The owner has approved the specification (PRD decision D-35, given on 2026-12-23) and the change he asked for is in the specification (T-47).
+
+## Tasks for issue #15: the owner's approval of 2026-12-23
+
+Appended on 2026-12-23. Decisions D-35 and D-36 are in `01-prd.md`. No task above changes its number.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-47 | Record the owner's approval and make the one change it carries: withdraw AC-39, delete PRD Appendix H, and remove every reference to either from the six documents (PRD scope, decisions and successor note; app flow F-8 and F-9; TRD test and security requirements; schema table of excluded values; design brief content notes; plan rows T-33, T-34, T-37, T-42, T-43, T-44 and the coverage table). Reword D-23 so that it names the two passages by where they are in the resume. Record D-35 (approval) and D-36 (squash merge). Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. List the changed sections in a comment on issue #15. | `docs/spec/` | `[spec]` | none directly: withdraws AC-39 | done in the commit that adds this row |
+| T-48 | Squash-merge pull request #16 once T-45 and T-46 are done and the Checks workflow is green. The owner does this, or asks for it; no one else merges. | pull request #16 | none | none: delivery (D-36) | open |
+
+## Tasks for issue #15: reconciliation with the delivered pull request
+
+Appended on 2026-12-23. No task above changes its number and no criterion changes its pass condition. Finding A-32 is in `01-prd.md`.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-49 | Reconcile the specification with what was delivered: mark T-34 to T-45 done and T-46 done except Firefox and Safari; give the delivered name of the button test file, `tests/acceptance/test_buttons_svg.py`, in `03-trd.md` and in T-38; record in the test requirements of `03-trd.md` what the automated tests do not constrain; record the open finding on the LinkedIn target (PRD A-32, app flow F-6, design brief Surface 2). Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. List the changed sections in a comment on issue #15. | `docs/spec/` | `[spec]` | none directly: a record of delivery | done in the commit that adds this row |
+| T-50 | Finish the part of T-46 that is open: on the GitHub page, watch the typing with motion on in Firefox, and in Safari if one is at hand, time its end, and add the browsers and the result to pull request #16. If the pace reads badly or a line overruns the window, correct both header files alike within AC-45 to AC-53 and repeat T-45. | pull request #16; `assets/header-*.svg` if a correction is needed | none, or `[impl]` | AC-55 | open |
+| T-51 | Obtain the owner's confirmation on the LinkedIn target (PRD A-32): either the profile's public visibility is off, or the address has changed. If he turns public visibility on, check again signed out and record the result in pull request #16. If the address has changed, amend PRD Appendices C, F and G and the places that repeat the address through a specification change first, then the tests' constants and `README.md`. Until he answers, the link stays as specified. | pull request #16; `docs/spec/` if the address changes | none, or `[spec]` | AC-56 | open |
+
+The evidence for AC-56 is complete for ten of the eleven targets. Whether T-48 waits for T-50 and T-51 is the owner's decision, since he alone merges (D-36).

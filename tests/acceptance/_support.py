@@ -1,12 +1,11 @@
 """Small readers used by the acceptance tests. Standard library only."""
 
-import hashlib
 import re
+from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
 SVG_NS = "http://www.w3.org/2000/svg"
 
 
@@ -18,11 +17,6 @@ def read_text(rel):
     path = ROOT / rel
     assert path.is_file(), f"{rel} does not exist"
     return path.read_text(encoding="utf-8")
-
-
-def git_blob_hash(data):
-    """The git blob id of a byte string, computed without calling git."""
-    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 # ---------------------------------------------------------------- README
@@ -146,6 +140,91 @@ def link_targets(text):
         if "href" in attrs:
             targets.add(attrs["href"])
     return targets
+
+
+class Node:
+    """An HTML element of a README fragment: name, attributes and children.
+
+    Children are Node objects and text strings, in source order.
+    """
+
+    def __init__(self, name, attrs):
+        self.name = name
+        self.attrs = attrs
+        self.children = []
+
+    def elements(self):
+        return [c for c in self.children if isinstance(c, Node)]
+
+    def stray_text(self):
+        """Text directly inside this element that is not white space."""
+        return "".join(c for c in self.children if isinstance(c, str)).strip()
+
+    def __repr__(self):
+        return f"<{self.name} {self.attrs}>"
+
+
+VOID_TAGS = {"img", "source", "br", "hr", "input", "meta", "link", "wbr"}
+
+
+class _FragmentParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("#fragment", {})
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, {k.lower(): (v if v is not None else "") for k, v in attrs})
+        self.stack[-1].children.append(node)
+        if tag not in VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        node = Node(tag, {k.lower(): (v if v is not None else "") for k, v in attrs})
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        if tag in VOID_TAGS:
+            return
+        assert len(self.stack) > 1 and self.stack[-1].name == tag, (
+            f"</{tag}> does not close the open element "
+            f"<{self.stack[-1].name}> in the README block"
+        )
+        self.stack.pop()
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+def parse_fragment(html):
+    """Parse an HTML fragment into a Node tree, failing on unbalanced tags."""
+    parser = _FragmentParser()
+    parser.feed(html)
+    parser.close()
+    assert len(parser.stack) == 1, (
+        f"unclosed element <{parser.stack[-1].name}> in the README block"
+    )
+    return parser.root
+
+
+def leading_element(text, start=0):
+    """The extent (start, end) of the HTML element that begins at text[start].
+
+    Fails the test if no element starts there or if it is never closed.
+    """
+    m = TAG_RE.match(text, start)
+    assert m and m.group(1) == "", (
+        f"expected an HTML element at offset {start}, found {text[start:start + 60]!r}"
+    )
+    name = m.group(2).lower()
+    depth = 0
+    for t in TAG_RE.finditer(text, start):
+        if t.group(2).lower() != name:
+            continue
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return start, t.end()
+    raise AssertionError(f"the <{name}> element at offset {start} is never closed")
 
 
 # ---------------------------------------------------------------- SVG
@@ -295,3 +374,121 @@ def relative_luminance(hex_colour):
 def contrast_ratio(a, b):
     la, lb = sorted((relative_luminance(a), relative_luminance(b)), reverse=True)
     return (la + 0.05) / (lb + 0.05)
+
+
+# ---------------------------------------------------------------- SVG checks shared by header and buttons
+
+
+FORBIDDEN_ELEMENTS = {
+    "script", "foreignObject", "image", "iframe", "a", "use",
+    "animate", "animateTransform", "animateMotion", "set",
+}
+
+
+def svg_prohibitions(source, root):
+    """Every violation of AC-46 in one image, as a list of messages."""
+    problems = []
+    for e in root.iter():
+        if not isinstance(e.tag, str):
+            continue
+        if local(e.tag) in FORBIDDEN_ELEMENTS:
+            problems.append(f"forbidden element <{local(e.tag)}>")
+        for attr in e.attrib:
+            name = local(attr)
+            if name.lower().startswith("on"):
+                problems.append(f"event attribute {name} on <{local(e.tag)}>")
+            if name.lower() == "href":
+                problems.append(f"href attribute {attr} on <{local(e.tag)}>")
+    for m in re.finditer(r"url\(", source, re.I):
+        if not source[m.end():].lstrip().startswith("#"):
+            problems.append(f"external url( at offset {m.start()}")
+    for word in ("@import", "@font-face"):
+        if word in source.lower():
+            problems.append(f"{word} in the source")
+    declarations = re.findall(r"""xmlns\s*=\s*(["'])http://www\.w3\.org/2000/svg\1""", source)
+    if len(declarations) != 1:
+        problems.append(
+            f"expected one SVG namespace declaration, found {len(declarations)}"
+        )
+    rest = re.sub(r"""xmlns\s*=\s*(["'])http://www\.w3\.org/2000/svg\1""", "", source, count=1)
+    if "http" in rest.lower():
+        i = rest.lower().index("http")
+        problems.append(f"'http' outside the namespace declaration: {rest[i:i + 40]!r}")
+    return problems
+
+
+def classes(elem):
+    return elem.get("class", "").split()
+
+
+def has_class(elem, name):
+    return name in classes(elem)
+
+
+def style_attr_decls(elem):
+    """(property, value) pairs of an element's style attribute, if any."""
+    out = []
+    for part in elem.get("style", "").split(";"):
+        if ":" in part:
+            k, v = part.split(":", 1)
+            out.append((k.strip().lower(), v.strip()))
+    return out
+
+
+def paint_values(root):
+    """Every (element, property, value) for fill and stroke, from attributes
+    and style attributes alike."""
+    out = []
+    for e in root.iter():
+        if not isinstance(e.tag, str):
+            continue
+        for prop in ("fill", "stroke"):
+            if prop in e.attrib:
+                out.append((e, prop, e.get(prop).strip()))
+        for prop, value in style_attr_decls(e):
+            if prop in ("fill", "stroke"):
+                out.append((e, prop, value))
+    return out
+
+
+def effective_fill(elem, parents):
+    """The element's own fill attribute, or that of its nearest ancestor."""
+    for e in [elem] + ancestors(elem, parents):
+        if "fill" in e.attrib:
+            return e.get("fill").strip()
+    return None
+
+
+def text_pieces(text_elem):
+    """The character data of a <text> element as (owner element, string) pairs,
+    in reading order. A tspan owns its text; its tail belongs to its parent."""
+    out = []
+
+    def visit(elem):
+        if elem.text:
+            out.append((elem, elem.text))
+        for child in elem:
+            visit(child)
+            if child.tail:
+                out.append((elem, child.tail))
+
+    visit(text_elem)
+    return out
+
+
+def masked_sequence(root):
+    """The tree in document order with fill and stroke values masked."""
+    seq = []
+    for e in root.iter():
+        if not isinstance(e.tag, str):
+            continue
+        attrs = {
+            k: ("<paint>" if local(k) in ("fill", "stroke") else v)
+            for k, v in e.attrib.items()
+        }
+        seq.append((local(e.tag), sorted(attrs.items()), e.text, e.tail))
+    return seq
+
+
+def same_colour(a, b):
+    return a.strip().lower() == b.strip().lower()

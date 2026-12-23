@@ -1,132 +1,183 @@
 # 04 Data and file schema
 
-This change has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the same terms a data schema would use, so the tests and the implementation share one definition.
+This product has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the terms a data schema would use, so the tests and the implementation share one definition. It was rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20).
 
 ## Entities
 
 | Entity | Path | Kind | Owner of truth |
 |---|---|---|---|
-| Profile README | `README.md` | Markdown, UTF-8, LF | this repository |
-| Header image, dark | `assets/terminal-dark.svg` | SVG 1.1, UTF-8 | this repository |
-| Header image, light | `assets/terminal-light.svg` | SVG 1.1, UTF-8 | this repository |
-| Baseline fixture | `tests/acceptance/fixtures/readme-baseline.md` | byte copy of the baseline README | commit `21d3b47a75705e93dcdf5d3831fc3184ef2b1d7e` |
-| Distance figure, dark and light | `analysis/held-out-distance/docs/img/distance-dark.svg`, `distance-light.svg` | SVG | unchanged by this work |
+| Profile README | `README.md` | Markdown, UTF-8, LF | this repository; its facts come from the resume |
+| Header image, dark | `assets/header-dark.svg` | SVG 1.1, UTF-8 | this repository |
+| Header image, light | `assets/header-light.svg` | SVG 1.1, UTF-8 | this repository |
+| Button image, four names in two themes | `assets/btn-NAME-dark.svg`, `assets/btn-NAME-light.svg` for NAME in `resume`, `site`, `linkedin`, `orcid` | SVG 1.1, UTF-8 | this repository |
+| Resume | `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in `AmosBunde/resume` | PDF | that repository; referenced, never copied |
+| Study repositories | six public repositories under `github.com/AmosBunde` | repositories | referenced |
+| Site, LinkedIn profile, ORCID record | the addresses of PRD Appendix F | web pages | referenced |
 
-Removed entities: `assets/banner-dark.svg`, `assets/banner-light.svg`.
+Removed entities: `assets/terminal-dark.svg`, `assets/terminal-light.svg` and the fixture `tests/acceptance/fixtures/readme-baseline.md`. No longer referenced by the README, and left in place: `analysis/held-out-distance/` with its two figures.
 
 ## Profile README: fields
 
-The file is a sequence of blocks in a fixed order.
+The file is a sequence of blocks in a fixed order. Its full text is PRD Appendix G.
 
-| # | Block | Type | Source | Rule |
-|---|---|---|---|---|
-| 1 | Header | HTML `<p align="center">` holding `<picture>` | new | `03-trd.md`, Interface 1 |
-| 2 | Heading `$ cat held-out-distance.md` | level 2 | new (C-1) | exact text |
-| 3 | Opening paragraph | paragraph | baseline line 6 | unchanged |
-| 4 | Distance figure and caption | `<picture>`, `<sub>` | baseline lines 8 to 13 | unchanged |
-| 5 | Three paragraphs: finding, the test, what it means | paragraphs | baseline lines 15 to 19 | unchanged |
-| 6 | Introduction with Portfolio, LinkedIn, ORCID | paragraph | baseline line 21 | unchanged |
-| 7 | Heading `$ ls ./studies` | level 2 | baseline line 23 (C-2) | exact text |
-| 8 | Studies lead-in and table of seven rows | paragraph, table | baseline lines 25 to 35 | unchanged except row 4, first cell (C-8) |
-| 9 | Heading `$ cat predictions-i-got-wrong.md` | level 3 | baseline line 37 (C-3) | exact text |
-| 10 | Lead-in and four predictions | paragraph, list | baseline lines 39 to 44 | unchanged |
-| 11 | Heading `$ cat open-questions.md` | level 2 | baseline line 46 (C-4) | exact text |
-| 12 | Five open questions | list | baseline lines 48 to 52 | unchanged |
-| 13 | Heading `$ cat technical-skills.md` | level 2 | baseline line 54 (C-5) | exact text |
-| 14 | Skills table of eight rows | table | baseline lines 56 to 65 | unchanged |
-| 15 | Heading `$ ls ./background` | level 2 | baseline line 67 (C-6) | exact text |
-| 16 | Four `<details>` blocks: production systems, open source, writing, learning log | HTML and Markdown | baseline lines 69 to 117 | unchanged |
-| 17 | Heading `$ cat how-i-work.md` | level 2 | baseline line 119 (C-7) | exact text |
-| 18 | Four working rules | list | baseline lines 121 to 124 | unchanged |
+| # | Block | Type | Rule |
+|---|---|---|---|
+| 1 | Header | HTML `<p align="center">` holding one `<picture>` | `03-trd.md`, Interface 1; AC-30, AC-31 |
+| 2 | Link bar | HTML `<p align="center">` holding four `<a>`, each with one `<picture>` | `03-trd.md`, Interface 2; AC-32 |
+| 3 | Heading `$ cat summary.txt` | level 2 | exact text; AC-33 |
+| 4 | Summary | one paragraph | AC-34 |
+| 5 | Heading `$ ls ./research` | level 2 | exact text |
+| 6 | Studies | list of seven study records | AC-34 |
+| 7 | Heading `$ cat experience.log` | level 2 | exact text |
+| 8 | Roles | seven role records | AC-34 |
+| 9 | Heading `$ cat stack.txt` | level 2 | exact text |
+| 10 | Skills | table of four skill records | AC-34 |
+| 11 | Heading `$ ls ./writing` | level 2 | exact text |
+| 12 | Writing | list of three items | AC-34 |
+| 13 | Heading `$ cat education.txt` | level 2 | exact text |
+| 14 | Degrees | list of two items | AC-34 |
+| 15 | Languages | one line | exact text; AC-34 |
+| 16 | Executive and professional education | `<details>` with a list of six items | AC-34 |
+| 17 | Courses and certifications | `<details>` with a list of seven items | AC-34 |
 
 Constraints on the whole file:
 
 | Constraint | Value | Criterion |
 |---|---|---|
-| Heading lines | exactly 7, in the order above | AC-4 |
-| `<picture>` elements | exactly 2 | AC-8 |
-| Link targets | exactly the 25 of the PRD's Appendix E | AC-6 |
-| Allowed HTML tags | `p`, `picture`, `source`, `img`, `sub`, `a`, `details`, `summary`, `b` | AC-9 |
-| Final byte | one LF | AC-3 |
+| Heading lines | exactly 6, all level 2, none inside `<details>` | AC-33 |
+| `<picture>` elements | exactly 5 | AC-41 |
+| `<details>` elements | exactly 2, not nested, none open, both in the education section | AC-34 |
+| Link targets | exactly the 11 of PRD Appendix F | AC-36 |
+| Recorded facts | all 101 of PRD Appendix E; no number outside them | AC-35 |
+| Allowed HTML tags | `p`, `picture`, `source`, `img`, `a`, `details`, `summary`, `b` | AC-42 |
+| Excluded | private repository names, email addresses, telephone numbers, the strings of AC-40 | AC-37, AC-38, AC-40 |
+| Final byte | one LF | `03-trd.md`, Interface 3 |
+
+### Study record
+
+One list item of block 6.
+
+| Field | Type | Rule |
+|---|---|---|
+| Title | text in bold, ending with its own full stop or question mark | a string of PRD Appendix E |
+| Repository | URL, optional | present for studies 1, 2, 3, 4, 6 and 7 (targets 5 to 10 of Appendix F); absent for study 5 |
+| Findings | one to three sentences | words of the resume; every number is in Appendix E |
+
+### Role record
+
+One entry of block 8.
+
+| Field | Type | Rule |
+|---|---|---|
+| Opening | bold "Title, Organisation." then the dates and a full stop | one of the seven strings of PRD Appendix D, in order |
+| Place | text ending with a full stop | on the same line; absent for "Earlier" |
+| Note | sentence | only for the second role: the promotions and the reporting line |
+| Group labels | italic line | only for the second role: two labels |
+| Bullets | list items | 2, 7 (5 and 2 under the two labels), 1, 1, 1, 1, 0 |
+
+### Skill record
+
+One data row of block 10.
+
+| Field | Type | Rule |
+|---|---|---|
+| Area | bold text | `Experiments on AI systems`, `Statistics and design`, `Neuroscience and modelling`, `Computing`, in this order |
+| Skills | text | the resume's row, whole |
 
 ## Header image: fields
 
-One record per file. `theme` is `dark` or `light`.
+Both files; values in view-box units.
 
-| Field | Type | Value or rule | Criterion |
-|---|---|---|---|
-| `viewBox` | string | `0 0 720 528` | AC-11 |
-| `role` | string | `img` | AC-17 |
-| `title` | text | `Terminal session: Amos Bunde` | AC-17 |
-| `style` | CSS text | motion only, as in `03-trd.md` | AC-16 |
-| `frame` | `rect`, one `path` or `rect` for the bar, one `line`, three `circle` | window, title bar, separator, three window dots | AC-15 |
-| `motif` | `g[aria-hidden=true]` with 150 `circle` | coordinates from the baseline banner | AC-17 |
-| `lines` | 18 `text` | PRD Appendix A, in order | AC-13 |
-| `cursor` | `rect.cursor` | 10 by 18 units after the last prompt | AC-16 |
-| `size` | integer, bytes | at most 40,000 | AC-11 |
+| Field | Value | Criterion |
+|---|---|---|
+| Root | `svg`, SVG namespace, `viewBox="0 0 400 486"`, `role="img"`, no `width`, no `height` | AC-45, AC-51 |
+| Size | at most 20,000 bytes | AC-45 |
+| `<title>` | first child; `Terminal session: Amos Bunde` | AC-51 |
+| `<style>` | exactly one; motion only | AC-50 |
+| Text lines | 20 text line records | AC-47 |
+| Keys | 20 key records | AC-53 |
+| Carets | 23 caret records | AC-53 |
+| Output groups | 2: `out at-1000` (lines 3 to 13), `out at-2660` (lines 15 to 20 and the cursor) | AC-53 |
+| Cursor | 1 `<rect class="cursor at-2660 for-600">` | AC-53 |
+| Colours | the 7 palette records of the theme | AC-49 |
 
 ### Text line record
 
 | Field | Type | Rule |
 |---|---|---|
-| `index` | integer 1 to 18 | document order |
-| `content` | string | PRD Appendix A |
-| `x`, `y` | number | `05-design-brief.md`, "Layout"; within 24 to 696 and 0 to 528 |
-| `font-size` | number | 14 for line 1, 16 otherwise |
-| `role colour` | enum `text`, `prompt`, `key`, `muted` | `05-design-brief.md`, "Colour by line" |
-| `reveal group` | enum `none`, `r1` to `r5` | `03-trd.md`, "Reveal groups" |
+| Number | 1 to 20 | document order |
+| Content | string of at most 41 characters | PRD Appendix A |
+| `x`, `y` | numbers | `05-design-brief.md`, "Layout"; 16 ≤ x ≤ 384, 0 ≤ y ≤ 486 |
+| Columns | zero or two `<tspan>` with their own `x` | lines 6, 7, 9, 11 and 13: key at 16, value at 116.8 |
+| Fill | one of `text`, `prompt`, `key`, `muted` | `05-design-brief.md`, "Colour by line" |
+
+### Key record
+
+| Field | Type | Rule |
+|---|---|---|
+| Command | 1 or 2 | `whoami`, `cat mission.txt` |
+| Position | integer from 0 | index into the command, spaces counted |
+| Character | one character, not a space | sole content of a `<tspan class="key at-N">` |
+| `x` | number | 16 + 8.4 × (2 + position) |
+| Delay | N, milliseconds | `03-trd.md`, "The schedule" |
+
+### Caret record
+
+| Field | Type | Rule |
+|---|---|---|
+| Command, position | as above, position 0 to the command's length | one caret per position |
+| `x`, `y` | numbers | grid `x`; `y` is the line's `y` minus 13 (43 or 313) |
+| Size | 8 by 16 | fixed |
+| Delay, duration | N and M, milliseconds | `at-N`, `for-M`; the 23 carets tile 0 to 2660 |
+| Resting state | `opacity="0"` | hidden when no animation applies |
 
 ### Palette record
 
-One per theme, nine colours, each a six-digit hexadecimal value. Values are in `05-design-brief.md`, "Palette".
+| Field | Type | Rule |
+|---|---|---|
+| Role | `window`, `bar`, `border`, `text`, `prompt`, `key`, `muted` | seven per theme |
+| Value | `#RRGGBB`, upper case | `05-design-brief.md`, "Palette" |
+| Contrast | ratio against `window` and `bar` | at least 4.5 for the four text roles |
 
-| Field | Used for |
-|---|---|
-| `window` | window background |
-| `bar` | title bar background |
-| `border` | window outline and separator |
-| `text` | commands, values, name, mission, cursor |
-| `prompt` | the `$` sign |
-| `key` | keys of the key and value block, directory names |
-| `muted` | window title, window dots |
-| `dot` | 129 small circles of the motif |
-| `patch` | 21 larger circles of the motif |
+## Button image: fields
 
-## Baseline fixture: fields
+Eight files.
 
-| Field | Value |
-|---|---|
-| Source | `git show 21d3b47a75705e93dcdf5d3831fc3184ef2b1d7e:README.md` |
-| Size | 13,130 bytes |
-| Lines | 124, final newline present |
-| Git blob hash | `19290a18817dce61a3554023a29ff0ca2a5bba6c` |
-| Mutability | read-only; replaced only by a specification change (PRD assumption A-10) |
+| Field | Value | Criterion |
+|---|---|---|
+| Root | `svg`, SVG namespace, `viewBox="0 0 W 32"`, `role="img"`, no `width`, no `height` | AC-44 |
+| Size | at most 2,000 bytes | AC-44 |
+| `<title>` | first child; LABEL | AC-44 |
+| Chip | one `<rect>`: x 0.5, y 0.5, width W − 1, height 31, `rx` 6; fill `window`, stroke `border` | AC-44 |
+| Label | one `<text>` at x W ÷ 2, y 21, `text-anchor="middle"`, size 14: `[`, LABEL, `]` in three `<tspan>` | AC-44 |
+| W by NAME | `resume` 134, `site` 142, `linkedin` 116, `orcid` 90 | PRD Appendix C |
 
 ## Relations
 
-```text
-README.md  --header <img src>-->      assets/terminal-light.svg
-README.md  --header <source srcset>-> assets/terminal-dark.svg
-README.md  --figure <img>, <source>-> analysis/held-out-distance/docs/img/distance-{light,dark}.svg
-README.md  --link-->                  analysis/held-out-distance/
-README.md  ==body equals==            readme-baseline.md lines 5-124 + edits C-1..C-8
-terminal-dark.svg  ==same tree, same text, other colours==  terminal-light.svg
-terminal-*.svg  --motif coordinates from-->  banner-dark.svg at the baseline commit (then deleted)
-```
-
-Cardinality: one README, two header images, one fixture. Each header image is referenced exactly once, from the header block.
+- The README references each of the ten images exactly once: the header pair in block 1, the four button pairs in block 2.
+- Each button's `href` is a member of the link set. No link target occurs twice in the README except that `https://iam-amos.io` and `https://iam-amos.io/writing/` are distinct targets on the same site.
+- Each dark image has exactly one light counterpart with the same structure (AC-52, AC-44).
+- Every fact string of PRD Appendix E belongs to the README; the header images repeat a subset of them as drawn text (PRD Appendix A), and the alt text repeats that subset in the README.
+- Nothing in the repository refers to the two private repositories.
 
 ## Indexes
 
-None. There is nothing to query. The lookups the tests perform are linear scans of files under 40 KB.
+None. There is nothing to query. The lookups the tests perform are linear scans of files under 20 KB.
 
 ## Migrations
 
+M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15.
+
 | Step | Change | Reversible by |
 |---|---|---|
-| M-1 | Add `tests/acceptance/fixtures/readme-baseline.md` and the tests | deleting the folder |
-| M-2 | Add `assets/terminal-dark.svg` and `assets/terminal-light.svg` | deleting the two files |
-| M-3 | Edit `README.md`: header block, edits C-1 to C-8 | `git revert` of the commit |
-| M-4 | Delete `assets/banner-dark.svg` and `assets/banner-light.svg` | `git revert` of the commit; the files remain in history at the baseline commit |
+| M-1 | Add `tests/acceptance/fixtures/readme-baseline.md` and the tests of AC-1 to AC-18 | done in `ebb023d`; undone by M-5 |
+| M-2 | Add `assets/terminal-dark.svg` and `assets/terminal-light.svg` | done in `cc187d7`; undone by M-9 |
+| M-3 | Edit `README.md`: terminal header and command headings | done in `cc187d7`; replaced by M-8 |
+| M-4 | Delete `assets/banner-dark.svg` and `assets/banner-light.svg` | done in `cc187d7` |
+| M-5 | Replace the acceptance tests with tests for AC-30 to AC-53; delete the fixture and its folder | `git revert` of the commit |
+| M-6 | Add `assets/header-dark.svg` and `assets/header-light.svg` | deleting the two files |
+| M-7 | Add the eight `assets/btn-*.svg` files | deleting the eight files |
+| M-8 | Replace `README.md` with the text of PRD Appendix G | `git revert` of the commit; the earlier README remains in history at commit `29e5843` |
+| M-9 | Delete `assets/terminal-dark.svg` and `assets/terminal-light.svg` | `git revert` of the commit |
 
-M-2 comes before M-3 so that the README never points to a missing image on the branch. M-4 comes after M-2 because the motif coordinates are read from the old banner. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`.
+M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).

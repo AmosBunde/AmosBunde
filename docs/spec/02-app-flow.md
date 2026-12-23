@@ -1,87 +1,107 @@
 # 02 Flows
 
-The product is one rendered page, the profile README, and two image files. There is no server of ours, no form and no stored state. The flows below cover what a visitor sees, what GitHub's renderer does with the files, and how a change reaches `main`. Criteria are those of `01-prd.md`.
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56.
 
 ## F-1. Visitor opens the profile, desktop, light theme
 
-1. The visitor opens `github.com/AmosBunde`.
-2. GitHub renders `README.md` from `main` into the profile page.
-3. The browser evaluates the first `<picture>`. The `<source>` media query `(prefers-color-scheme: dark)` does not match, so it requests `assets/terminal-light.svg`.
-4. The image is shown 720 px wide, centred in the column, with its height following from the 720 by 528 view box.
-5. Over about two seconds the five blocks of the terminal appear in order: `$ whoami` and the name; the key and value block with the dot motif; `$ cat mission.txt` and its three lines; `$ ls ./studies/` and its two lines; the last prompt. The cursor then blinks three times and stays on. All motion has ended five seconds after load (AC-16, AC-20).
-6. Below the header the visitor reads the heading `$ cat held-out-distance.md`, the opening paragraph, the distance figure and the paragraphs after it, the one-line introduction with the Portfolio, LinkedIn and ORCID links, and then the sections under their command headings in the baseline order (AC-3, AC-4).
-
-Failure path: the visitor arrives through an outside link that ends in an anchor of a baseline heading (`#the-studies`, `#predictions-i-got-wrong`, `#open-questions`, `#technical-skills`, `#background` or `#how-i-work`). The rewritten headings have different generated anchors, so the old anchor matches nothing and the page opens at the top, on the header. The visitor reaches the section by scrolling; the section words are kept in every heading so it can be recognised (assumption A-11 of the PRD).
-
-## F-2. Visitor opens the profile, dark theme
-
-1. Steps 1 and 2 of F-1.
-2. The media query matches, so the browser requests `assets/terminal-dark.svg`.
-3. The rest is as F-1 from step 4. The two images have the same layout and text (AC-18), so only colour differs.
-
-Failure path: the visitor switches theme while the page is open. The browser re-evaluates `<picture>` and swaps the image; the reveal plays once more for the newly loaded file. Nothing else changes.
-
-## F-3. Visitor on a narrow screen (about 360 px)
-
-1. GitHub renders the README in a column narrower than 720 px.
-2. GitHub's image rule `max-width: 100%` shrinks the header to the column width. With no `height` attribute the height shrinks in proportion (AC-1).
-3. Body text in the image is 16 units high in a 720-unit view box, so on a 360 px column it renders at about 8 px. It is small but complete, and nothing in the image is needed to use the page, because step 4 follows.
-4. Directly below the header the README states the same identity in real text ("I am Head of Data and AI at Inkomoko in Nairobi...") with live links. The studies listed in the image are the rows of the studies table.
-5. Tables wider than the column scroll sideways inside their own box, as they do in the baseline. The page itself does not scroll sideways (AC-19).
-
-## F-4. Visitor with reduced motion
-
-1. The visitor's system reports `prefers-reduced-motion: reduce`.
-2. The media query inside the SVG matches and sets `animation: none` on every element.
-3. The header appears complete at once, with the cursor shown and steady (AC-16, AC-20).
-
-## F-5. Visitor with a screen reader, or with images off
-
-1. The reader reaches the header image and announces its alt text: the whole terminal session as sentences (AC-2, Appendix B of the PRD).
-2. It then reads each heading as a heading at its level. A heading is one code span, so the reader speaks, for example, "dollar l s dot slash studies" or "l s studies" depending on its punctuation setting; the words that name the section (`studies`, `predictions-i-got-wrong`, `open-questions`, `technical-skills`, `background`, `how-i-work`) are kept in every heading so that the section can be recognised either way.
-3. With images off, the browser shows the alt text in place of the header. The distance figure shows its own alt text, which is unchanged.
-
-## F-6. GitHub's renderer handles the files
-
-1. Markdown: GitHub sanitises the README HTML. Tags outside its allow list, `style` attributes and event attributes would be removed without notice. The README uses only tags the baseline already uses, plus `<p align="center">` (AC-9), so nothing is removed.
-2. Headings: a heading whose text is a code span renders as a heading with monospace text. The dollar sign is inside the code span, so GitHub's mathematics syntax, which is triggered by dollar signs in ordinary text, does not apply (AC-21).
-3. Images: GitHub serves `assets/terminal-*.svg` from the repository and the browser loads each through `<img>`. In that mode the browser runs no script, follows no link and fetches no outside resource. The files contain none of those things in any case (AC-12).
-4. Styles in the SVG: the `<style>` element applies, including `@keyframes` and both media queries.
+1. The visitor opens `https://github.com/AmosBunde`. GitHub renders `README.md` of the repository `AmosBunde/AmosBunde` on the profile page.
+2. The browser does not report a dark colour scheme, so `<picture>` falls through to `<img>` and loads `assets/header-light.svg`, 400 px wide, centred.
+3. The window, its title and the first prompt are shown at once with a caret. `whoami` is typed one character at a time. Its output appears: the name, the title line in two rows, and the five keys with their values.
+4. The second prompt appears with the output. `cat mission.txt` is typed and the mission sentence appears, followed by a last prompt and a cursor. The cursor goes off once and returns. All motion has ended 3.26 seconds after the start.
+5. Under the header the visitor sees four buttons in the light theme: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
+6. Below them: the summary paragraph, the seven studies, the experience, the stack table, the writing list and the education section with two closed blocks.
 
 Failure paths:
 
-- The renderer or a client drops the `<style>` element or ignores animation (some mobile clients rasterise SVG). The resting state of every element is fully visible and no rule outside `@keyframes` hides anything, so the complete header is shown, static (AC-14, AC-16).
-- The client does not support `<picture>` media queries. It falls back to the `<img>`, the light image. The light image has its own window background and border, so it is legible on a dark page.
-- The image fails to load. The alt text is shown (F-5 step 3).
-- A monospace font named in the stack is missing. The next family in the stack is used, ending at the generic `monospace`. Line lengths are capped (see `05-design-brief.md`, "Line budget") so that the widest common monospace face still fits inside the window.
+- The header image fails to load. The browser shows the alt text of PRD Appendix B, which carries every word of the header. The rest of the page is unaffected.
+- A button image fails to load. Its alt text (`resume.pdf`, `iam-amos.io`, `linkedin` or `orcid`) is shown as a text link to the same target.
+- The browser does not apply the style sheet inside the image, or does not animate. The image shows its resting state: all 20 lines, no typing caret, a steady cursor.
+- The visitor's default monospace face is wider than usual. Lines are budgeted for an advance of 0.62 of the font size (`05-design-brief.md`, "Line budget"), so no line reaches the window edge.
 
-## F-7. Visitor follows a link
+## F-2. Visitor opens the profile, dark theme
 
-1. The visitor selects any link in the README.
-2. Every target is one of the 25 in Appendix E of the PRD (AC-6): the owner's site, LinkedIn, ORCID, public GitHub repositories and issue pages, and the `analysis/held-out-distance/` folder in this repository.
-3. The row "Real regression, or a broken measurement?" has no link, so the visitor cannot reach the private repository's 404 page from the README (AC-7).
+1. As F-1, but the browser reports `prefers-color-scheme: dark`. `<source>` matches and `assets/header-dark.svg` and the four `assets/btn-*-dark.svg` files load.
+2. Content, layout and motion are identical to F-1; only colours differ (AC-52, AC-44).
 
-Failure path: a public target is later made private or removed by its owner. That is outside this change; the link set is pinned by AC-6 so any later edit is deliberate.
+Failure path: GitHub's theme is dark while the operating system is light, or the reverse. `<picture>` follows the browser's reported scheme, as GitHub documents for README images. Both images have their own window background and border, so either is legible on either page background.
+
+## F-3. Visitor on a narrow screen, about 360 px
+
+1. The README column is about 290 to 330 px wide. The header has `width="400"` and no `height`, so GitHub's `max-width: 100%` scales it to the column.
+2. At 286 px or wider the 14-unit type renders at 10 px or more. Every line can be read without zooming (AC-54).
+3. The buttons keep their own widths. `[ resume.pdf ]` and `[ iam-amos.io ]` share the first row (134 + 142 px and one space), `[ linkedin ]` and `[ orcid ]` the second. Wrapped rows are centred.
+4. Paragraphs and lists wrap. The stack table, if wider than the column, scrolls inside its own box; the page itself does not scroll sideways.
+
+Failure paths:
+
+- The column is narrower than 280 px. The first two buttons wrap onto separate rows; nothing is cut off.
+- The client is the GitHub mobile app, which may ignore `prefers-color-scheme` for README images. The light image is shown; it remains legible on a dark background because the window has its own fill and border.
+
+## F-4. Visitor with reduced motion
+
+1. The browser reports `prefers-reduced-motion: reduce`.
+2. The rule `* { animation: none !important; }` inside the header's style sheet applies. Every key and output group is at its resting opacity; every typing caret keeps its `opacity="0"`.
+3. The visitor sees the complete header from the first frame, with a steady cursor after the last prompt. Nothing moves (AC-50, AC-55).
+
+Failure path: the setting is emulated in developer tools only. Emulation does not reach an SVG loaded through `<img>`, so the header still animates. This is a property of the tool, not of the page; AC-55 names the setting to use.
+
+## F-5. Visitor with a screen reader, or with images off
+
+1. The header is announced as one image with the alt text of PRD Appendix B: each command, then its output, as sentences.
+2. The link bar is announced as four links named `resume.pdf`, `iam-amos.io`, `linkedin` and `orcid`.
+3. The six headings are announced as level 2 headings. Each reads as a command and its argument, which names the section: summary, research, experience, stack, writing, education.
+4. The summary paragraph repeats in text what the header shows as a picture: field, years of experience and working method. The role, the place and the degrees are given again in the experience and education sections.
+5. In the education section the two `<details>` controls are announced as collapsed, with the names "Executive and professional education" and "Courses and certifications".
+
+Failure path: a client that does not support `<details>` shows both blocks open, summary first. No content is lost.
+
+## F-6. Visitor follows a link
+
+1. A button of the link bar opens its target in the same tab: GitHub's page for the resume file, the owner's site, his LinkedIn profile or his ORCID record.
+2. A study title in the research section opens that study's public repository. The fifth study has no link; its title is plain bold text (decision D-25).
+3. The link in the writing section opens `https://iam-amos.io/writing/`.
+
+Failure paths:
+
+- The resume file is renamed or removed in `AmosBunde/resume`. The first button leads to GitHub's "not found" page. The owner restores the file or changes the target through a specification change to PRD Appendices C and F (decision D-30). AC-56 checks the target before merge; nothing checks it afterwards.
+- A study repository is made private later. Its link gives a 404 to visitors. The owner removes the link through a specification change to Appendix F and AC-34, as was done for the fifth study.
+- LinkedIn shows a sign-in wall to a visitor who is signed out. This is LinkedIn's behaviour and is outside the page.
+- LinkedIn shows "Profile Not Found" to a visitor who is signed out. This was seen on 2026-12-23 in the check for AC-56 and is an open finding (PRD A-32): either the profile's public visibility is off or the address has changed. The owner confirms which (plan task T-51). The link is not changed until he does.
+
+## F-7. GitHub's renderer handles the files
+
+1. GitHub sanitises the README HTML. Every tag used is on its allow list (AC-42). `align="center"` on `<p>` is kept; no `style` attribute is used.
+2. GitHub serves each SVG through its image proxy inside `<img>`. Scripts, links and outside references inside an SVG would not load; the images contain none (AC-46, AC-44).
+3. Headings are code spans, so the dollar sign is not read as the start of a mathematics block (AC-54).
+
+Failure path: GitHub changes its sanitiser and drops `<picture>` or `<source>`. The `<img>` inside still shows the light image. If `<details>` were dropped, its content would show in full.
 
 ## F-8. Owner edits the README later
 
 1. The owner edits `README.md` as Markdown on a branch.
 2. `ci/test-acceptance.sh` runs in the Checks workflow.
-3. If the edit changes body content, AC-3 fails by design. The owner updates the baseline fixture and the recorded facts through a specification change in the same pull request (assumption A-10), and the tests pass again.
-4. If the edit adds an outside image, a disallowed tag or a new link target, AC-8, AC-9 or AC-6 fails and names the offending value.
+3. An edit that rewords prose without touching a recorded fact, a number, a link, a heading or the section structure passes every test.
+4. An edit that removes or alters a recorded fact fails AC-35, which names the string. An edit that adds a number not in the inventory fails the second part of AC-35, which names the number. The owner restores the text, or changes Appendix E through a specification change in the same pull request, after the resume itself has the new fact.
+5. An edit that adds, removes or changes a link target fails AC-36. A link to either private repository fails AC-37 as well.
+6. An edit that adds an email address, a telephone number, an outside image or a disallowed tag fails AC-38, AC-41 or AC-42, each naming the offending value.
+
+Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20 until the owner asks for an update.
 
 ## F-9. Delivery of this change
 
-0. Repository rules: the pull request opens with the `[init]` commit `5742c30`, which tightens `ci/check-paths.sh`, updates `ci/check-quick.sh`, renames the workflow file to `.github/workflows/checks.yml` (Checks) and runs it on every branch, and adds `.github` to `.github/CODEOWNERS`. Decision, 2026-12-23: the owner accepted this commit as part of this pull request (see `03-trd.md`, "Deliverables").
-1. Specification: the six documents in `docs/spec/` are committed with the prefix `[spec]`. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass.
-2. Tests: the acceptance tests and the baseline fixture are committed under `tests/acceptance/` with the prefix `[test]`. At this point they fail, because the images and the new README do not exist yet.
-3. Implementation: the two SVG files, the README edits and the removal of the old banners are committed with the prefix `[impl]`. `ci/test-acceptance.sh` passes.
-4. The Checks workflow runs path rules, the specification gate, unit tests and acceptance tests on the branch.
-5. The owner views the branch page on GitHub, records the screenshots for AC-19 to AC-21 in the pull request, and merges.
+On the branch `15-profile-upgrade`, pull request #16:
+
+1. Specification: the six documents in `docs/spec/` are rewritten and committed with the prefix `[spec]`, after the superseded commit `d79fac6`, which stays in the history of the branch. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass. The changed sections are listed in a comment on issue #15.
+2. The owner reads the specification and the decisions that were marked "to confirm" in `01-prd.md` (D-23, D-24, D-31). Done: he approved the specification on 2026-12-23 with one change, the withdrawal of AC-39 and the deletion of Appendix H (PRD decision D-35), which is made in a further `[spec]` commit.
+3. Tests: the tests in `tests/acceptance/` are replaced by tests for AC-30 to AC-53 and committed with the prefix `[test]`. The fixture folder is deleted. At this point the tests fail, because the new images and the new README do not exist yet.
+4. Implementation: the ten images, the new `README.md` and the deletion of the two old header images are committed with the prefix `[impl]`. `ci/test-acceptance.sh` passes.
+5. The Checks workflow runs the path rules, the specification gate, the unit tests and the acceptance tests on the branch. No workflow file is added or changed.
+6. The owner views the branch page on GitHub, the evidence for AC-54 to AC-56 is recorded in the pull request, and he merges.
 
 Failure paths:
 
-- A commit touches a path its prefix does not allow. `ci/check-paths.sh` reports the commit and the path, and the commit is redone with the right prefix or split.
-- The fixture hash does not match A-1. The fixture was copied from the wrong commit; it is recreated with `git show 21d3b47a75705e93dcdf5d3831fc3184ef2b1d7e:README.md`.
+- A commit touches a path its prefix does not allow. `ci/check-paths.sh` reports the commit and the path; the commit is redone with the right prefix or split.
 - An automated criterion fails after implementation. The implementation is corrected; the tests and the specification are not edited to fit it.
-- A manual criterion fails on the branch page (for example a line overruns the window in the reader's default monospace face). The SVG is corrected within the limits of AC-11 to AC-18 and the screenshots are retaken.
+- A manual criterion fails on the branch page: a line overruns the window, the typing reads too fast or too slow, or a caret is left at rest. The SVG is corrected within AC-45 to AC-53, in both themes alike, and the evidence is retaken.
+- A link target does not load when checked for AC-56. The target is corrected at its source, or changed through a specification change. The README is not merged with a dead link.
+- The owner does not confirm a decision marked "to confirm". The affected text is changed through a specification change before the tests are written against it.
