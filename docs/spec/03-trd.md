@@ -24,7 +24,7 @@ On the branch `15-profile-upgrade`:
 | Path | Action | Commit prefix |
 |---|---|---|
 | `docs/spec/*.md` | rewrite | `[spec]` |
-| `tests/acceptance/test_readme.py`, `tests/acceptance/test_header_svg.py`, `tests/acceptance/_spec.py`, `tests/acceptance/_support.py` | rewrite to AC-30 to AC-53; every test and constant of AC-1 to AC-18 is removed | `[test]` |
+| `tests/acceptance/test_readme.py`, `tests/acceptance/test_header_svg.py`, `tests/acceptance/_spec.py`, `tests/acceptance/_support.py` | rewrite to AC-30 to AC-53 (AC-39 is withdrawn and has no test); every test and constant of AC-1 to AC-18 is removed | `[test]` |
 | `tests/acceptance/test_buttons.py` | create, or hold the same tests in an existing module | `[test]` |
 | `tests/acceptance/fixtures/readme-baseline.md` and the folder `fixtures/` | delete | `[test]` |
 | `assets/header-dark.svg`, `assets/header-light.svg` | create | `[impl]` |
@@ -340,8 +340,8 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Tests live in `tests/acceptance/` and are named `test_*.py`. Each test function names the criterion it covers in its name or docstring, for example `test_ac35_resume_fact_inventory`.
 - Tests read files relative to the repository root, found from the test file's own path, so they pass from any working directory.
 - Tests do not call `git`, do not use the network, do not read the resume and read no fixture.
-- AC-30 to AC-53 each have at least one automated test. AC-45 to AC-51 and AC-53 are parametrised over both header files, and AC-44 over the eight button files. AC-37 and AC-39 are parametrised over the README and the ten images.
-- Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the six headings, the seven role openings, the 101 fact strings, the eleven link targets and the eight strings of Appendix H. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
+- AC-30 to AC-53, other than the withdrawn AC-39, each have at least one automated test. AC-45 to AC-51 and AC-53 are parametrised over both header files, and AC-44 over the eight button files. AC-37 is parametrised over the README and the ten images.
+- Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the six headings, the seven role openings, the 101 fact strings and the eleven link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
 - AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16.
@@ -362,7 +362,6 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - No tracking pixel, counter, badge service, analytics or third-party image service in the README (AC-41, AC-42).
 - No link or text that identifies either private repository (AC-37).
 - No telephone number and no email address in the README, in any alt text or in any image (AC-38). The specification and the tests do not write those values either; they use patterns.
-- No string of PRD Appendix H in the README or in any image (AC-39).
 - No workflow is added, scheduled or given new permissions.
 - The files contain no mention of how they were produced: no generator comment, editor metadata or tool signature in the SVG source, and none in commit messages or in the pull request.
 

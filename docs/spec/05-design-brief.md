@@ -224,7 +224,7 @@ Research comes before experience because the resume leads with it and its title 
 
   The other four studies are given whole. The fifth has no link (PRD decision D-25). The repository addresses that the resume prints after each study are not printed; they are the link targets.
 - **Experience.** Every role, date, place and bullet of the resume, whole. A role is one bold line; its bullets follow as a list. The Aga Khan University entry keeps the resume's two groups, "Model evaluation and investigation" and "Leadership and platform", as italic labels.
-- **Stack.** The resume's skills table, less the rows "Writing" (moved to its own section) and "Research automation" (PRD decision D-23).
+- **Stack.** The resume's skills table, less the rows "Writing" (moved to its own section) and the row about research automation (PRD decision D-23).
 - **Writing.** The three parts of the resume's "Writing" row as three list items. The words `iam-amos.io` link to the site's writing page.
 - **Education.** The two degrees with the dissertation title and mark, then the languages line. "Executive and professional education" (six entries) and "Courses and certifications" (seven entries) are each inside a closed `<details>` block, because together they are longer than everything else in the section and matter to fewer readers.
 

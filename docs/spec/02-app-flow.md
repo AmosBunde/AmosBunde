@@ -82,7 +82,7 @@ Failure path: GitHub changes its sanitiser and drops `<picture>` or `<source>`. 
 3. An edit that rewords prose without touching a recorded fact, a number, a link, a heading or the section structure passes every test.
 4. An edit that removes or alters a recorded fact fails AC-35, which names the string. An edit that adds a number not in the inventory fails the second part of AC-35, which names the number. The owner restores the text, or changes Appendix E through a specification change in the same pull request, after the resume itself has the new fact.
 5. An edit that adds, removes or changes a link target fails AC-36. A link to either private repository fails AC-37 as well.
-6. An edit that adds an email address, a telephone number, a tooling term of Appendix H, an outside image or a disallowed tag fails AC-38, AC-39, AC-41 or AC-42, each naming the offending value.
+6. An edit that adds an email address, a telephone number, an outside image or a disallowed tag fails AC-38, AC-41 or AC-42, each naming the offending value.
 
 Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20 until the owner asks for an update.
 
@@ -90,8 +90,8 @@ Failure path: the resume changes and the page is not updated. No test can see th
 
 On the branch `15-profile-upgrade`, pull request #16:
 
-1. Specification: the six documents in `docs/spec/` are rewritten and committed with the prefix `[spec]`, after the superseded commit `d79fac6`, which stays in the history. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass. The changed sections are listed in a comment on issue #15.
-2. The owner reads the decisions marked "to confirm" in `01-prd.md` (D-23, D-24, D-31) and answers on the issue or in conversation.
+1. Specification: the six documents in `docs/spec/` are rewritten and committed with the prefix `[spec]`, after the superseded commit `d79fac6`, which stays in the history of the branch. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass. The changed sections are listed in a comment on issue #15.
+2. The owner reads the specification and the decisions that were marked "to confirm" in `01-prd.md` (D-23, D-24, D-31). Done: he approved the specification on 2026-12-23 with one change, the withdrawal of AC-39 and the deletion of Appendix H (PRD decision D-35), which is made in a further `[spec]` commit.
 3. Tests: the tests in `tests/acceptance/` are replaced by tests for AC-30 to AC-53 and committed with the prefix `[test]`. The fixture folder is deleted. At this point the tests fail, because the new images and the new README do not exist yet.
 4. Implementation: the ten images, the new `README.md` and the deletion of the two old header images are committed with the prefix `[impl]`. `ci/test-acceptance.sh` passes.
 5. The Checks workflow runs the path rules, the specification gate, the unit tests and the acceptance tests on the branch. No workflow file is added or changed.

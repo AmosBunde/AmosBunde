@@ -27,7 +27,7 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 3. A link bar of four bracketed buttons under the header, each a small image inside a link: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
 4. Six sections under command-style headings: summary, research (seven studies), experience, stack, writing, education. Executive education and certifications are folded inside two `<details>` elements.
 5. The content of the present README that is not in the resume is removed, and the two header images of #13 are deleted (decision D-24).
-6. The phone number and the email address of the resume are not on the page (decision D-22). The resume lines covered by the house rule in decision D-23 are not on the page.
+6. The phone number and the email address of the resume are not on the page (decision D-22). The two resume passages named in decision D-23 are not on the page.
 7. Acceptance tests in Python under `tests/acceptance/`, run by `ci/test-acceptance.sh`, written to the criteria below. The tests of #13 are superseded.
 
 ## Non-goals
@@ -60,27 +60,29 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 
 ## Decisions
 
-All dated 2026-12-23. D-20 is the owner's. The others are choices made inside his direction and are open to his correction; those marked "to confirm" change what a visitor reads and need his answer before merge.
+All dated 2026-12-23. D-20 is the owner's. The others are choices made inside his direction and are open to his correction; those marked "to confirm" change what a visitor reads and needed his answer before merge; his approval of 2026-12-23 (D-35) is that answer.
 
 - D-20. **Direction (owner).** The README is rebuilt from the resume as a terminal-style page. The research-narrative direction of commit `d79fac6` is withdrawn: its typed three-command header, its command bar of `[ studies ]`, `[ writing ]`, `[ contact ]`, `[ cv ]`, its first-screen block and its ten collapsed sections are not built. Its decisions D-1 to D-13 and assumptions A-1 to A-19 no longer apply; the ones that still hold are restated here under new numbers.
 - D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
 - D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change.
-- D-23. **House rule on tooling (to confirm).** The profile does not describe the tools used to produce the work. Two passages of the resume are therefore left out: the last sentence of its Summary, and the row of its skills table labelled "Research automation". Appendix H lists the strings that may not appear. Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
-- D-24. **Removed content (to confirm).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
+- D-23. **House rule on tooling (confirmed, D-35).** The profile does not describe the tools used to produce the work. The tooling lines of the resume are therefore left out of the README text in Appendix G: the last sentence of the resume Summary and the skills row about research automation are left out. No criterion and no list in this repository checks for them (D-35). Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
+- D-24. **Removed content (confirmed, D-35).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
 - D-25. **The private study.** The study "Does error grow with distance from the training data, and the same way for every model?" is listed with its findings and without a link, because its repository `Held-Out_distance-generalization-synthesis` is private. The resume prints that repository's address; the page does not.
 - D-26. **Header content.** Two commands, `whoami` and `cat mission.txt`, and 20 text lines (Appendix A). The key and value block has five keys: role, location, experience, education, languages. The mission is one sentence of the resume summary, starting at "every study" with a capital letter. The dot motif of the #13 header belonged to the distance figure and is dropped, which leaves a palette of seven colours.
 - D-27. **Wording of three header values.** "MSc Distinction, Liverpool John Moores University" joins two parts of the resume's education line. "English, Swahili" leaves out "(fluent)" and "(native)", which the education section gives in full. "12 years building production data and AI systems" is cut from the first sentence of the summary. No word is added.
 - D-28. **Motion ends within 5 seconds.** WCAG 2.2.2 requires a pause control for motion that starts by itself and lasts longer than 5 seconds, and an image cannot offer one. The schedule in `03-trd.md` ends at 3.26 seconds. Each typed character is its own `<tspan>` on a fixed grid, revealed by a step of `fill-opacity`; the caret is a row of `<rect>` elements, each shown for its own slot. Nothing is clipped, moved or masked.
 - D-29. **One compact header for every width.** View box 400 by 486, 14-unit type, lines of at most 41 characters, shown 400 px wide. On a 360 px phone its type renders at 10 px or more. On a desktop it is a small centred window, not a banner across the column.
 - D-30. **Link bar.** Four buttons in this order: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]` (Appendix C). The resume button opens GitHub's page for the one file named in A-20. That file name is specific to one application, so pointing the button at a later resume is a specification change to Appendices C and F. Each button is as wide as its label needs (134, 142, 116 and 90 px), so that two fit side by side on a phone; the alt text of each is the text on it without brackets.
-- D-31. **Sections and order (to confirm).** Summary, research, experience, stack, writing, education. The summary section is the resume's Summary without its last sentence (D-23); it gives a screen reader and a visitor without images the same opening as the header. Writing is its own short section, made of the three parts of the resume's skills row "Writing", so the stack table has four rows: the six of the resume less "Writing" and "Research automation".
+- D-31. **Sections and order (confirmed, D-35).** Summary, research, experience, stack, writing, education. The summary section is the resume's Summary without its last sentence (D-23); it gives a screen reader and a visitor without images the same opening as the header. Writing is its own short section, made of the three parts of the resume's skills row "Writing", so the stack table has four rows: the six of the resume less "Writing" and the row about research automation.
 - D-32. **How the resume text is set.** Research entries keep the title and the sentences that carry the headline numbers; three passages of method and secondary findings are left out (listed in `05-design-brief.md`, "Content"). Experience entries are complete. Each role is written as one line, "Title, Organisation." followed by dates and place, from the resume's two-line layout. Dates, punctuation inside quoted text and American spellings in titles ("Optimization") are as in the resume.
-- D-33. **Criteria renumbered.** AC-1 to AC-27 are withdrawn, and the criteria of this document are AC-30 to AC-56, so that no number has two meanings. The table "Withdrawn criteria" below gives the successor of each. The tests now in `tests/acceptance/` (written for AC-1 to AC-18) and the fixture `tests/acceptance/fixtures/readme-baseline.md` are superseded and are replaced by tests for AC-30 to AC-53.
+- D-33. **Criteria renumbered.** AC-1 to AC-27 are withdrawn, and the criteria of this document are AC-30 to AC-56 (AC-39 was later withdrawn, D-35), so that no number has two meanings. The table "Withdrawn criteria" below gives the successor of each. The tests now in `tests/acceptance/` (written for AC-1 to AC-18) and the fixture `tests/acceptance/fixtures/readme-baseline.md` are superseded and are replaced by tests for AC-30 to AC-53 other than AC-39.
 - D-34. **Not changed, for the owner's attention.** The resume gives "Aug 2026 – Present" for Inkomoko and "Sep 2022 – Oct 2026" for Aga Khan University, which overlap by three months. The page prints both as the resume has them.
+- D-35. **Approval (owner).** The owner approved the specification on 2026-12-23, with one change: criterion AC-39 is withdrawn and Appendix H is deleted, so that the repository holds no list of strings to keep off the page. The number AC-39 and the letter H are not reused. D-23 stands: the two passages stay out of the README text in Appendix G, and AC-30, which holds `README.md` to that text, is what keeps them out. The approval also answers the three decisions that were marked "to confirm" (D-23, D-24, D-31).
+- D-36. **Merge (owner).** Pull request #16 will be squash-merged, so `main` receives the whole change as one commit and the commits of the branch are not carried into its history.
 
 ## Acceptance criteria
 
-Each criterion names how it is tested. "Automated" means a Python test under `tests/acceptance/` that uses only the standard library and pytest, reads no network and is run by `ci/test-acceptance.sh`. Appendices A to H are part of the criteria. "The ten images" are `assets/header-dark.svg`, `assets/header-light.svg` and the eight files `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg` for the four names of Appendix C.
+Each criterion names how it is tested. "Automated" means a Python test under `tests/acceptance/` that uses only the standard library and pytest, reads no network and is run by `ci/test-acceptance.sh`. Appendices A to G are part of the criteria. "The ten images" are `assets/header-dark.svg`, `assets/header-light.svg` and the eight files `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg` for the four names of Appendix C.
 
 ### README structure
 
@@ -104,7 +106,7 @@ Each criterion names how it is tested. "Automated" means a Python test under `te
 - **AC-36. Exact link set.** The set of link targets in `README.md` (Markdown links and `href` attributes) equals the eleven targets of Appendix F, no more and no fewer. *Test: automated; extract and compare sets.*
 - **AC-37. No private repository.** Neither `Held-Out_distance-generalization-synthesis` nor `Eval-Fleet_training-run-monitor` occurs in `README.md` or in any of the ten images, compared without regard to case. *Test: automated.*
 - **AC-38. No contact details.** `README.md`, and the text content (`<title>`, `<text>` and `<tspan>`) of each of the ten images, contain: no match of the email pattern `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`; no match of the telephone pattern `\+?\d[\d ]{8,}\d`; and neither `mailto:` nor `tel:`. *Test: automated; the patterns are applied to the whole README and to the text nodes of each image.*
-- **AC-39. No tooling terms.** None of the strings of Appendix H occurs in `README.md` or in the source of any of the ten images, compared without regard to case. *Test: automated.*
+- **AC-39. Withdrawn.** Withdrawn on 2026-12-23 at the owner's direction (decision D-35). It has no test and no successor, and its number is not reused.
 - **AC-40. Earlier content removed.** None of these strings occurs in `README.md`: `held-out-distance`, `distance-dark`, `distance-light`, `analysis/`, `predictions-i-got-wrong`, `open-questions`, `how-i-work`, `technical-skills`, `./background`, `./studies`, `Learning log`, `Built with`, `crop-map`, `Novel-View`, `Tensor-Workload`, `Procedural-Multimodal`, `UdaciMed`, `Agent-Arena`, `terminal-`, `banner-`. *Test: automated.*
 - **AC-41. Images.** `README.md` contains exactly five `<picture>` elements (the header and the four buttons) and no Markdown image syntax. Every `src` and `srcset` value is a relative path that starts with `assets/`, contains no `:`, and names a file that exists. Every `<img>` has a non-empty `alt`. *Test: automated.*
 - **AC-42. HTML allowed.** The only HTML tags in `README.md` are `p`, `picture`, `source`, `img`, `a`, `details`, `summary` and `b`. No tag has a `style` attribute or an attribute whose name begins with `on`. *Test: automated; tokenise tags.*
@@ -179,7 +181,7 @@ AC-1 to AC-27 are withdrawn (decision D-33). AC-28 and AC-29 were never used.
 | AC-26 | Collapsed sections | AC-34 |
 | AC-27 | Buttons and sections work | AC-56 |
 
-New with no predecessor: AC-38 (no contact details), AC-39 (no tooling terms), AC-40 (earlier content removed).
+New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
 
 ## Appendix A: the 20 text lines of the header
 
@@ -500,18 +502,3 @@ Languages: English (fluent), Swahili (native).
 
 </details>
 `````
-
-## Appendix H: strings that may not appear
-
-Compared without regard to case (AC-39, decision D-23).
-
-```text
-claude
-coding agent
-agentic coding
-factory
-research automation
-AI tools are central
-experiment bank
-specification through tests
-```

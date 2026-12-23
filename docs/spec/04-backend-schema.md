@@ -50,7 +50,7 @@ Constraints on the whole file:
 | Link targets | exactly the 11 of PRD Appendix F | AC-36 |
 | Recorded facts | all 101 of PRD Appendix E; no number outside them | AC-35 |
 | Allowed HTML tags | `p`, `picture`, `source`, `img`, `a`, `details`, `summary`, `b` | AC-42 |
-| Excluded | private repository names, email addresses, telephone numbers, the strings of PRD Appendix H, the strings of AC-40 | AC-37 to AC-40 |
+| Excluded | private repository names, email addresses, telephone numbers, the strings of AC-40 | AC-37, AC-38, AC-40 |
 | Final byte | one LF | `03-trd.md`, Interface 3 |
 
 ### Study record
