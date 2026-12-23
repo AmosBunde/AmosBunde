@@ -1,435 +1,517 @@
-# 01 Product requirements: the profile README as a terminal session
+# 01 Product requirements: the profile README as a terminal page built from the resume
 
-Issues: #13, "Redesign the profile README as a terminal session" (delivered in pull request #14), and #15, "Upgrade the profile: typed terminal, command bar, shorter first screen, phone header". This document describes the product after #15. Where #15 changed something that #13 specified, the text says so.
+Issue: #15, "Rebuild the profile as a terminal page built from the resume". Branch `15-profile-upgrade`, draft pull request #16.
+
+History. Issue #13 (pull request #14, merged) gave the README a terminal-window header and command-style headings. An earlier specification for #15, commit `d79fac6` on this branch, kept the research narrative of that README and restyled it (typed header, command bar, collapsed sections). The owner rejected that direction on 2026-12-23 ("not what I want") and asked for the resume to be mapped onto a terminal-style personal page. This document replaces the content of `d79fac6` in full. Nothing from `d79fac6` was implemented.
 
 ## Problem
 
-The profile README of `AmosBunde/AmosBunde` opened with a serif banner that carried a name and one question. It said nothing about role, location or focus until the fifth paragraph, and its section headings looked like those of any other README. The page also linked one study to a private repository, so a visitor who followed that link got a 404.
+The profile README of `AmosBunde/AmosBunde` is the first page a visitor to the owner's GitHub account sees. As merged in #14 it reads as one research essay: a figure, an analysis of error against distance, predictions that failed, open questions, a learning log. It does not say what the owner does, where he has worked, or what he has studied until far down the page, and its content differs from the resume he sends with applications.
 
-Issue #13 turned the page into a shell session: a terminal-window header that answers "who is this" at a glance, and section headings written as commands.
-
-Issue #15 addresses four things that remained after #13:
-
-1. The header appears in five fades. It does not read as someone typing at a terminal.
-2. Nothing near the top of the page can be clicked. The addresses shown in the header are part of a picture.
-3. The first thing under the header is a long analysis. A visitor has to scroll through a figure and four paragraphs before reaching a list of studies or a way to make contact.
-4. The header is 720 units wide. On a phone it is scaled to less than half size and its type renders at about 7 px.
+The owner wants the page to be his resume, presented as a shell session: who he is, a short block of key facts, one line on how he works, his research, his experience, his skills and his education, with direct links to the resume file, his site, LinkedIn and ORCID.
 
 ## Users
 
 | User | What they need from the page |
 |---|---|
-| Visitor on github.com (desktop, light or dark theme) | To learn in a few seconds who the owner is and what he works on, to reach the studies, the writing, the contact page and the career history in one click, then to read further if they wish. |
-| Visitor on a phone (GitHub mobile web or app, about 360 px wide) | The same, with a header they can read without zooming, no sideways scrolling and no content that exists only in a picture. |
-| Visitor using a screen reader, or with images turned off | The full content of the header as text, command buttons with plain names, and headings that make sense when read aloud. |
-| Visitor who has asked the system for reduced motion | A static page. |
-| The owner | A README he can still edit as plain Markdown, with no build step and no outside service. |
+| Visitor on github.com, desktop, light or dark theme | To learn within a few seconds who the owner is, his present role and field, and to reach the resume, the site, LinkedIn and ORCID in one click; then to read the research and the career history. |
+| Visitor on a phone, about 360 px wide | The same, with a header that can be read without zooming and no sideways scrolling of the page. |
+| Visitor using a screen reader, or with images turned off | Everything the header shows as text, link buttons with plain names, and headings that make sense read aloud. |
+| Visitor who has asked for reduced motion | A static page. |
+| The owner | A page whose every statement matches his resume, that he can edit as plain Markdown, with no build step and no outside service. |
 
 ## Scope
 
-Delivered by #13 and still in force unless amended below:
-
-1. Two header images drawn as a shell window. They show, in this order: `$ whoami` and its answer; a key and value block (role, location, focus, links) with the dot motif from the first banner; `$ cat mission.txt` and its text; `$ ls ./studies/` and seven directory names; a final prompt with a cursor.
-2. The README serves those images through `<picture>` with `prefers-color-scheme`, with alt text that carries all of the header's content.
-3. Section headings of the README are command-style headings.
-4. The hyperlink to `github.com/AmosBunde/Eval-Fleet_training-run-monitor` is removed. The text of that table row stays.
-5. `assets/banner-dark.svg` and `assets/banner-light.svg` are deleted.
-6. Acceptance tests in Python under `tests/acceptance/`, run by `ci/test-acceptance.sh`.
-
-Added or changed by #15:
-
-7. **Typed header.** New header images `assets/header-dark.svg` and `assets/header-light.svg` replace `assets/terminal-dark.svg` and `assets/terminal-light.svg`, which are deleted. Each of the three commands is typed character by character behind a moving caret, and its output appears after it. Motion is CSS only, runs once, ends within 5 seconds and is removed under `prefers-reduced-motion: reduce`. The text stays real `<text>`.
-8. **Compact header.** The new header is 400 units wide and 536 high with 14-unit type, shown 400 px wide at most. It is the only header and is used at every screen width.
-9. **Command bar.** Directly under the header, four buttons drawn as `[ studies ]`, `[ writing ]`, `[ contact ]` and `[ cv ]`. Each is a small image in this repository, in a dark and a light version, wrapped in a link.
-10. **First screen.** After the command bar: the one-line introduction with the Portfolio, LinkedIn and ORCID links, then a list of three studies taken from the studies table.
-11. **Collapsed sections.** The analysis with the distance figure, the full studies table, the failed predictions, the open questions, the technical skills table and the working rules each sit inside a closed `<details>` element under their command heading. The four Background blocks stay as they are.
-12. **Inventory check.** The acceptance test that pinned the README body line for line to a baseline copy is withdrawn. In its place the tests check that every recorded fact and every recorded link target is present and that no other link target has appeared.
+1. `README.md` is rebuilt from the resume (decision D-21). Its full text is Appendix G.
+2. Two header images, dark and light, drawn as a terminal window, served through `<picture>`. They show `$ whoami` with the name and title line, a block of five keys and values, and `$ cat mission.txt` with one sentence from the resume summary. The two commands are typed; all motion ends within 5 seconds and is removed under reduced motion.
+3. A link bar of four bracketed buttons under the header, each a small image inside a link: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
+4. Six sections under command-style headings: summary, research (seven studies), experience, stack, writing, education. Executive education and certifications are folded inside two `<details>` elements.
+5. The content of the present README that is not in the resume is removed, and the two header images of #13 are deleted (decision D-24).
+6. The phone number and the email address of the resume are not on the page (decision D-22). The resume lines covered by the house rule in decision D-23 are not on the page.
+7. Acceptance tests in Python under `tests/acceptance/`, run by `ci/test-acceptance.sh`, written to the criteria below. The tests of #13 are superseded.
 
 ## Non-goals
 
-- No change to any fact, number, sentence, table row, list item or link target in the README. Issue #15 moves text and repeats three table rows in the first-screen list; it rewrites nothing.
-- No new claims, badges, counters, statistics cards or activity widgets.
+- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim.
+- No badges, counters, statistics cards, activity widgets or visitor counts.
 - No image, font, script or style sheet loaded from outside this repository. No third-party image service.
-- No scheduled workflow and no new file under `.github/`.
-- No change to `analysis/held-out-distance/` or to its two figures.
-- No change to the other files in the repository root (`netlify.toml`, `theme.toml`, `go.mod`, `preview.png`, the notebooks, `academic.Rproj`, `LICENSE.md`).
-- No change to the `<summary>` labels inside the Background section.
+- No scheduled workflow, and no change to any file under `.github/` or `ci/`.
 - No build step, generator script or package manifest at the repository root.
-- No text, name, layout or artwork taken from any other person's site.
-- No second header for wide screens, and no two headers shown one above the other.
-- No hover, focus or pressed artwork for the buttons. An image in a README cannot respond to the pointer; GitHub's own link focus ring applies.
-- No change to the pages of `iam-amos.io`. The command bar links to pages that already exist there.
+- No change to `analysis/held-out-distance/` or to the other files in the repository root (`netlify.toml`, `theme.toml`, `go.mod`, `preview.png`, the notebooks, `academic.Rproj`, `LICENSE.md`). The README stops linking to the analysis folder; the folder stays (decision D-24).
+- No link to a private repository, and no text that names one.
+- No text, layout detail, artwork or branding taken from any other person's page. The page uses the general idea of a shell session and nothing more specific.
+- No second header for wide screens. No hover or pressed artwork for the buttons: an image in a README cannot respond to the pointer.
+- No change to the resume or to `iam-amos.io`.
 
 ## Assumptions
 
-- A-1. The first baseline was `README.md` at commit `21d3b47a75705e93dcdf5d3831fc3184ef2b1d7e` on `main`: 124 lines, 13,130 bytes, git blob `19290a18817dce61a3554023a29ff0ca2a5bba6c`. Issue #13 was specified against that file. For #15, "existing content" means `README.md` at commit `29e5843` on `main`, the merge of pull request #14.
-- A-2. The words in the header that are not in the first baseline come from the brief of issue #13 and are approved by it: "Head of Data and AI, Inkomoko", "Nairobi, Kenya", and "evaluation and measurement, with plans written before experiments". The three link lines are the Portfolio, LinkedIn and ORCID addresses without the scheme.
-- A-3. The mission text restates the README: its first sentence is the question in the first banner's alt text, and its second sentence restates "placed every test item at its actual distance from the training data, and drew the curve".
-- A-4. The seven names under `$ ls ./studies/` are short labels for the seven rows of the studies table, in table order. They are not repository names, so the header does not print the name of the private repository.
-- A-5. The window title `amos@nairobi: ~`, the file names used in headings (`mission.txt`, `held-out-distance.md`, `open-questions.md` and so on) and the pipeline `ls ./studies | head -3` are presentation. They are not claims and no such files need to exist.
-- A-6. GitHub renders README Markdown with no author CSS and no JavaScript. It serves an SVG from the repository inside `<img>`, where scripts, links and outside resources do not load, and where a `<style>` element with CSS animation and media queries does apply. GitHub chooses between `<source>` and `<img>` inside `<picture>` by `prefers-color-scheme`.
-- A-7. GitHub applies `max-width: 100%` to README images, so an image with a `width` attribute and no `height` shrinks in proportion on a narrow screen.
-- A-8. New images get new file names instead of reusing old ones, so that a cached copy of an old image can never be shown in a new slot. This is why the header files are renamed in #15.
-- A-9. The complete header is the resting state of the image. A renderer that ignores the style sheet or the animation shows everything, with no caret left behind.
-- A-10. Withdrawn by #15. It said that the acceptance tests pin the README body to the baseline. From #15 the tests hold an inventory instead (AC-3). A later edit that removes a recorded fact or changes the set of link targets is a specification change; an edit that rewords other prose is not.
-- A-11. Issue #13 changed the anchors of six headings (`#the-studies`, `#predictions-i-got-wrong`, `#open-questions`, `#technical-skills`, `#background` and `#how-i-work` no longer exist). Issue #15 changes no existing heading, so the seven anchors that exist after #13 stay as they are. It adds one heading and therefore one anchor.
-- A-12. GitHub builds a heading's anchor by lower-casing the text, dropping punctuation other than hyphens, and turning each space into a hyphen. The heading `$ ls ./studies` has the anchor `#-ls-studies`. This was read from GitHub's rendering of the README on `main` on 2026-12-23.
-- A-13. A link to an anchor inside a closed `<details>` element does not open it in every browser. Headings therefore stay outside the `<details>` elements, so that the `[ studies ]` button always lands on a visible heading.
-- A-14. GitHub keeps `<a>` around `<picture>`, keeps `<code>` inside `<summary>`, and renders a Markdown table placed after a blank line inside `<details>`. This was checked against GitHub's Markdown rendering on 2026-12-23.
-- A-15. A README cannot choose an image by screen width. Only `prefers-color-scheme` is relied on in `<source media>`. One header therefore has to serve every width (decision D-4).
-- A-16. At a viewport 360 px wide, GitHub's README column is between about 290 and 330 px wide, depending on the page (profile or repository) and the client.
-- A-17. The monospace faces in the font stack have a character advance between 0.55 and 0.62 of the font size.
-- A-18. The pages `https://iam-amos.io/writing/`, `https://iam-amos.io/contact/` and `https://iam-amos.io/experience/` exist: each has an `index.html` on `main` of the site's repository, each is listed in the site's `sitemap.xml`, and each answered with status 200 on 2026-12-23. The experience page carries the career history and a link to the résumé file.
-- A-19. `fill-opacity` can be animated with CSS on a `<tspan>`, and `opacity` on a `<rect>` or `<g>`. The specification does not rely on `opacity` applied to a `<tspan>`. A trial of this mechanism in Chrome on 2026-12-23 showed the partly typed state with its caret and, with reduced motion, the complete line with no caret. Firefox and Safari are covered by the manual check in AC-20.
+- A-20. The source of every fact is the file `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in the public repository `AmosBunde/resume`, branch `main` (108,454 bytes when read on 2026-12-23). Its text was taken with `pdftotext -layout`. The page shown at `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` answered on that date.
+- A-21. Repository visibility, read from GitHub on 2026-12-23. Public: `Moved-Minds_what-a-persuasion-score-measures`, `Live-Trace`, `Phantom-Violation_agent-harness-artifact-attribution`, `Reward-Gaming_RL-safety-environments`, `Honest-Mistake_agent-monitor-stress-tests`, `grounding-conditional-eval`, `resume`. Private: `Held-Out_distance-generalization-synthesis`, `Eval-Fleet_training-run-monitor`.
+- A-22. `https://iam-amos.io` and `https://iam-amos.io/writing/` answered with status 200 on 2026-12-23. The LinkedIn and ORCID addresses are those already in `README.md` on `main`: `https://www.linkedin.com/in/amos-bunde` and `https://orcid.org/0009-0003-3419-5715`. Both are also printed in the resume.
+- A-23. The window title `amos@nairobi: ~`, the commands and the file names in headings (`mission.txt`, `summary.txt`, `experience.log`, `stack.txt`, `education.txt`, `./research`, `./writing`) are presentation. They are not claims and no such files need to exist.
+- A-24. GitHub renders README Markdown with no author CSS and no JavaScript, and strips `style` attributes. It serves an SVG from the repository inside `<img>`, where scripts, links and outside resources do not load, and where a `<style>` element with CSS animation and media queries does apply. It chooses between `<source>` and `<img>` inside `<picture>` by `prefers-color-scheme`, keeps `<a>` around `<picture>`, and renders a Markdown list placed after an empty line inside `<details>`.
+- A-25. GitHub applies `max-width: 100%` to README images, so an image with a `width` attribute and no `height` shrinks in proportion on a narrow screen. A README cannot choose an image by screen width.
+- A-26. At a viewport 360 px wide, GitHub's README column is between about 290 and 330 px wide, depending on the page and the client.
+- A-27. The monospace faces in the font stack have a character advance between 0.55 and 0.62 of the font size.
+- A-28. `fill-opacity` can be animated with CSS on a `<tspan>`, and `opacity` on a `<rect>` or `<g>`. The complete header is the resting state of the image, so a renderer that ignores the style sheet shows everything, with no typing caret left behind.
+- A-29. New images get new file names, so that a cached copy of an old image can never be shown in a new slot.
+- A-30. GitHub does not turn `#3930` into a link in a README file, so the text "issue #3930" adds no link target.
+- A-31. In the resume the row label "Experiments on AI systems" and several role lines are set in two columns or on two lines. The README writes each as one run of text, with the words of the resume and no others (decision D-32).
 
-## Decisions for issue #15
+## Decisions
 
-All dated 2026-12-23. The owner approved the direction of #15 in conversation on that date; the points below are the choices made inside that direction and are open to his correction.
+All dated 2026-12-23. D-20 is the owner's. The others are choices made inside his direction and are open to his correction; those marked "to confirm" change what a visitor reads and need his answer before merge.
 
-- D-1. **Motion ends within 5 seconds.** The brief allows up to 8 seconds. WCAG 2.2.2 (level A) requires a way to pause any motion that starts by itself and lasts longer than 5 seconds, and an image in a README cannot offer one. The schedule in `03-trd.md` types all three commands at 70 ms a character and ends at 4.92 seconds. Raising the limit to 8 seconds would give a slower pace at the cost of that conformance.
-- D-2. **How typing is done.** Each typed character is its own `<tspan>` at a fixed position on an 8.4-unit grid and is revealed by a `fill-opacity` step. The caret is a row of `<rect>` elements, one per position, each shown for its own time slot. Nothing is clipped, moved or masked, so the result does not depend on which monospace face the reader has.
-- D-3. **Commands.** The three commands of #13 are kept (`whoami`, `cat mission.txt`, `ls ./studies/`) and none is added.
-- D-4. **One compact header for every width.** Trade-off: a header that a phone can read needs lines of about 40 characters, which gives a narrow, tall window. On a desktop it is shown at its natural size, 400 px wide with 14 px type, centred, instead of filling the column as the 720-unit header did. It was preferred to a wide header because the wide one renders at about 7 px on a phone, and to a larger display width (for example 480 px) because that would add about 110 px of height above the first-screen text on a desktop. The display width is one attribute (AC-1) and can be raised later without redrawing.
-- D-5. **Header words unchanged.** The header carries the same words as in #13, wrapped to 22 lines instead of 18. Its alt text is unchanged. The dot motif is kept at a smaller size in the top right corner of the window.
-- D-6. **Command bar.** Four buttons: `[ studies ]` to the anchor `#-ls-studies`; `[ writing ]` to `https://iam-amos.io/writing/`; `[ contact ]` to `https://iam-amos.io/contact/`; `[ cv ]` to `https://iam-amos.io/experience/`. The experience page was chosen for `[ cv ]` over the résumé file `https://iam-amos.io/assets/docs/Bunde_Resume.pdf` because a page address is stable while a file name changes with each new résumé, and because the page links to the file.
-- D-7. **Button alt text.** The alt text is the word on the button without the brackets (`studies`, `writing`, `contact`, `cv`), so that a screen reader says the word and not "left bracket".
-- D-8. **Button size and wrapping.** All eight button images are 108 by 32 units and are shown 108 px wide. Four fit on one row from a column width of about 450 px. On a narrower column the row wraps to two rows; the buttons are not shrunk.
-- D-9. **The three studies on the first screen** are the first three rows of the studies table, in table order, under the heading `$ ls ./studies | head -3`. Taking the first three makes the heading true and makes no judgement about which studies matter most. Each item is the row's question with its link, followed by the opening sentences of the row's finding, word for word. The full table of seven stays below.
-- D-10. **Introduction line kept whole.** The sentence "I am Head of Data and AI at Inkomoko in Nairobi..." and its Portfolio, LinkedIn and ORCID links stay one line, placed directly under the command bar. Who the owner is and how to reach him are then both visible before the studies.
-- D-11. **Headings outside, content inside.** Each command heading stays a real heading above its `<details>` element (A-13). The `<summary>` of a section is wording the README already had: the section's own lead-in sentence where it has one, and otherwise the section's plain name from the first baseline in bold. All sections are closed when the page loads.
-- D-12. **Inventory in place of the line pin.** AC-3 is replaced as the brief asks. The baseline fixture is withdrawn.
-- D-13. **One more HTML tag.** `<code>` is allowed in the README, for `REPORT.md` inside a `<summary>`, where Markdown backticks are not processed.
+- D-20. **Direction (owner).** The README is rebuilt from the resume as a terminal-style page. The research-narrative direction of commit `d79fac6` is withdrawn: its typed three-command header, its command bar of `[ studies ]`, `[ writing ]`, `[ contact ]`, `[ cv ]`, its first-screen block and its ten collapsed sections are not built. Its decisions D-1 to D-13 and assumptions A-1 to A-19 no longer apply; the ones that still hold are restated here under new numbers.
+- D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
+- D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change.
+- D-23. **House rule on tooling (to confirm).** The profile does not describe the tools used to produce the work. Two passages of the resume are therefore left out: the last sentence of its Summary, and the row of its skills table labelled "Research automation". Appendix H lists the strings that may not appear. Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
+- D-24. **Removed content (to confirm).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
+- D-25. **The private study.** The study "Does error grow with distance from the training data, and the same way for every model?" is listed with its findings and without a link, because its repository `Held-Out_distance-generalization-synthesis` is private. The resume prints that repository's address; the page does not.
+- D-26. **Header content.** Two commands, `whoami` and `cat mission.txt`, and 20 text lines (Appendix A). The key and value block has five keys: role, location, experience, education, languages. The mission is one sentence of the resume summary, starting at "every study" with a capital letter. The dot motif of the #13 header belonged to the distance figure and is dropped, which leaves a palette of seven colours.
+- D-27. **Wording of three header values.** "MSc Distinction, Liverpool John Moores University" joins two parts of the resume's education line. "English, Swahili" leaves out "(fluent)" and "(native)", which the education section gives in full. "12 years building production data and AI systems" is cut from the first sentence of the summary. No word is added.
+- D-28. **Motion ends within 5 seconds.** WCAG 2.2.2 requires a pause control for motion that starts by itself and lasts longer than 5 seconds, and an image cannot offer one. The schedule in `03-trd.md` ends at 3.26 seconds. Each typed character is its own `<tspan>` on a fixed grid, revealed by a step of `fill-opacity`; the caret is a row of `<rect>` elements, each shown for its own slot. Nothing is clipped, moved or masked.
+- D-29. **One compact header for every width.** View box 400 by 486, 14-unit type, lines of at most 41 characters, shown 400 px wide. On a 360 px phone its type renders at 10 px or more. On a desktop it is a small centred window, not a banner across the column.
+- D-30. **Link bar.** Four buttons in this order: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]` (Appendix C). The resume button opens GitHub's page for the one file named in A-20. That file name is specific to one application, so pointing the button at a later resume is a specification change to Appendices C and F. Each button is as wide as its label needs (134, 142, 116 and 90 px), so that two fit side by side on a phone; the alt text of each is the text on it without brackets.
+- D-31. **Sections and order (to confirm).** Summary, research, experience, stack, writing, education. The summary section is the resume's Summary without its last sentence (D-23); it gives a screen reader and a visitor without images the same opening as the header. Writing is its own short section, made of the three parts of the resume's skills row "Writing", so the stack table has four rows: the six of the resume less "Writing" and "Research automation".
+- D-32. **How the resume text is set.** Research entries keep the title and the sentences that carry the headline numbers; three passages of method and secondary findings are left out (listed in `05-design-brief.md`, "Content"). Experience entries are complete. Each role is written as one line, "Title, Organisation." followed by dates and place, from the resume's two-line layout. Dates, punctuation inside quoted text and American spellings in titles ("Optimization") are as in the resume.
+- D-33. **Criteria renumbered.** AC-1 to AC-27 are withdrawn, and the criteria of this document are AC-30 to AC-56, so that no number has two meanings. The table "Withdrawn criteria" below gives the successor of each. The tests now in `tests/acceptance/` (written for AC-1 to AC-18) and the fixture `tests/acceptance/fixtures/readme-baseline.md` are superseded and are replaced by tests for AC-30 to AC-53.
+- D-34. **Not changed, for the owner's attention.** The resume gives "Aug 2026 – Present" for Inkomoko and "Sep 2022 – Oct 2026" for Aga Khan University, which overlap by three months. The page prints both as the resume has them.
 
 ## Acceptance criteria
 
-Each criterion names how it is tested. "Automated" means a Python test under `tests/acceptance/` that uses only the standard library and pytest and is run by `ci/test-acceptance.sh`. Appendices A to H below are part of the criteria. A criterion marked "amended by #15" replaces the wording it had for #13, and the existing test for it is updated to the wording here.
+Each criterion names how it is tested. "Automated" means a Python test under `tests/acceptance/` that uses only the standard library and pytest, reads no network and is run by `ci/test-acceptance.sh`. Appendices A to H are part of the criteria. "The ten images" are `assets/header-dark.svg`, `assets/header-light.svg` and the eight files `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg` for the four names of Appendix C.
 
-### README
+### README structure
 
-- **AC-1. Header block (amended by #15).** The first element of `README.md` is `<p align="center">` whose only child is one `<picture>`. The `<picture>` contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/header-dark.svg"`, followed by exactly one `<img>` with `src="assets/header-light.svg"` and `width="400"` and no `height` attribute. The header `<picture>` is not inside an `<a>`. *Test: automated; parse the HTML at the top of the file.*
-- **AC-2. Header alt text.** The `alt` attribute of that `<img>` equals the text in Appendix B, character for character. *Test: automated; string equality.*
-- **AC-3. Inventory (replaced by #15).** The README is no longer compared with a baseline copy. Instead: every fact string of Appendix D occurs in `README.md`; every link target of Appendix E occurs in `README.md`; and `README.md` has no link target outside Appendix E. The first part is AC-5 and the other two are AC-6, so AC-3 is met exactly when AC-5 and AC-6 pass and has no test of its own. The test `test_ac3_body_follows_baseline_line_for_line`, its helper and the fixture `tests/acceptance/fixtures/readme-baseline.md` are removed. *Test: automated, through AC-5 and AC-6; and no file exists under `tests/acceptance/fixtures/`.*
-- **AC-4. Headings (amended by #15).** The Markdown heading lines of `README.md`, in order, are exactly the eight lines in Appendix H, "Headings". There is no other heading line, and no heading line is inside a `<details>` element. *Test: automated; collect lines that start with `#` outside code fences and compare; check each against the spans of the `<details>` elements.*
-- **AC-5. Recorded facts.** Each of the 101 strings in Appendix D occurs in `README.md`. *Test: automated; substring search per string.*
-- **AC-6. Links (amended by #15).** The set of link targets in `README.md` (Markdown links and `href` attributes) equals the 28 targets in Appendix E, no more and no fewer. *Test: automated; extract and compare sets.*
-- **AC-7. Private repository (amended by #15).** The string `Eval-Fleet_training-run-monitor` occurs nowhere in `README.md` or in any of the ten files `assets/header-*.svg` and `assets/cmd-*.svg`. The table row that begins `| Real regression, or a broken measurement? |` is present and its first cell contains no link. *Test: automated.*
-- **AC-8. Images (amended by #15).** `README.md` contains exactly six `<picture>` elements (the header, the four buttons and the distance figure) and no Markdown image syntax. Every `src` and `srcset` value is a relative path, contains no `:` and no leading `/`, and names a file that exists in the repository. Every `<img>` has a non-empty `alt`. *Test: automated.*
-- **AC-9. HTML allowed in the README (amended by #15).** The only HTML tags in `README.md` are `p`, `picture`, `source`, `img`, `sub`, `a`, `details`, `summary`, `b` and `code`. No tag has a `style` attribute or an attribute whose name begins with `on`. *Test: automated; tokenise tags outside code spans.*
-- **AC-10. Old images removed (amended by #15).** None of `assets/banner-dark.svg`, `assets/banner-light.svg`, `assets/terminal-dark.svg` and `assets/terminal-light.svg` exists, and `README.md` contains neither the string `banner-` nor the string `terminal-`. The folder `assets/` holds exactly ten files: the two header images and the eight button images. *Test: automated.*
+- **AC-30. Header block.** The first element of `README.md` is `<p align="center">` whose only child is one `<picture>`. The `<picture>` contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/header-dark.svg"`, followed by exactly one `<img>` with `src="assets/header-light.svg"`, `width="400"` and no `height` attribute. The header `<picture>` is not inside an `<a>`. *Test: automated; parse the HTML at the top of the file.*
+- **AC-31. Header alt text.** The `alt` attribute of that `<img>` equals the text of Appendix B, character for character. *Test: automated; string equality.*
+- **AC-32. Link bar block.** The second element of `README.md`, separated from the header block by one empty line, is `<p align="center">` whose children are exactly four `<a>` elements and nothing else. Taken in order, the four have the `href` values, names and widths of Appendix C. Each `<a>` has no attribute other than `href` and holds exactly one `<picture>`, which contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/btn-NAME-dark.svg"`, followed by exactly one `<img>` with `src="assets/btn-NAME-light.svg"`, the `alt` and `width` of Appendix C and no `height`. *Test: automated; parse the block.*
+- **AC-33. Headings.** The Markdown heading lines of `README.md`, in order, are exactly the six lines of Appendix D. There is no other heading line, and no heading line is inside a `<details>` element. *Test: automated; collect lines that start with `#` and compare.*
+- **AC-34. Sections.** Counting only the lines between one heading and the next (or the end of the file):
+  - under `$ cat summary.txt`: exactly one non-empty line, a paragraph;
+  - under `$ ls ./research`: a list of exactly seven items and no other non-empty line. Each item starts with `- **`. Items 1, 2, 3, 4, 6 and 7 start with `- **[` and contain exactly one link each, whose targets in order are targets 5 to 10 of Appendix F. Item 5 contains no link and starts with `- **Does error grow with distance from the training data, and the same way for every model?**`;
+  - under `$ cat experience.log`: exactly seven lines that start with `**`, beginning in order with the seven role openings of Appendix D; exactly two lines that are an italic label (`*Model evaluation and investigation*` and `*Leadership and platform*`); and exactly thirteen list items, distributed after the role lines as 2, 7, 1, 1, 1, 1, 0;
+  - under `$ cat stack.txt`: one table with the header row `| Area | Skills |` and exactly four data rows, whose first cells in order are `**Experiments on AI systems**`, `**Statistics and design**`, `**Neuroscience and modelling**` and `**Computing**`;
+  - under `$ ls ./writing`: a list of exactly three items and no other non-empty line;
+  - under `$ cat education.txt`: a list of exactly two items, then the line `Languages: English (fluent), Swahili (native).`, then exactly two `<details>` elements, not nested and without an `open` attribute. The first begins with `<summary><b>Executive and professional education</b></summary>` and holds a list of six items; the second begins with `<summary><b>Courses and certifications</b></summary>` and holds a list of seven items.
 
-### Command bar
+  The file holds no `<details>` element outside the education section. *Test: automated; split the file at heading lines, then count lines by kind.*
 
-- **AC-23. Command bar block (new in #15).** The second element of `README.md`, separated from the header block by one empty line, is `<p align="center">` whose children are exactly four `<a>` elements and nothing else. Taken in order, the four have the `href` values and names of Appendix F. Each `<a>` has no attribute other than `href` and holds exactly one `<picture>`, which contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/cmd-NAME-dark.svg"`, followed by exactly one `<img>` with `src="assets/cmd-NAME-light.svg"`, `alt="NAME"`, `width="108"` and no `height`, where NAME is the name in Appendix F. *Test: automated; parse the block.*
-- **AC-24. Button images (new in #15).** Each of the eight files `assets/cmd-NAME-dark.svg` and `assets/cmd-NAME-light.svg`, for the four names of Appendix F:
-  - parses as XML with root `svg` in the SVG namespace, `viewBox="0 0 108 32"`, `role="img"`, no `width` or `height` on the root, and is at most 2,000 bytes;
-  - has `<title>` as its first child, with the text NAME;
-  - meets every prohibition of AC-12, and in addition has no `style` element, no `class` attribute and no `path` element;
-  - has exactly one `<text>`, whose text joined with that of its `<tspan>` children, with white space collapsed, is `[ NAME ]`; its `font-size` is 14, its `font-family` ends with `monospace`, its `text-anchor` is `middle` and its `x` is 54;
-  - has exactly one `<rect>`, filled with the `window` colour of its theme and stroked with the `border` colour; the two brackets are filled with `muted` and the word with `key`; no other `fill` or `stroke` value occurs;
-  - has the same element sequence and text as the file of the other theme for the same name, differing only in colour values.
+### README content
+
+- **AC-35. Resume fact inventory.** Each of the 101 strings of Appendix E occurs in `README.md`. In addition, no number is on the page that is not in the inventory: after removing HTML tags and Markdown link targets from `README.md`, every match of the pattern `\d+(?:[.,]\d+)*` in what remains is a substring of at least one string of Appendix E. *Test: automated; substring search per string, then the number check.*
+- **AC-36. Exact link set.** The set of link targets in `README.md` (Markdown links and `href` attributes) equals the eleven targets of Appendix F, no more and no fewer. *Test: automated; extract and compare sets.*
+- **AC-37. No private repository.** Neither `Held-Out_distance-generalization-synthesis` nor `Eval-Fleet_training-run-monitor` occurs in `README.md` or in any of the ten images, compared without regard to case. *Test: automated.*
+- **AC-38. No contact details.** `README.md`, and the text content (`<title>`, `<text>` and `<tspan>`) of each of the ten images, contain: no match of the email pattern `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`; no match of the telephone pattern `\+?\d[\d ]{8,}\d`; and neither `mailto:` nor `tel:`. *Test: automated; the patterns are applied to the whole README and to the text nodes of each image.*
+- **AC-39. No tooling terms.** None of the strings of Appendix H occurs in `README.md` or in the source of any of the ten images, compared without regard to case. *Test: automated.*
+- **AC-40. Earlier content removed.** None of these strings occurs in `README.md`: `held-out-distance`, `distance-dark`, `distance-light`, `analysis/`, `predictions-i-got-wrong`, `open-questions`, `how-i-work`, `technical-skills`, `./background`, `./studies`, `Learning log`, `Built with`, `crop-map`, `Novel-View`, `Tensor-Workload`, `Procedural-Multimodal`, `UdaciMed`, `Agent-Arena`, `terminal-`, `banner-`. *Test: automated.*
+- **AC-41. Images.** `README.md` contains exactly five `<picture>` elements (the header and the four buttons) and no Markdown image syntax. Every `src` and `srcset` value is a relative path that starts with `assets/`, contains no `:`, and names a file that exists. Every `<img>` has a non-empty `alt`. *Test: automated.*
+- **AC-42. HTML allowed.** The only HTML tags in `README.md` are `p`, `picture`, `source`, `img`, `a`, `details`, `summary` and `b`. No tag has a `style` attribute or an attribute whose name begins with `on`. *Test: automated; tokenise tags.*
+- **AC-43. Files.** The folder `assets/` holds exactly the ten images and nothing else; in particular `assets/terminal-dark.svg`, `assets/terminal-light.svg`, `assets/banner-dark.svg` and `assets/banner-light.svg` do not exist. No file exists under `tests/acceptance/fixtures/`. *Test: automated.*
+
+### Button images
+
+- **AC-44. Button images.** Each of the eight files `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg`, with NAME, LABEL and W taken from Appendix C:
+  - parses as XML with root `svg` in the SVG namespace, `viewBox="0 0 W 32"`, `role="img"`, no `width` or `height` on the root, and is at most 2,000 bytes;
+  - has `<title>` as its first child, with the text LABEL;
+  - meets every prohibition of AC-46, and in addition has no `style` element, no `class` attribute and no `path` element;
+  - has exactly one `<text>`, whose text joined with that of its `<tspan>` children, with white space collapsed, is `[ LABEL ]`; its `font-size` is 14, its `font-family` ends with `monospace`, its `text-anchor` is `middle` and its `x` is half of W;
+  - has exactly one `<rect>`, filled with the `window` colour of its theme and stroked with the `border` colour; the two brackets are filled with `muted` and the label with `key`; no other `fill` or `stroke` value occurs;
+  - has the same element sequence, attributes other than colour, and text as the file of the other theme for the same name.
 
   *Test: automated; parametrised over the eight files.*
 
-### First screen and sections
-
-- **AC-25. First-screen block (new in #15).** Between the command bar block and the heading `` ## `$ cat held-out-distance.md` `` the README holds, in this order and with nothing else but empty lines: the introduction line of Appendix G; the heading `` ## `$ ls ./studies | head -3` ``; and a list of exactly three items equal to the three lines of Appendix G. For item n (1 to 3), the linked question equals the first cell of the nth data row of the studies table, link target included, and the text after it is a prefix of that row's second cell that ends with a full stop. This part of the file contains no `<picture>`, no table, no `<details>` and at most 1,300 characters. *Test: automated; compare with Appendix G, then compare each item with the table row read from the same file.*
-- **AC-26. Collapsed sections (new in #15).** After the heading `` ## `$ cat held-out-distance.md` ``, every non-empty line of `README.md` is either one of the seven remaining heading lines or lies inside a `<details>` element. There are exactly ten `<details>` elements, none nested in another and none with an `open` attribute, distributed under the headings as in Appendix H, "Sections". Each begins with one `<summary>` whose inner HTML equals the entry in Appendix H. Inside them, counted per section: the distance figure `<picture>` and its `<sub>` caption are in the first; the studies table has seven data rows; the predictions list has four items; the open-questions list has five items; the skills table has eight data rows; the working-rules list has four items. *Test: automated; compute the line spans of `<details>` elements, then count rows and items per span.*
-
 ### Header images
 
-AC-11 to AC-18 and AC-22 apply to both `assets/header-dark.svg` and `assets/header-light.svg`.
+AC-45 to AC-53 apply to both `assets/header-dark.svg` and `assets/header-light.svg`.
 
-- **AC-11. Well-formed and sized (amended by #15).** The file exists, parses as XML, has a root element `svg` in the namespace `http://www.w3.org/2000/svg` with `viewBox="0 0 400 536"`, no `width` or `height` on the root, and is at most 40,000 bytes. *Test: automated; `xml.etree.ElementTree` and file size.*
-- **AC-12. Nothing executable or external.** The file contains no `script`, `foreignObject`, `image`, `iframe`, `a`, `use`, `animate`, `animateTransform`, `animateMotion` or `set` element; no attribute whose name begins with `on`; no `href` attribute in any namespace; no `url(` other than `url(#`; no `@import` and no `@font-face`; and no occurrence of `http` other than the one SVG namespace declaration. *Test: automated; walk the element tree and search the source text.*
-- **AC-13. Text content (amended by #15).** The file contains exactly 22 `<text>` elements. Taking each in document order, joining its text and that of its `<tspan>` children, collapsing runs of white space and trimming, gives exactly the 22 lines of Appendix A. No glyph is drawn as a `path`: the file contains no `path` element other than at most one that draws the title bar. The file contains no `clipPath`, `mask`, `filter`, `pattern`, `defs`, `symbol`, `linearGradient` or `radialGradient` element. *Test: automated.*
-- **AC-14. Legible type (amended by #15).** Font and colour are set with presentation attributes, not in the style sheet. Every `font-size` value in the file is a plain number of at least 14. Every `font-family` value ends with the generic family `monospace`. Every `x` on a `<text>` or `<tspan>` is between 16 and 384, and every `y` between 0 and 536. No `<text>` or `<tspan>` and none of their ancestors has an `opacity`, `fill-opacity`, `visibility` or `display` attribute. The only elements in the file with an `opacity` attribute are the `<rect>` elements of class `caret` (AC-22), and no element has a `fill-opacity`, `visibility`, `display` or `style` attribute. *Test: automated.*
-- **AC-15. Colour (amended by #15).** Every `fill` and `stroke` value in the file is `none` or one of the nine colours of that theme's palette in `05-design-brief.md`, section "Palette". The effective fill of every `<text>` and `<tspan>` (its own `fill`, or the nearest ancestor's) is one of the four text roles: `text`, `prompt`, `key`, `muted`. The fill of every `<rect>` of class `caret` or `cursor` is the `text` colour. Each of the four text colours has a WCAG contrast ratio of at least 4.5 to 1 against both the `window` and the `bar` colour of the same theme. *Test: automated; resolve fills by walking ancestors and compute contrast from the palette constants.*
-- **AC-16. Motion (amended by #15).** The file has one `<style>` element. It contains `@media (prefers-reduced-motion: reduce)` enclosing a rule for `*` that declares `animation: none !important`. Outside that block and outside `@keyframes`, every declaration is one of the longhand properties `animation-name`, `animation-duration`, `animation-delay`, `animation-timing-function`, `animation-fill-mode` and `animation-iteration-count`; the `animation` shorthand is not used. The word `infinite` does not occur and every `animation-iteration-count` is `1`. The largest `animation-delay` plus the largest `animation-duration` is at most 5 seconds. `@keyframes` blocks change `opacity` and `fill-opacity` only. *Test: automated; a small parser for the style sheet text.*
-- **AC-17. Accessible name inside the image (amended by #15).** The root has `role="img"`. Its first child is `<title>` with the text `Terminal session: Amos Bunde`. The group that holds the dot motif has `aria-hidden="true"` and holds 150 `<circle>` elements. *Test: automated.*
-- **AC-18. Theme parity (amended by #15).** The two files have the same sequence of element names, the same attributes other than colour, and the same text content. They differ only in colour values. *Test: automated; compare the two trees with `fill` and `stroke` values masked.*
-- **AC-22. Typed commands (new in #15).** In this criterion a command is the text after `$ ` in lines 2, 11 and 17 of Appendix A (`whoami`, `cat mission.txt`, `ls ./studies/`), a position is a zero-based index into that text with spaces counted, and a delay is the number in an element's `at-N` class, in milliseconds.
+- **AC-45. Well-formed and sized.** The file parses as XML, has a root element `svg` in the namespace `http://www.w3.org/2000/svg` with `viewBox="0 0 400 486"`, no `width` or `height` on the root, and is at most 20,000 bytes. *Test: automated.*
+- **AC-46. Nothing executable or external.** The file contains no `script`, `foreignObject`, `image`, `iframe`, `a`, `use`, `animate`, `animateTransform`, `animateMotion` or `set` element; no attribute whose name begins with `on`; no `href` attribute in any namespace; no `url(` other than `url(#`; no `@import` and no `@font-face`; and no occurrence of `http` other than the one SVG namespace declaration. *Test: automated; walk the element tree and search the source text.*
+- **AC-47. Text content.** The file contains exactly 20 `<text>` elements. Taking each in document order, joining its text and that of its `<tspan>` children, collapsing runs of white space and trimming, gives exactly the 20 lines of Appendix A. The file contains no `path` element other than at most one that draws the title bar, and no `clipPath`, `mask`, `filter`, `pattern`, `defs`, `symbol`, `linearGradient` or `radialGradient` element. *Test: automated.*
+- **AC-48. Legible type.** Font and colour are set with presentation attributes, not in the style sheet. Every `font-size` value in the file is a plain number of at least 14. Every `font-family` value ends with the generic family `monospace`. Every `x` on a `<text>` or `<tspan>` is between 16 and 384, and every `y` between 0 and 486. No line of Appendix A is longer than 41 characters. The only elements with an `opacity` attribute are the `<rect>` elements of class `caret`, and no element has a `fill-opacity`, `visibility`, `display` or `style` attribute. *Test: automated.*
+- **AC-49. Colour.** Every `fill` and `stroke` value in the file is `none` or one of the seven colours of that theme's palette in `05-design-brief.md`, section "Palette". The effective fill of every `<text>` and `<tspan>` (its own `fill`, or the nearest ancestor's) is one of the four text roles: `text`, `prompt`, `key`, `muted`. The fill of every `<rect>` of class `caret` or `cursor` is the `text` colour. Each of the four text colours has a WCAG contrast ratio of at least 4.5 to 1 against both the `window` and the `bar` colour of the same theme. *Test: automated; resolve fills by walking ancestors and compute contrast from the palette constants.*
+- **AC-50. Motion bounds.** The file has one `<style>` element. It contains `@media (prefers-reduced-motion: reduce)` enclosing a rule for `*` that declares `animation: none !important`. Outside that block and outside `@keyframes`, every declaration is one of the longhand properties `animation-name`, `animation-duration`, `animation-delay`, `animation-timing-function`, `animation-fill-mode` and `animation-iteration-count`; the `animation` shorthand is not used. The word `infinite` does not occur and every `animation-iteration-count` is `1`. The largest `animation-delay` plus the largest `animation-duration` is at most 5 seconds. `@keyframes` blocks change `opacity` and `fill-opacity` only. *Test: automated; a small parser for the style sheet text.*
+- **AC-51. Accessible name inside the image.** The root has `role="img"`. Its first child is `<title>` with the text `Terminal session: Amos Bunde`. *Test: automated.*
+- **AC-52. Theme parity.** The two files have the same sequence of element names, the same attributes other than colour, and the same text content. They differ only in `fill` and `stroke` values. *Test: automated; compare the two trees with `fill` and `stroke` values masked.*
+- **AC-53. Typed commands.** In this criterion a command is the text after `$ ` in lines 2 and 14 of Appendix A (`whoami` and `cat mission.txt`), a position is a zero-based index into that text with spaces counted, and a delay is the number in an element's `at-N` class, in milliseconds.
   - *Classes.* Every `at-N` class used in the file has a style rule `.at-N` whose only declaration sets `animation-delay` to N milliseconds, and every `for-N` class a rule `.for-N` whose only declaration sets `animation-duration` to N milliseconds. No element has more than one `at-` class or more than one `for-` class.
-  - *Keys.* Every character of a command other than a space is the only content of its own `<tspan>` of class `key`. The file has exactly 32 such elements (6, 14 and 12) and no other element of class `key`. Each has one `at-` class and no `for-` class, and an `x` equal to 16 + 8.4 × (2 + position), within 0.05. In document order the 32 delays increase strictly.
-  - *Carets.* The file has exactly 37 `<rect>` elements of class `caret`: for each command of length n, one for each position 0 to n, with `x` equal to 16 + 8.4 × (2 + position) within 0.05, `width="8"`, `height="16"`, `y` equal to the `y` of the command's `<text>` minus 13, and `opacity="0"`. Each has one `at-` class and one `for-` class. In document order the carets tile the time from 0 to the delay of the third output group: the first has delay 0, and each caret's delay plus its duration equals the delay of the next caret, or for the last caret the delay of the third output group. For every key at position j, the caret at position j + 1 of the same command has the same delay.
-  - *Outputs.* The file has exactly three `<g>` elements of class `out`, each with one `at-` class and no `for-` class. Every `<text>` other than lines 1, 2, 11 and 17, and the dot motif, has exactly one of them as an ancestor: lines 3 to 10 and the motif in the first, lines 12 to 16 in the second, lines 18 to 22 in the third. The `$` of lines 11 and 17 is a `<tspan>` of class `ps` with the same delay as the first and the second output group. The `$` of line 2 has no class. The delay of output group n is greater than the delay of the last key of command n, and for n below 3 it is less than the delay of the first key of command n + 1.
-  - *Cursor.* The file has exactly one `<rect>` of class `cursor`. It is inside the third output group, has no `opacity` attribute, has the same delay as that group and one `for-` class.
-  - *Pace.* The first key has a delay of at least 200. Within a command, the delays of successive keys differ by 40 to 250. From the last key of a command to its output group is 150 to 600. From an output group to the first key of the next command is 200 to 800.
+  - *Keys.* Every character of a command other than a space is the only content of its own `<tspan>` of class `key`. The file has exactly 20 such elements (6 and 14) and no other element of class `key`. Each has one `at-` class and no `for-` class, and an `x` equal to 16 + 8.4 × (2 + position), within 0.05. In document order the 20 delays increase strictly.
+  - *Carets.* The file has exactly 23 `<rect>` elements of class `caret`: for each command of length n, one for each position 0 to n, with `x` equal to 16 + 8.4 × (2 + position) within 0.05, `width="8"`, `height="16"`, `y` equal to the `y` of the command's `<text>` minus 13, and `opacity="0"`. Each has one `at-` class and one `for-` class. In document order the carets tile the time from 0 to the delay of the second output group: the first has delay 0, and each caret's delay plus its duration equals the delay of the next caret, or for the last caret the delay of the second output group. For every key at position j, the caret at position j + 1 of the same command has the same delay.
+  - *Outputs.* The file has exactly two `<g>` elements of class `out`, each with one `at-` class and no `for-` class. Lines 3 to 13 are inside the first and lines 15 to 20 inside the second; lines 1, 2 and 14 are inside neither. The `$` of line 14 is a `<tspan>` of class `ps` with the same delay as the first output group. The `$` of lines 2 and 20 has no class. The delay of the first output group is greater than the delay of the last key of the first command and less than the delay of the first key of the second; the delay of the second output group is greater than the delay of the last key of the second command.
+  - *Cursor.* The file has exactly one `<rect>` of class `cursor`. It is inside the second output group, has no `opacity` attribute, has the same delay as that group and one `for-` class.
+  - *Pace.* The first key has a delay of at least 200. Within a command, the delays of successive keys differ by 40 to 250. From the last key of a command to its output group is 150 to 600. From the first output group to the first key of the second command is 200 to 800.
 
   *Test: automated; read classes from the element tree and times from the parsed style sheet.*
 
 ### Rendering on GitHub
 
-AC-19 to AC-21 and AC-27 are checked by eye on the GitHub page of the branch and recorded in the pull request.
+AC-54 to AC-56 are checked by eye on the GitHub page of the branch `15-profile-upgrade` and recorded in pull request #16.
 
-- **AC-19. Light, dark and narrow (amended by #15).** The header shows the light image in the light theme and the dark image in the dark theme; in each, after the motion has ended, all 22 lines of Appendix A are visible, no line runs outside the window and no text overlaps the dot motif. The four buttons show in the matching theme, in the order of Appendix F, on one row on a desktop. At a viewport 360 px wide: the page does not scroll sideways; the header image is at least 286 px wide, so that its 14-unit type renders at 10 px or more, and every line can be read without zooming; the buttons are each fully visible at 108 px wide on at most two rows; and every table, once its section is opened, scrolls inside its own box. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request, with the measured width of the header image at 360 px.*
-- **AC-20. Typing, reduced motion and no motion (amended by #15).** Without a reduced-motion setting, a fresh load of the branch page shows each command typed one character at a time behind a caret, with its output appearing after it, in the order `whoami`, `cat mission.txt`, `ls ./studies/`; all motion has stopped 5 seconds after the image appears; nothing repeats; and no caret remains other than the cursor after the last prompt. With the operating system or the browser set to prefer reduced motion (`prefers-reduced-motion: reduce`), a fresh load shows the complete header at once with a steady cursor, and that picture is identical to the resting picture without the setting. This is checked in a Chromium browser and in Firefox, and in Safari if one is at hand. *Test: manual; one screenshot with the setting on, one screen recording or timed note with it off, and the list of browsers used. Method: use the reduced-motion setting of the operating system or of the browser itself, not DevTools media emulation, which does not reach an SVG shown inside `<img>`.*
-- **AC-21. Headings render as headings (amended by #15).** On the same page each of the eight headings shows as a heading with the command in monospace, the dollar sign is visible, the vertical bar in the first heading is visible, and no heading is rendered as mathematics or as a table. *Test: manual; visible in the screenshots for AC-19.*
-- **AC-27. Buttons and sections work (new in #15).** On the branch page: `[ studies ]` moves the page to the heading `$ ls ./studies`; `[ writing ]`, `[ contact ]` and `[ cv ]` open the writing, contact and experience pages of `iam-amos.io`, and each loads; each button can be reached with the Tab key, shows a focus ring and is announced by its word. Each of the ten sections is closed on load, opens and closes with a click and with the keyboard, and shows its full content when open; the distance figure appears in the theme of the page when its section is opened. *Test: manual; a note in the pull request listing the four targets reached and the ten sections opened.*
+- **AC-54. Light, dark and narrow.** The header shows the light image in the light theme and the dark image in the dark theme; in each, after the motion has ended, all 20 lines of Appendix A are visible and no line runs outside the window. The four buttons show in the matching theme, in the order of Appendix C, on one row on a desktop. At a viewport 360 px wide: the page does not scroll sideways; the header image is at least 286 px wide, so that its 14-unit type renders at 10 px or more, and every line can be read without zooming; the buttons are each fully visible at their own width on at most two rows; and the stack table scrolls inside its own box if it is wider than the column. Each of the six headings shows as a heading with the command in monospace and a visible dollar sign, and none is rendered as mathematics. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request, with the measured width of the header image at 360 px.*
+- **AC-55. Typing and reduced motion.** Without a reduced-motion setting, a fresh load of the branch page shows `whoami` typed one character at a time behind a caret, then its output, then `cat mission.txt` typed and its output; all motion has stopped 5 seconds after the image appears; nothing repeats; and no caret remains other than the cursor after the last prompt. With the browser or the operating system set to prefer reduced motion, a fresh load shows the complete header at once with a steady cursor, identical to the resting picture without the setting. *Test: manual; one screenshot with the setting on and a timed note or recording with it off, with the browsers used (a Chromium browser and Firefox; Safari if one is at hand). Method: the reduced-motion setting of the browser itself or of the operating system, not DevTools media emulation, which does not reach an SVG shown inside `<img>`.*
+- **AC-56. Links and sections work.** On the branch page, signed out of GitHub: each of the four buttons opens its target of Appendix C and the target loads; each button can be reached with the Tab key, shows a focus ring and is announced by its label; each of the six repository links in the research section opens a public repository; the link in the writing section opens the writing page of `iam-amos.io`; and each of the two `<details>` elements is closed on load and opens and closes with a click and with the keyboard. *Test: manual; a note in the pull request listing the eleven targets reached.*
 
-## Appendix A: the 22 text lines of the header
+### Withdrawn criteria
 
-Amended by #15: the words are those of #13, wrapped for a window 400 units wide. In document order. A double space in the source may separate columns; after collapsing white space each line reads as below.
+AC-1 to AC-27 are withdrawn (decision D-33). AC-28 and AC-29 were never used.
+
+| Withdrawn | What it was | Successor |
+|---|---|---|
+| AC-1 | Header block | AC-30 |
+| AC-2 | Header alt text | AC-31 |
+| AC-3 | Line pin, later the inventory | AC-35, AC-36, AC-43 |
+| AC-4 | Eight headings | AC-33 |
+| AC-5 | 101 recorded facts of the earlier README | AC-35, with a new list |
+| AC-6 | 28 link targets | AC-36, with eleven |
+| AC-7 | Private repository | AC-37 |
+| AC-8 | Images | AC-41 |
+| AC-9 | Allowed HTML | AC-42 |
+| AC-10 | Old images removed | AC-43 |
+| AC-11 to AC-18 | Header image: size, safety, text, type, colour, motion, name, parity | AC-45 to AC-52, in that order |
+| AC-19 | Light, dark and narrow | AC-54 |
+| AC-20 | Typing and reduced motion | AC-55 |
+| AC-21 | Headings render as headings | AC-54 |
+| AC-22 | Typed commands | AC-53 |
+| AC-23 | Command bar block | AC-32 |
+| AC-24 | Button images | AC-44 |
+| AC-25 | First-screen block | none; the block is not built |
+| AC-26 | Collapsed sections | AC-34 |
+| AC-27 | Buttons and sections work | AC-56 |
+
+New with no predecessor: AC-38 (no contact details), AC-39 (no tooling terms), AC-40 (earlier content removed).
+
+## Appendix A: the 20 text lines of the header
+
+In document order. A double space in the source may separate columns; after collapsing white space each line reads as below.
 
 | # | Line |
 |---|---|
 | 1 | `amos@nairobi: ~` |
 | 2 | `$ whoami` |
 | 3 | `Amos Bunde` |
-| 4 | `role Head of Data and AI, Inkomoko` |
-| 5 | `location Nairobi, Kenya` |
-| 6 | `focus evaluation and measurement, with` |
-| 7 | `plans written before experiments` |
-| 8 | `links iam-amos.io` |
-| 9 | `linkedin.com/in/amos-bunde` |
-| 10 | `orcid.org/0009-0003-3419-5715` |
-| 11 | `$ cat mission.txt` |
-| 12 | `How wrong is a test set that sits next` |
-| 13 | `to its training data?` |
-| 14 | `Place every test item at its distance` |
-| 15 | `from the training data, then draw the` |
-| 16 | `curve.` |
-| 17 | `$ ls ./studies/` |
-| 18 | `crop-maps/ novel-view-3d/` |
-| 19 | `reward-gaming/ eval-monitor/` |
-| 20 | `runtime-simulator/ regenerated-benchmark/` |
-| 21 | `honest-abstention/` |
-| 22 | `$` |
+| 4 | `Research Scientist` |
+| 5 | `Empirical AI Research and Measurement` |
+| 6 | `role Head of Data and AI, Inkomoko` |
+| 7 | `location Nairobi, Kenya` |
+| 8 | `open to relocation` |
+| 9 | `experience 12 years building production` |
+| 10 | `data and AI systems` |
+| 11 | `education MSc Distinction, Liverpool` |
+| 12 | `John Moores University` |
+| 13 | `languages English, Swahili` |
+| 14 | `$ cat mission.txt` |
+| 15 | `Every study starts from a plan with` |
+| 16 | `numbered predictions committed before any` |
+| 17 | `result, and the write-ups report the` |
+| 18 | `predictions that failed as plainly as the` |
+| 19 | `ones that held.` |
+| 20 | `$` |
 
 ## Appendix B: alt text of the header image
 
-Unchanged by #15. One line, no line breaks, no double quotation marks:
+One line, no line breaks, no double quotation mark, `<`, `>` or `&`:
 
 ```text
-Terminal window. $ whoami: Amos Bunde. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya. focus: evaluation and measurement, with plans written before experiments. links: iam-amos.io, linkedin.com/in/amos-bunde, orcid.org/0009-0003-3419-5715. $ cat mission.txt: How wrong is a test set that sits next to its training data? Place every test item at its distance from the training data, then draw the curve. $ ls ./studies/: crop-maps, novel-view-3d, reward-gaming, eval-monitor, runtime-simulator, regenerated-benchmark, honest-abstention.
+Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held.
 ```
 
-## Appendix C: the eight edits of issue #13 (record only)
+## Appendix C: the link bar
 
-This appendix records what #13 changed in the first baseline (A-1). From #15 no criterion refers to it: the headings are fixed by Appendix H and the content by Appendices D and E.
+In this order (AC-32, AC-44). LABEL is the alt text, the `<title>` of both images and the text between the brackets. W is the `width` attribute in the README and the width of the view box.
 
-| Edit | Baseline line | Baseline text | Text after #13 |
-|---|---|---|---|
-| C-1 | inserted before line 6 | (none) | ``## `$ cat held-out-distance.md` `` |
-| C-2 | 23 | `## The studies` | ``## `$ ls ./studies` `` |
-| C-3 | 37 | `### Predictions I got wrong` | ``### `$ cat predictions-i-got-wrong.md` `` |
-| C-4 | 46 | `## Open questions` | ``## `$ cat open-questions.md` `` |
-| C-5 | 54 | `## Technical skills` | ``## `$ cat technical-skills.md` `` |
-| C-6 | 67 | `## Background` | ``## `$ ls ./background` `` |
-| C-7 | 119 | `## How I work` | ``## `$ cat how-i-work.md` `` |
-| C-8 | 32 | first cell linked to the private repository | `Real regression, or a broken measurement?` as plain text |
+| # | NAME | LABEL | Text drawn | W | `href` |
+|---|---|---|---|---|---|
+| 1 | `resume` | `resume.pdf` | `[ resume.pdf ]` | 134 | `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` |
+| 2 | `site` | `iam-amos.io` | `[ iam-amos.io ]` | 142 | `https://iam-amos.io` |
+| 3 | `linkedin` | `linkedin` | `[ linkedin ]` | 116 | `https://www.linkedin.com/in/amos-bunde` |
+| 4 | `orcid` | `orcid` | `[ orcid ]` | 90 | `https://orcid.org/0009-0003-3419-5715` |
 
-## Appendix D: recorded facts
+Image files: `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg`.
 
-Each line below is one string that must occur in `README.md` exactly as written (AC-5). The minus signs are U+2212, as in the baseline.
+## Appendix D: headings and role openings
 
-Numbers and measurements:
+The six heading lines, in order (AC-33). Each is two hash marks, one space and one code span, with nothing after the closing backtick.
 
 ```text
-0.29 to 0.21
-3,286 fields
-Busia County, Kenya
-1.9 dB of PSNR
-depth error rose only 3%
-20% of episodes
-all 11 regressions of 5 points or more
-3 of 18 clean runs
-17 of 18
-about 20% error
-gradient boosting rose to 50%
-30% repeat error
-Nine open image-text and audio-text models
-72 items per task
-two of six image tasks
-4.5-point regression
-8.5-point gain
-GC-Accuracy
-1.02 against 1.08
-difference −0.059
-95% interval −0.101 to −0.018
-18 parameters of a fitted growth curve
-Beyond 400 m
-twelve years
-3% against 56%
-88% of episodes
-only 20% of the time
-only a tenth of the loss
-615 health care workers
-About 250,000 transactions a day
-99.95% uptime
-cut referral payouts by 60%
-35 AfriXNLI task configurations
-18 African languages
-200 documents produced 1 distinct prompt
-Issue #3930
-proposed patch #3932
-closed without merge
-87% fewer parameters
-33 ms to 0.5 ms
-sensitivity held at 98.2%
-Nov 2026
-0.32 to 0.24
-0.22 to 0.16
-near 0.16
-2.15 times
-1.1 times
-3.45 times
-2.25 times
-0.93 times
-95% intervals from a cluster bootstrap
-0009-0003-3419-5715
+## `$ cat summary.txt`
+## `$ ls ./research`
+## `$ cat experience.log`
+## `$ cat stack.txt`
+## `$ ls ./writing`
+## `$ cat education.txt`
 ```
 
-Named people, places, organisations, projects and courses:
+The seven role openings of the experience section, in order (AC-34). Each role line begins with one of them.
 
 ```text
-Head of Data and AI at Inkomoko in Nairobi
-Afya Gemma
-Aga Khan University Hospital
-Kenyan Ministry of Health guidelines
-Google GenAI Accelerator Award
-Research and clinical data platform, Aga Khan University
-Kenya and Pakistan
-NIH-funded consortium
-Commercial data platform, Copia Global
-EleutherAI/lm-evaluation-harness
-Agent-Arena
-corpus-gate
-anomaly-desk
-grounding-conditional-eval
-UdaciMed
-MSc in Computing and Information Systems, Liverpool John Moores University
-AI-Driven Workload and Energy Optimization for Exascale Scientific Computing
-Udacity Nanodegree, Machine Learning Model Optimization
+**Head of Data and AI, Inkomoko.** Aug 2026 – Present.
+**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.
+**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.
+**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.
+**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.
+**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.
+**Earlier, 2014–2017.**
+```
+
+## Appendix E: the resume fact inventory
+
+101 strings, one per line (AC-35). Each occurs in `README.md` exactly as written here, including the en dashes in date ranges, the middle dots and the straight apostrophes. Each is taken from the resume of assumption A-20; where the resume sets a phrase across two columns or two lines, the string joins its parts in reading order (A-31, D-27).
+
+```text
+Amos Bunde
+Research Scientist · Empirical AI Research and Measurement
+Head of Data and AI, Inkomoko
+Nairobi, Kenya · open to relocation
+12 years building production data and AI systems
+MSc Distinction, Liverpool John Moores University
+English, Swahili
+numbered predictions committed before any result
+the predictions that failed as plainly as the ones that held
+Empirical researcher with a statistics background
+a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance
+calcium imaging pipelines scored against simulated ground truth
+What a persuasion score measures
+3,939 ratings of 1,313 arguments on 75 claims
+individual rater (90.6%)
+reliability of 0.25
+Nine predictions, two of them failed
+Real-time against offline calcium imaging, scored on ground truth
+Neurofinder recording with 330 labelled cells
+79% of cells after a 20-second start and 99% by the end
+agreeing at 0.97 with the offline result
+Ten predictions: three supported, five mixed, two not supported
+When the harness breaks the rule
+1 in 41, against my prediction of at least 30%
+from 71% to 38%
+If an agent learns to game one grader, does it game another?
+Of 108 PPO policies trained from scratch
+gamed the unseen fourth in 20% of episodes
+Ten predictions fixed in advance
+Does error grow with distance from the training data, and the same way for every model?
+up to 3.45 times for gradient boosting
+0.93 times, interval 0.71 to 1.16
+Stress tests for agent monitors
+At a 1% alarm rate
+Evaluation defects in public tools
+EleutherAI's lm-evaluation-harness (issue #3930)
+35 AfriXNLI task configurations across 18 languages
+a 0.045 drop in standard accuracy showed as a 0.085 gain
+Aug 2026 – Present
+lender operating in five countries
+Data Strategy 2026–2029
+one versioned file per source table
+Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering
+Aga Khan University
+Sep 2022 – Oct 2026
+teams in Kenya and Pakistan
+Promoted from senior engineer (2022) to lead (2023) to manager (2025)
+reported to the Chief Data Officer
+Afya Gemma, a MedGemma-based clinical decision support system
+won a Google GenAI Accelerator Award
+Reading 37 transcripts
+recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer
+165 queries in 4 arms
+7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers)
+a silent failure missed across four releases
+from three to eight engineers across Kenya and Pakistan
+NIH-funded Uzima-DS consortium (University of Michigan, KEMRI)
+Senior Data Warehouse and Data Platform Manager, Copia Global
+Feb 2020 – Aug 2022
+cut referral programme payouts by 60%
+about 250,000 transactions a day at 99.95% uptime
+Data Engineering Lead (Contract), Zubale
+Sep 2020 – Aug 2021
+Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%
+Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions
+May 2019 – Jan 2020
+customer-360 data marts
+Senior Data Analytics and Support Engineer, Cropnuts
+Jan 2018 – Apr 2019
+soil data collection across Kenya, Senegal and Nigeria
+Earlier, 2014–2017
+Software Developer, SkyTOP Technologies
+Data Systems Analyst, Kenya National Examinations Council
+Research Assistant, Redbric Consultancy
+Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS)
+PPO (Stable-Baselines3)
+exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals
+Suite2p, Neurofinder
+Python, SQL, Bash; MPI, OpenMP, CUDA; Linux, Docker, Kubernetes, GitHub Actions; AWS, Google Cloud, Azure
+12 published articles on AI evaluation and measurement
+A paper on failure and recovery measured on a computing platform
+MSc, Computing and Information Systems, Distinction
+Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026
+Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure
+BSc, Applied Statistics with Computing
+University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015
+English (fluent), Swahili (native)
+Stanford University, Agentic AI (Nov 2026)
+Stanford University, Human-Centered Generative AI
+MIT Professional Education, Data Leadership, AI, Cloud and Governance
+Saïd Business School, University of Oxford, Leading AI Implementation
 Udacity Nanodegree, Responsible AI
-Stanford University, Agentic AI; BlueDot Impact, Technical AI Safety
-HLRS Stuttgart: MPI, OpenMP and CUDA
-non-separable-uq
-ubuntu-rl
-Your Eval Harness Is Optimizing a Number That Hides the Thing You Care About
-Our Clinical RAG Evaluation Was Rewarding the Wrong Behaviour
-Static vs Dynamic Quantization: What Actually Breaks, and When
+ISO 42001 AI management standards
+Udacity Nanodegree, Machine Learning Model Optimization
+BlueDot Impact (2025): Technical AI Safety
+O'Reilly and Particular Software (2025)
+HLRS, University of Stuttgart (2025)
+Google Cloud (2025): AI Infrastructure series
+Linux Foundation and Tetrate (2024–2025)
+NVIDIA and Red Hat (2024)
+Microsoft (2023): Certified: Azure Data Fundamentals
 ```
 
-Skills table, section labels and working rules:
+## Appendix F: the eleven link targets
+
+The complete set (AC-36). Targets 1 to 4 are the link bar, 5 to 10 the research section in order, 11 the writing section.
 
 ```text
-Evaluation engineering
-Statistics for evals
-Models, RL and agents
-Retrieval
-Performance
-Data platforms
-Infrastructure
-Languages
-Inspect AI, lm-evaluation-harness, Langfuse
-PyTorch, Hugging Face Transformers, PPO, CLIP, SigLIP and CLAP
-pgvector, Qdrant, FAISS, LanceDB, Elasticsearch
-MPI, OpenMP, CUDA
-Databricks, Delta Lake, Iceberg, PostgreSQL and PostGIS, ClickHouse, BigQuery, Redshift
-Terraform, Kubernetes, k3s, Helm, Docker, GitHub Actions; AWS, Azure, Google Cloud; Prometheus, Grafana, OpenTelemetry
-Python, SQL, Bash, C++, TypeScript
-Production systems I have led
-Open source
-Writing
-Learning log: what I studied and what I made with it
-The plan, the splits and the metrics are written down before the full run.
-Every number in a README comes from a committed result file.
-Failed predictions and noisy measurements go in the report, with the reason if I know it.
-One issue, one branch, one pull request.
-```
-
-## Appendix E: the 28 link targets
-
-Amended by #15. The first 25 are the targets the README had after #13. The last three are added by the command bar (Appendix F); its fourth target, `https://iam-amos.io/writing/`, was already in the list.
-
-```text
-https://github.com/AmosBunde/crop-map-spatial-validation/blob/main/FOLLOW_UP_PLAN.md
+https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf
 https://iam-amos.io
 https://www.linkedin.com/in/amos-bunde
 https://orcid.org/0009-0003-3419-5715
-https://github.com/AmosBunde/crop-map-spatial-validation
-https://iam-amos.io/work/crop-map-spatial-validation/
-https://github.com/AmosBunde/Novel-View_3D-reconstruction-evaluation
+https://github.com/AmosBunde/Moved-Minds_what-a-persuasion-score-measures
+https://github.com/AmosBunde/Live-Trace
+https://github.com/AmosBunde/Phantom-Violation_agent-harness-artifact-attribution
 https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments
-https://github.com/AmosBunde/Tensor-Workload_runtime-simulator
-https://github.com/AmosBunde/Procedural-Multimodal_benchmark-reliability-suite
+https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests
 https://github.com/AmosBunde/grounding-conditional-eval
-https://iam-amos.io/projects/
-https://github.com/EleutherAI/lm-evaluation-harness/issues/3930
-https://github.com/EleutherAI/lm-evaluation-harness/pull/3932
-https://github.com/AmosBunde/Agent-Arena
-https://github.com/AmosBunde/corpus-gate
-https://github.com/AmosBunde/anomaly-desk
-https://www.linkedin.com/pulse/your-eval-harness-optimizing-number-hides-thing-you-care-amos-b--3ourf/
-https://www.linkedin.com/pulse/our-clinical-rag-evaluation-rewarding-wrong-behaviour-amos-b--kkv7f/
-https://www.linkedin.com/pulse/static-dynamic-quantization-what-actually-breaks-when-amos-b--w6qsf/
 https://iam-amos.io/writing/
-https://github.com/AmosBunde/UdaciMed
-https://github.com/AmosBunde/non-separable-uq
-https://github.com/AmosBunde/ubuntu-rl
-analysis/held-out-distance/
-#-ls-studies
-https://iam-amos.io/contact/
-https://iam-amos.io/experience/
 ```
 
-## Appendix F: the command bar
+## Appendix G: the text of `README.md`
 
-New in #15. In this order (AC-23, AC-24).
+The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 still pass.
 
-| # | Name (alt text, `<title>`) | Text drawn on the button | `href` | Image files |
-|---|---|---|---|---|
-| 1 | `studies` | `[ studies ]` | `#-ls-studies` | `assets/cmd-studies-dark.svg`, `assets/cmd-studies-light.svg` |
-| 2 | `writing` | `[ writing ]` | `https://iam-amos.io/writing/` | `assets/cmd-writing-dark.svg`, `assets/cmd-writing-light.svg` |
-| 3 | `contact` | `[ contact ]` | `https://iam-amos.io/contact/` | `assets/cmd-contact-dark.svg`, `assets/cmd-contact-light.svg` |
-| 4 | `cv` | `[ cv ]` | `https://iam-amos.io/experience/` | `assets/cmd-cv-dark.svg`, `assets/cmd-cv-light.svg` |
+`````markdown
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held." width="400">
+  </picture>
+</p>
 
-## Appendix G: the first-screen block
+<p align="center">
+  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
+  <a href="https://iam-amos.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="iam-amos.io" width="142"></picture></a>
+  <a href="https://www.linkedin.com/in/amos-bunde"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="linkedin" width="116"></picture></a>
+  <a href="https://orcid.org/0009-0003-3419-5715"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-orcid-dark.svg"><img src="assets/btn-orcid-light.svg" alt="orcid" width="90"></picture></a>
+</p>
 
-New in #15 (AC-25). Every word is in the README after #13: the introduction line is unchanged, and each list item is the first cell of a studies-table row followed by the opening of its second cell.
+## `$ cat summary.txt`
 
-The introduction line:
+Empirical researcher with a statistics background and 12 years building production data and AI systems. I design experiments on AI systems and the measurements behind them, and I try hardest to break the results I most want to be true: every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held. My work spans psychometrics of AI evaluation (a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance), neuroscience methods (calcium imaging pipelines scored against simulated ground truth), and how agents, monitors and evaluation harnesses actually behave. Each study ends in a full written report with its argument, methods, figures and limits.
+
+## `$ ls ./research`
+
+- **[What a persuasion score measures.](https://github.com/AmosBunde/Moved-Minds_what-a-persuasion-score-measures)** Took apart Anthropic's public persuasion dataset (3,939 ratings of 1,313 arguments on 75 claims) with a mixed model of the shift. Almost all of the variance was the individual rater (90.6%); single arguments had a reliability of 0.25. Nine predictions, two of them failed.
+- **[Real-time against offline calcium imaging, scored on ground truth.](https://github.com/AmosBunde/Live-Trace)** Validated on a real Neurofinder recording with 330 labelled cells. Real-time processing found 79% of cells after a 20-second start and 99% by the end, with traces agreeing at 0.97 with the offline result. Ten predictions: three supported, five mixed, two not supported.
+- **[When the harness breaks the rule.](https://github.com/AmosBunde/Phantom-Violation_agent-harness-artifact-attribution)** Injected one evaluation-harness defect at a time into an open-weight agent's episodes. Defects rarely created violations (1 in 41, against my prediction of at least 30%), but building the prompt without the chat template hid them, cutting the measured violation rate from 71% to 38%.
+- **[If an agent learns to game one grader, does it game another?](https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments)** Of 108 PPO policies trained from scratch, those trained on three exploit types gamed the unseen fourth in 20% of episodes; those trained without exploits never did. Ten predictions fixed in advance.
+- **Does error grow with distance from the training data, and the same way for every model?** Placed every test item from three studies at its measured distance from training. Error rose with distance in every directly fitted predictor (up to 3.45 times for gradient boosting), while outputs constrained by a model of the problem, radiance-field depth and a mechanistic simulator, stayed near their in-distribution error (0.93 times, interval 0.71 to 1.16).
+- **[Stress tests for agent monitors.](https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests)** At a 1% alarm rate, monitors caught a minority of honest policy violations, and a new kind of violation at about chance.
+- **[Evaluation defects in public tools.](https://github.com/AmosBunde/grounding-conditional-eval)** Diagnosed a defect in EleutherAI's lm-evaluation-harness (issue #3930) in which 35 AfriXNLI task configurations across 18 languages rendered one identical prompt for every document, and proposed the patch. GC-Accuracy, an open metric that credits honest abstention: a retrieval fix that read as a 0.045 drop in standard accuracy showed as a 0.085 gain.
+
+## `$ cat experience.log`
+
+**Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
+
+- Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
+- Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
+
+**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
+
+*Model evaluation and investigation*
+
+- Built Afya Gemma, a MedGemma-based clinical decision support system grounded in national guidelines, with its evaluation harness and safety gates; it reached daily use by doctors and won a Google GenAI Accelerator Award.
+- Reading 37 transcripts showed the accuracy metric was paying the model to guess, so a safer retrieval fix scored as a regression; this led to GC-Accuracy.
+- Found that abbreviation expansion left parentheses attached to tokens: recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer.
+- Built a stage-attribution harness over 165 queries in 4 arms that assigns each loss to the retrievers, the fusion or the reranker; after a label audit, 7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers).
+- Traced unit-less dosing tables to a duplicated Python function that turned a blocking safety check into a warning, and designed a deterministic kill switch; built a judge-free release gate that caught a silent failure missed across four releases.
+
+*Leadership and platform*
+
+- Grew the function from three to eight engineers across Kenya and Pakistan and developed two engineers into technical leads.
+- Built the research and clinical data platform for the hospital and the NIH-funded Uzima-DS consortium (University of Michigan, KEMRI), with agreed service levels.
+
+**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022. Nairobi, Kenya · Kenya and Uganda.
+
+- Shipped a recommendation API (LightGBM LambdaMART) that cut referral programme payouts by 60%; ran the platform behind about 250,000 transactions a day at 99.95% uptime.
+
+**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021. Remote, Mexico.
+
+- Re-architected the financial data platform on Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%; built and led a two-engineer team.
+
+**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020. Nairobi, Kenya.
+
+- Delivered dashboards, customer-360 data marts and machine learning models, and directed analytics operations.
+
+**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
+
+- Built production chemometric calibration models for soil spectroscopy, supporting soil data collection across Kenya, Senegal and Nigeria.
+
+**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Research Assistant, Redbric Consultancy; Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS).
+
+## `$ cat stack.txt`
+
+| Area | Skills |
+|---|---|
+| **Experiments on AI systems** | Behavioural experiments on open-weight language models and agents, matched-episode designs, injected faults, held-out conditions; PyTorch, NumPy; PPO (Stable-Baselines3), custom environments with exact ground truth |
+| **Statistics and design** | Pre-registered experiments; exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals; mixed models and variance components; sequential tests with controlled false alarms; coverage checks by simulation against a known truth; seed-noise floors |
+| **Neuroscience and modelling** | Calcium imaging simulation, motion correction and cell detection scored against ground truth (Suite2p, Neurofinder); radiance fields and structure from motion written from scratch; simulators calibrated on measurements |
+| **Computing** | Python, SQL, Bash; MPI, OpenMP, CUDA; Linux, Docker, Kubernetes, GitHub Actions; AWS, Google Cloud, Azure |
+
+## `$ ls ./writing`
+
+- Full research reports with pre-registered plans, figures, intervals and limits for every study.
+- 12 published articles on AI evaluation and measurement at [iam-amos.io](https://iam-amos.io/writing/).
+- A paper on failure and recovery measured on a computing platform.
+
+## `$ cat education.txt`
+
+- **MSc, Computing and Information Systems, Distinction.** Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure.
+- **BSc, Applied Statistics with Computing.** University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015.
+
+Languages: English (fluent), Swahili (native).
+
+<details>
+<summary><b>Executive and professional education</b></summary>
+
+- Stanford University, Agentic AI (Nov 2026): agentic system architecture, test-time compute scaling, self-improving AI methods, tool integration, memory systems engineering, multi-step reasoning, agent evaluation frameworks.
+- Stanford University, Human-Centered Generative AI.
+- MIT Professional Education, Data Leadership, AI, Cloud and Governance.
+- Saïd Business School, University of Oxford, Leading AI Implementation.
+- Udacity Nanodegree, Responsible AI: three courses (Generative AI Data Ethics, Data Governance for Generative AI, Generative AI Data Management) covering ISO 42001 AI management standards, AI risk assessment, AI governance framework design, AI regulatory compliance, algorithmic auditing, bias mitigation for generative AI, human-in-the-loop system design, AI incident management, synthetic data and RAG architecture.
+- Udacity Nanodegree, Machine Learning Model Optimization: model deployment, LLM inference optimization, hardware-aware model optimization, deep learning model optimization, model evaluation, model profiling.
+
+</details>
+
+<details>
+<summary><b>Courses and certifications</b></summary>
+
+- BlueDot Impact (2025): Technical AI Safety.
+- O'Reilly and Particular Software (2025): Reinforcement Learning with LLMs; Designing Distributed Systems; Distributed Systems Design Fundamentals.
+- HLRS, University of Stuttgart (2025): Advanced Parallel Programming with MPI and OpenMP; GPU Programming Using CUDA; Unlocking HPC Performance with AMD Tools and GPUs.
+- Google Cloud (2025): AI Infrastructure series: AI Hypercomputer, Cloud TPUs, Cloud GPUs.
+- Linux Foundation and Tetrate (2024–2025): Kubernetes and Containers Fundamentals; Helm; Prometheus; Fluentd and Fluent Bit; Service Mesh; Istio Fundamentals.
+- NVIDIA and Red Hat (2024): AI Infrastructure and Operations Fundamentals; Cloud-Native Development with OpenShift and Kubernetes.
+- Microsoft (2023): Certified: Azure Data Fundamentals.
+
+</details>
+`````
+
+## Appendix H: strings that may not appear
+
+Compared without regard to case (AC-39, decision D-23).
 
 ```text
-I am Head of Data and AI at Inkomoko in Nairobi, with twelve years in data, machine learning and platform engineering. [Portfolio](https://iam-amos.io) | [LinkedIn](https://www.linkedin.com/in/amos-bunde) | [ORCID](https://orcid.org/0009-0003-3419-5715)
+claude
+coding agent
+agentic coding
+factory
+research automation
+AI tools are central
+experiment bank
+specification through tests
 ```
-
-The three list items:
-
-```text
-- [How much does a random split overstate crop-map accuracy?](https://github.com/AmosBunde/crop-map-spatial-validation) Macro-F1 fell from 0.29 to 0.21 when a whole image tile was held out instead of random fields (3,286 fields, Busia County, Kenya).
-- [Does the usual held-out-view test flatter a 3D reconstruction?](https://github.com/AmosBunde/Novel-View_3D-reconstruction-evaluation) Holding out a whole patch of viewing directions cost 1.9 dB of PSNR, while depth error rose only 3%.
-- [If an agent learns to game one grader, does it game another?](https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments) Agents trained to game three exploit types gamed an unseen fourth in 20% of episodes. Agents trained without exploits never did.
-```
-
-## Appendix H: headings, sections and summaries
-
-Amended by #15 (AC-4, AC-26).
-
-Headings: the eight heading lines of the README, in order. Each is the hash marks, one space and one code span, with nothing after the closing backtick. The first is new in #15; the other seven are unchanged.
-
-```text
-## `$ ls ./studies | head -3`
-## `$ cat held-out-distance.md`
-## `$ ls ./studies`
-### `$ cat predictions-i-got-wrong.md`
-## `$ cat open-questions.md`
-## `$ cat technical-skills.md`
-## `$ ls ./background`
-## `$ cat how-i-work.md`
-```
-
-Sections: the `<details>` elements under each heading, in order, with the inner HTML of each `<summary>` and what the element holds. "Lead-in" means the sentence that opened the section after #13; it moves into the summary and is not repeated inside.
-
-| # | Under the heading | Inner HTML of `<summary>` | Holds |
-|---|---|---|---|
-| 1 | `$ cat held-out-distance.md` | `A model is usually scored on test data that sits next to its training data: neighbouring fields, neighbouring camera positions, workloads of the same size.` | The rest of the opening paragraph, beginning "Deployment asks for something further away."; the distance figure; its caption; the three paragraphs that begin "**Every predictor fitted directly**", "**The test.**" and "**What it means, and does not.**" |
-| 2 | `$ ls ./studies` | `Each is small and complete: a plan written before the experiments ran, tests, committed result files, and a <code>REPORT.md</code> that says which predictions failed.` | The studies table: header, separator and seven rows |
-| 3 | `$ cat predictions-i-got-wrong.md` | `I keep these in the reports, because a write-up with no failed predictions usually means the predictions were written afterwards.` | The four predictions |
-| 4 | `$ cat open-questions.md` | `<b>Open questions</b>` | The five open questions |
-| 5 | `$ cat technical-skills.md` | `<b>Technical skills</b>` | The skills table: header, separator and eight rows |
-| 6 | `$ ls ./background` | `<b>Production systems I have led</b>` | Unchanged |
-| 7 | `$ ls ./background` | `<b>Open source</b>` | Unchanged |
-| 8 | `$ ls ./background` | `<b>Writing</b>` | Unchanged |
-| 9 | `$ ls ./background` | `<b>Learning log: what I studied and what I made with it</b>` | Unchanged |
-| 10 | `$ cat how-i-work.md` | `<b>How I work</b>` | The four working rules |
