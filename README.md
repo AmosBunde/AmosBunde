@@ -1,128 +1,114 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/terminal-dark.svg">
-    <img src="assets/terminal-light.svg" alt="Terminal window. $ whoami: Amos Bunde. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya. focus: evaluation and measurement, with plans written before experiments. links: iam-amos.io, linkedin.com/in/amos-bunde, orcid.org/0009-0003-3419-5715. $ cat mission.txt: How wrong is a test set that sits next to its training data? Place every test item at its distance from the training data, then draw the curve. $ ls ./studies/: crop-maps, novel-view-3d, reward-gaming, eval-monitor, runtime-simulator, regenerated-benchmark, honest-abstention." width="720">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held." width="400">
   </picture>
 </p>
 
-## `$ cat held-out-distance.md`
+<p align="center">
+  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
+  <a href="https://iam-amos.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="iam-amos.io" width="142"></picture></a>
+  <a href="https://www.linkedin.com/in/amos-bunde"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="linkedin" width="116"></picture></a>
+  <a href="https://orcid.org/0009-0003-3419-5715"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-orcid-dark.svg"><img src="assets/btn-orcid-light.svg" alt="orcid" width="90"></picture></a>
+</p>
 
-A model is usually scored on test data that sits next to its training data: neighbouring fields, neighbouring camera positions, workloads of the same size. Deployment asks for something further away. I went back to the per-item results of three of my studies, placed every test item at its actual distance from the training data, and drew the curve.
+## `$ cat summary.txt`
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="analysis/held-out-distance/docs/img/distance-dark.svg">
-  <img src="analysis/held-out-distance/docs/img/distance-light.svg" alt="Three panels. Crop maps, in macro-F1: the temporal CNN falls from 0.32 to 0.24 with distance and the forest on the raw series from 0.22 to 0.16, while the forest on growth-curve parameters stays near 0.16 throughout. Novel-view 3D: image error rises to 2.15 times its near-training value while depth error stays near 1.1 times. Runtime prediction: gradient boosting rises to 3.45 times and log-linear regression to 2.25 times, while the mechanistic simulator stays near 0.93 times." width="100%">
-</picture>
+Empirical researcher with a statistics background and 12 years building production data and AI systems. I design experiments on AI systems and the measurements behind them, and I try hardest to break the results I most want to be true: every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held. My work spans psychometrics of AI evaluation (a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance), neuroscience methods (calcium imaging pipelines scored against simulated ground truth), and how agents, monitors and evaluation harnesses actually behave. Each study ends in a full written report with its argument, methods, figures and limits.
 
-<sub>Red and grey: fitted directly to the target. Blue: constrained by a model of the problem. Bands are 95% intervals from a cluster bootstrap. Small studies; the confounds are listed in the <a href="analysis/held-out-distance/">write-up, code and data</a>.</sub>
+## `$ ls ./research`
 
-**Every predictor fitted directly to its target got worse with distance.** Two outputs did not: the depth inside a radiance field, and a simulator that adds up operator costs. I noticed that after the fact, so I turned it into a prediction that could fail and tested it where I had not looked.
+- **[What a persuasion score measures.](https://github.com/AmosBunde/Moved-Minds_what-a-persuasion-score-measures)** Took apart Anthropic's public persuasion dataset (3,939 ratings of 1,313 arguments on 75 claims) with a mixed model of the shift. Almost all of the variance was the individual rater (90.6%); single arguments had a reliability of 0.25. Nine predictions, two of them failed.
+- **[Real-time against offline calcium imaging, scored on ground truth.](https://github.com/AmosBunde/Live-Trace)** Validated on a real Neurofinder recording with 330 labelled cells. Real-time processing found 79% of cells after a 20-second start and 99% by the end, with traces agreeing at 0.97 with the offline result. Ten predictions: three supported, five mixed, two not supported.
+- **[When the harness breaks the rule.](https://github.com/AmosBunde/Phantom-Violation_agent-harness-artifact-attribution)** Injected one evaluation-harness defect at a time into an open-weight agent's episodes. Defects rarely created violations (1 in 41, against my prediction of at least 30%), but building the prompt without the chat template hid them, cutting the measured violation rate from 71% to 38%.
+- **[If an agent learns to game one grader, does it game another?](https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments)** Of 108 PPO policies trained from scratch, those trained on three exploit types gamed the unseen fourth in 20% of episodes; those trained without exploits never did. Ten predictions fixed in advance.
+- **Does error grow with distance from the training data, and the same way for every model?** Placed every test item from three studies at its measured distance from training. Error rose with distance in every directly fitted predictor (up to 3.45 times for gradient boosting), while outputs constrained by a model of the problem, radiance-field depth and a mechanistic simulator, stayed near their in-distribution error (0.93 times, interval 0.71 to 1.16).
+- **[Stress tests for agent monitors.](https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests)** At a 1% alarm rate, monitors caught a minority of honest policy violations, and a new kind of violation at about chance.
+- **[Evaluation defects in public tools.](https://github.com/AmosBunde/grounding-conditional-eval)** Diagnosed a defect in EleutherAI's lm-evaluation-harness (issue #3930) in which 35 AfriXNLI task configurations across 18 languages rendered one identical prompt for every document, and proposed the patch. GC-Accuracy, an open metric that credits honest abstention: a retrieval fix that read as a 0.045 drop in standard accuracy showed as a 0.085 gain.
 
-**The test.** In the crop study I gave the same random forest two views of each field: the raw satellite time series, or 18 parameters of a fitted growth curve. The [plan and pass rules](https://github.com/AmosBunde/crop-map-spatial-validation/blob/main/FOLLOW_UP_PLAN.md) were committed before the run, and I wrote that I expected it to fail. It held: the structured model's error ratio from near to far was 1.02 against 1.08, difference −0.059 (95% interval −0.101 to −0.018).
+## `$ cat experience.log`
 
-**What it means, and does not.** The structured model is not the better classifier; it is worse beside the training data, and a neural network beats both everywhere. What the test shows is that everything the raw series adds is gained within a few hundred metres of a training field. Beyond 400 m the two forests score the same. Part of what a flexible model learns is the place it was trained in, and a distance curve shows how much.
+**Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
 
-I am Head of Data and AI at Inkomoko in Nairobi, with twelve years in data, machine learning and platform engineering. [Portfolio](https://iam-amos.io) | [LinkedIn](https://www.linkedin.com/in/amos-bunde) | [ORCID](https://orcid.org/0009-0003-3419-5715)
+- Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
+- Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
 
-## `$ ls ./studies`
+**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
 
-Each is small and complete: a plan written before the experiments ran, tests, committed result files, and a `REPORT.md` that says which predictions failed.
+*Model evaluation and investigation*
 
-| Question | What I found | Built with |
-|---|---|---|
-| [How much does a random split overstate crop-map accuracy?](https://github.com/AmosBunde/crop-map-spatial-validation) | Macro-F1 fell from 0.29 to 0.21 when a whole image tile was held out instead of random fields (3,286 fields, Busia County, Kenya). [Interactive write-up](https://iam-amos.io/work/crop-map-spatial-validation/). | PyTorch, PostGIS, rasterio |
-| [Does the usual held-out-view test flatter a 3D reconstruction?](https://github.com/AmosBunde/Novel-View_3D-reconstruction-evaluation) | Holding out a whole patch of viewing directions cost 1.9 dB of PSNR, while depth error rose only 3%. Radiance field and structure from motion written from scratch. | PyTorch, OpenCV |
-| [If an agent learns to game one grader, does it game another?](https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments) | Agents trained to game three exploit types gamed an unseen fourth in 20% of episodes. Agents trained without exploits never did. | PyTorch, PPO from scratch |
-| Real regression, or a broken measurement? | A monitor for evaluations during training caught all 11 regressions of 5 points or more, with false alerts on 3 of 18 clean runs against 17 of 18 for a simple drop rule. | PyTorch, SciPy |
-| [Can you predict a model's runtime without running it?](https://github.com/AmosBunde/Tensor-Workload_runtime-simulator) | A trace-driven simulator held about 20% error on workloads larger than any it was fitted on, where gradient boosting rose to 50%. Timing noise was high (30% repeat error) and is reported. | PyTorch, CPU only |
-| [Can a regenerated benchmark still rank models?](https://github.com/AmosBunde/Procedural-Multimodal_benchmark-reliability-suite) | Nine open image-text and audio-text models on a benchmark generated from a seed. Regenerated test sets behaved like fresh samples, but 72 items per task fixed the top model only about half the time, and two of six image tasks could not rank any model. | PyTorch, open_clip |
-| [Does standard accuracy punish honest abstention?](https://github.com/AmosBunde/grounding-conditional-eval) | One retrieval fix read as a 4.5-point regression under standard accuracy and an 8.5-point gain under GC-Accuracy. Technical report and open benchmark. | Python |
+- Built Afya Gemma, a MedGemma-based clinical decision support system grounded in national guidelines, with its evaluation harness and safety gates; it reached daily use by doctors and won a Google GenAI Accelerator Award.
+- Reading 37 transcripts showed the accuracy metric was paying the model to guess, so a safer retrieval fix scored as a regression; this led to GC-Accuracy.
+- Found that abbreviation expansion left parentheses attached to tokens: recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer.
+- Built a stage-attribution harness over 165 queries in 4 arms that assigns each loss to the retrievers, the fusion or the reranker; after a label audit, 7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers).
+- Traced unit-less dosing tables to a duplicated Python function that turned a blocking safety check into a warning, and designed a deterministic kill switch; built a judge-free release gate that caught a silent failure missed across four releases.
 
-### `$ cat predictions-i-got-wrong.md`
+*Leadership and platform*
 
-I keep these in the reports, because a write-up with no failed predictions usually means the predictions were written afterwards.
+- Grew the function from three to eight engineers across Kenya and Pakistan and developed two engineers into technical leads.
+- Built the research and clinical data platform for the hospital and the NIH-funded Uzima-DS consortium (University of Michigan, KEMRI), with agreed service levels.
 
-- I expected a held-out viewpoint to damage geometry more than appearance. It was the reverse: 3% against 56%.
-- I expected agents to keep gaming a grader after the exploit became more costly than the task. They stopped as soon as it did.
-- I expected paired item-level tests to detect regressions earlier than unpaired ones. They did not, at matched false-alarm rates.
-- I expected a simulator calibrated only on microbenchmarks to beat a regressor on an unseen thread count. It lost.
+**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022. Nairobi, Kenya · Kenya and Uganda.
 
-## `$ cat open-questions.md`
+- Shipped a recommendation API (LightGBM LambdaMART) that cut referral programme payouts by 60%; ran the platform behind about 250,000 transactions a day at 99.95% uptime.
 
-- Can a model be both structured and competitive beside its training data? The growth-curve forest kept a flat curve by discarding local signal; the harder goal is to keep the curve flat without the loss.
-- Does the near-training part of an error-against-distance curve predict the far part, so the gap can be estimated before far data exists?
-- In the 3D study the held-out views lost image quality but kept their geometry, and view-dependent colour explained only a tenth of the loss. What explains the rest?
-- Agents that learned to game graders went straight for an unfamiliar object in 88% of episodes but succeeded in gaming with it only 20% of the time. Does the habit survive when honest work is also rewarded during training?
-- A simulator calibrated on a busy machine was biased one way and on a quiet machine the other. How should a performance model carry the state of the machine it was calibrated on?
+**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021. Remote, Mexico.
 
-## `$ cat technical-skills.md`
+- Re-architected the financial data platform on Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%; built and led a two-engineer team.
+
+**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020. Nairobi, Kenya.
+
+- Delivered dashboards, customer-360 data marts and machine learning models, and directed analytics operations.
+
+**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
+
+- Built production chemometric calibration models for soil spectroscopy, supporting soil data collection across Kenya, Senegal and Nigeria.
+
+**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Research Assistant, Redbric Consultancy; Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS).
+
+## `$ cat stack.txt`
 
 | Area | Skills |
 |---|---|
-| **Evaluation engineering** | Gold sets and task suites, judge-free graders, LLM judges checked against human marks, CI release gates, sequential regression detection across checkpoints, eval-health checks, defect injection; Inspect AI, lm-evaluation-harness, Langfuse |
-| **Statistics for evals** | Confidence and rank intervals, cluster bootstrap, paired exact tests, correction across repeated checks, recall at a fixed false-positive rate, item quality and label audits |
-| **Models, RL and agents** | PyTorch, Hugging Face Transformers, PPO, CLIP, SigLIP and CLAP; open-weight models on vLLM and llama.cpp; LoRA fine-tuning with decontamination; LangGraph agents with tool allowlists and step budgets |
-| **Retrieval** | Hybrid BM25 plus dense search, rank fusion, cross-encoder reranking, filtered vector search; pgvector, Qdrant, FAISS, LanceDB, Elasticsearch |
-| **Performance** | Inference optimisation (KV caching, INT8 and INT4 quantisation, pruning), latency profiling and p95/p99 budgets, runtime prediction from operator traces; MPI, OpenMP, CUDA |
-| **Data platforms** | Kafka, Spark Structured Streaming, Flink, Airflow, dbt, change data capture; Databricks, Delta Lake, Iceberg, PostgreSQL and PostGIS, ClickHouse, BigQuery, Redshift |
-| **Infrastructure** | Terraform, Kubernetes, k3s, Helm, Docker, GitHub Actions; AWS, Azure, Google Cloud; Prometheus, Grafana, OpenTelemetry |
-| **Languages** | Python, SQL, Bash, C++, TypeScript |
+| **Experiments on AI systems** | Behavioural experiments on open-weight language models and agents, matched-episode designs, injected faults, held-out conditions; PyTorch, NumPy; PPO (Stable-Baselines3), custom environments with exact ground truth |
+| **Statistics and design** | Pre-registered experiments; exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals; mixed models and variance components; sequential tests with controlled false alarms; coverage checks by simulation against a known truth; seed-noise floors |
+| **Neuroscience and modelling** | Calcium imaging simulation, motion correction and cell detection scored against ground truth (Suite2p, Neurofinder); radiance fields and structure from motion written from scratch; simulators calibrated on measurements |
+| **Computing** | Python, SQL, Bash; MPI, OpenMP, CUDA; Linux, Docker, Kubernetes, GitHub Actions; AWS, Google Cloud, Azure |
 
-## `$ ls ./background`
+## `$ ls ./writing`
+
+- Full research reports with pre-registered plans, figures, intervals and limits for every study.
+- 12 published articles on AI evaluation and measurement at [iam-amos.io](https://iam-amos.io/writing/).
+- A paper on failure and recovery measured on a computing platform.
+
+## `$ cat education.txt`
+
+- **MSc, Computing and Information Systems, Distinction.** Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure.
+- **BSc, Applied Statistics with Computing.** University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015.
+
+Languages: English (fluent), Swahili (native).
 
 <details>
-<summary><b>Production systems I have led</b></summary>
+<summary><b>Executive and professional education</b></summary>
 
-- **Afya Gemma.** Clinical decision support grounded in Kenyan Ministry of Health guidelines, built at Aga Khan University Hospital and used by resident and intern doctors. Two-stage retrieval, release-blocking evaluation in CI, and deterministic safety gates for dosing content. Google GenAI Accelerator Award. The evaluation method is public in [grounding-conditional-eval](https://github.com/AmosBunde/grounding-conditional-eval).
-- **Research and clinical data platform, Aga Khan University.** Lakehouse, streaming and governance across Kenya and Pakistan, including a real-time wearable stream from 615 health care workers for an NIH-funded consortium.
-- **Commercial data platform, Copia Global.** About 250,000 transactions a day at 99.95% uptime, and a learning-to-rank model behind a live API that cut referral payouts by 60%.
-
-Case studies with architecture diagrams are on [iam-amos.io/projects](https://iam-amos.io/projects/).
+- Stanford University, Agentic AI (Nov 2026): agentic system architecture, test-time compute scaling, self-improving AI methods, tool integration, memory systems engineering, multi-step reasoning, agent evaluation frameworks.
+- Stanford University, Human-Centered Generative AI.
+- MIT Professional Education, Data Leadership, AI, Cloud and Governance.
+- Saïd Business School, University of Oxford, Leading AI Implementation.
+- Udacity Nanodegree, Responsible AI: three courses (Generative AI Data Ethics, Data Governance for Generative AI, Generative AI Data Management) covering ISO 42001 AI management standards, AI risk assessment, AI governance framework design, AI regulatory compliance, algorithmic auditing, bias mitigation for generative AI, human-in-the-loop system design, AI incident management, synthetic data and RAG architecture.
+- Udacity Nanodegree, Machine Learning Model Optimization: model deployment, LLM inference optimization, hardware-aware model optimization, deep learning model optimization, model evaluation, model profiling.
 
 </details>
 
 <details>
-<summary><b>Open source</b></summary>
+<summary><b>Courses and certifications</b></summary>
 
-- **EleutherAI/lm-evaluation-harness.** Diagnosed a silent defect that left 35 AfriXNLI task configurations in 18 African languages scoring one identical prompt: the format strings passed through the template engine unrendered, with no error and plausible scores. I showed it with prompt hashes (200 documents produced 1 distinct prompt) and proposed a patch. [Issue #3930](https://github.com/EleutherAI/lm-evaluation-harness/issues/3930), [proposed patch #3932](https://github.com/EleutherAI/lm-evaluation-harness/pull/3932) (closed without merge).
-- **[Agent-Arena](https://github.com/AmosBunde/Agent-Arena).** An evaluation platform for LLM agents: cost per correct answer as the headline metric and deterministic replay of traces.
-- **[corpus-gate](https://github.com/AmosBunde/corpus-gate)** and **[anomaly-desk](https://github.com/AmosBunde/anomaly-desk).** Two builds in progress on one rule: nothing deploys without passing its evaluation suite.
-
-</details>
-
-<details>
-<summary><b>Writing</b></summary>
-
-- [Your Eval Harness Is Optimizing a Number That Hides the Thing You Care About](https://www.linkedin.com/pulse/your-eval-harness-optimizing-number-hides-thing-you-care-amos-b--3ourf/)
-- [Our Clinical RAG Evaluation Was Rewarding the Wrong Behaviour](https://www.linkedin.com/pulse/our-clinical-rag-evaluation-rewarding-wrong-behaviour-amos-b--kkv7f/)
-- [Static vs Dynamic Quantization: What Actually Breaks, and When](https://www.linkedin.com/pulse/static-dynamic-quantization-what-actually-breaks-when-amos-b--w6qsf/)
-
-More on [iam-amos.io/writing](https://iam-amos.io/writing/).
+- BlueDot Impact (2025): Technical AI Safety.
+- O'Reilly and Particular Software (2025): Reinforcement Learning with LLMs; Designing Distributed Systems; Distributed Systems Design Fundamentals.
+- HLRS, University of Stuttgart (2025): Advanced Parallel Programming with MPI and OpenMP; GPU Programming Using CUDA; Unlocking HPC Performance with AMD Tools and GPUs.
+- Google Cloud (2025): AI Infrastructure series: AI Hypercomputer, Cloud TPUs, Cloud GPUs.
+- Linux Foundation and Tetrate (2024–2025): Kubernetes and Containers Fundamentals; Helm; Prometheus; Fluentd and Fluent Bit; Service Mesh; Istio Fundamentals.
+- NVIDIA and Red Hat (2024): AI Infrastructure and Operations Fundamentals; Cloud-Native Development with OpenShift and Kubernetes.
+- Microsoft (2023): Certified: Azure Data Fundamentals.
 
 </details>
-
-<details>
-<summary><b>Learning log: what I studied and what I made with it</b></summary>
-
-What I studied, and what I made with it.
-
-| When | What | What came out of it |
-|---|---|---|
-| Nov 2026 | 3D vision, reinforcement learning, performance modelling | The four newest studies above |
-| 2026 | Earth observation and spatial statistics, self-taught | The crop-map study, including recovering coordinates for a dataset published without them |
-| 2026 | MSc in Computing and Information Systems, Liverpool John Moores University | Dissertation: AI-Driven Workload and Energy Optimization for Exascale Scientific Computing |
-| 2026 | Udacity Nanodegree, Machine Learning Model Optimization | [UdaciMed](https://github.com/AmosBunde/UdaciMed): a chest X-ray classifier with 87% fewer parameters, CPU latency from 33 ms to 0.5 ms, sensitivity held at 98.2% |
-| 2026 | Udacity Nanodegree, Responsible AI | A gender-bias audit of a fine-tuned language model, and its repair |
-| 2026 | Stanford University, Agentic AI; BlueDot Impact, Technical AI Safety | Shaped the reward-gaming and evaluation-monitoring studies |
-| Earlier | HLRS Stuttgart: MPI, OpenMP and CUDA | The systems background behind the runtime simulator |
-
-**In progress, no empirical results yet:** [non-separable-uq](https://github.com/AmosBunde/non-separable-uq), a calibration statistic for preference models across social contexts, and [ubuntu-rl](https://github.com/AmosBunde/ubuntu-rl), preference optimisation over a stakeholder graph.
-
-</details>
-
-## `$ cat how-i-work.md`
-
-- The plan, the splits and the metrics are written down before the full run.
-- Every number in a README comes from a committed result file.
-- Failed predictions and noisy measurements go in the report, with the reason if I know it.
-- One issue, one branch, one pull request.

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 486" role="img">
+<title>Terminal session: Amos Bunde</title>
+<style>
+.key, .ps {
+  animation-name: ink;
+  animation-duration: 0.05s;
+  animation-timing-function: linear;
+  animation-fill-mode: backwards;
+  animation-iteration-count: 1;
+}
+.out {
+  animation-name: appear;
+  animation-duration: 0.05s;
+  animation-timing-function: linear;
+  animation-fill-mode: backwards;
+  animation-iteration-count: 1;
+}
+.caret {
+  animation-name: hold;
+  animation-timing-function: linear;
+  animation-fill-mode: none;
+  animation-iteration-count: 1;
+}
+.cursor {
+  animation-name: blink;
+  animation-timing-function: steps(1, end);
+  animation-fill-mode: none;
+  animation-iteration-count: 1;
+}
+.at-0 { animation-delay: 0s; }
+.at-400 { animation-delay: 0.4s; }
+.at-470 { animation-delay: 0.47s; }
+.at-540 { animation-delay: 0.54s; }
+.at-610 { animation-delay: 0.61s; }
+.at-680 { animation-delay: 0.68s; }
+.at-750 { animation-delay: 0.75s; }
+.at-1000 { animation-delay: 1s; }
+.at-1400 { animation-delay: 1.4s; }
+.at-1470 { animation-delay: 1.47s; }
+.at-1540 { animation-delay: 1.54s; }
+.at-1610 { animation-delay: 1.61s; }
+.at-1710 { animation-delay: 1.71s; }
+.at-1780 { animation-delay: 1.78s; }
+.at-1850 { animation-delay: 1.85s; }
+.at-1920 { animation-delay: 1.92s; }
+.at-1990 { animation-delay: 1.99s; }
+.at-2060 { animation-delay: 2.06s; }
+.at-2130 { animation-delay: 2.13s; }
+.at-2200 { animation-delay: 2.2s; }
+.at-2270 { animation-delay: 2.27s; }
+.at-2340 { animation-delay: 2.34s; }
+.at-2410 { animation-delay: 2.41s; }
+.at-2660 { animation-delay: 2.66s; }
+.for-70 { animation-duration: 0.07s; }
+.for-100 { animation-duration: 0.1s; }
+.for-250 { animation-duration: 0.25s; }
+.for-400 { animation-duration: 0.4s; }
+.for-600 { animation-duration: 0.6s; }
+@keyframes ink { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hold { from { opacity: 1; } to { opacity: 1; } }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+</style>
+<rect x="0.5" y="0.5" width="399" height="485" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+<path d="M0.5 32V10.5A10 10 0 0 1 10.5 0.5H389.5A10 10 0 0 1 399.5 10.5V32Z" fill="#21262D"/>
+<line x1="0.5" y1="32" x2="399.5" y2="32" stroke="#30363D" stroke-width="1"/>
+<circle cx="18" cy="16" r="5" fill="#9198A1"/>
+<circle cx="34" cy="16" r="5" fill="#9198A1"/>
+<circle cx="50" cy="16" r="5" fill="#9198A1"/>
+<g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#E6EDF3">
+<text x="200" y="21" text-anchor="middle" fill="#9198A1">amos@nairobi: ~</text>
+<text x="16" y="56"><tspan fill="#3FB950">$</tspan> <tspan class="key at-400" x="32.8">w</tspan><tspan class="key at-470" x="41.2">h</tspan><tspan class="key at-540" x="49.6">o</tspan><tspan class="key at-610" x="58">a</tspan><tspan class="key at-680" x="66.4">m</tspan><tspan class="key at-750" x="74.8">i</tspan></text>
+<rect class="caret at-0 for-400" x="32.8" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-400 for-70" x="41.2" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-470 for-70" x="49.6" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-540 for-70" x="58" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-610 for-70" x="66.4" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-680 for-70" x="74.8" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-750 for-250" x="83.2" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<g class="out at-1000">
+<text x="16" y="77" font-weight="700">Amos Bunde</text>
+<text x="16" y="98">Research Scientist</text>
+<text x="16" y="119" fill="#9198A1">Empirical AI Research and Measurement</text>
+<text y="149"><tspan x="16" fill="#79C0FF">role</tspan> <tspan x="116.8">Head of Data and AI, Inkomoko</tspan></text>
+<text y="170"><tspan x="16" fill="#79C0FF">location</tspan> <tspan x="116.8">Nairobi, Kenya</tspan></text>
+<text x="116.8" y="191">open to relocation</text>
+<text y="212"><tspan x="16" fill="#79C0FF">experience</tspan> <tspan x="116.8">12 years building production</tspan></text>
+<text x="116.8" y="233">data and AI systems</text>
+<text y="254"><tspan x="16" fill="#79C0FF">education</tspan> <tspan x="116.8">MSc Distinction, Liverpool</tspan></text>
+<text x="116.8" y="275">John Moores University</text>
+<text y="296"><tspan x="16" fill="#79C0FF">languages</tspan> <tspan x="116.8">English, Swahili</tspan></text>
+</g>
+<text x="16" y="326"><tspan class="ps at-1000" fill="#3FB950">$</tspan> <tspan class="key at-1400" x="32.8">c</tspan><tspan class="key at-1470" x="41.2">a</tspan><tspan class="key at-1540" x="49.6">t</tspan> <tspan class="key at-1710" x="66.4">m</tspan><tspan class="key at-1780" x="74.8">i</tspan><tspan class="key at-1850" x="83.2">s</tspan><tspan class="key at-1920" x="91.6">s</tspan><tspan class="key at-1990" x="100">i</tspan><tspan class="key at-2060" x="108.4">o</tspan><tspan class="key at-2130" x="116.8">n</tspan><tspan class="key at-2200" x="125.2">.</tspan><tspan class="key at-2270" x="133.6">t</tspan><tspan class="key at-2340" x="142">x</tspan><tspan class="key at-2410" x="150.4">t</tspan></text>
+<rect class="caret at-1000 for-400" x="32.8" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1400 for-70" x="41.2" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1470 for-70" x="49.6" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1540 for-70" x="58" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1610 for-100" x="66.4" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1710 for-70" x="74.8" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1780 for-70" x="83.2" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1850 for-70" x="91.6" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1920 for-70" x="100" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-1990 for-70" x="108.4" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2060 for-70" x="116.8" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2130 for-70" x="125.2" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2200 for-70" x="133.6" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2270 for-70" x="142" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2340 for-70" x="150.4" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<rect class="caret at-2410 for-250" x="158.8" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
+<g class="out at-2660">
+<text x="16" y="347">Every study starts from a plan with</text>
+<text x="16" y="368">numbered predictions committed before any</text>
+<text x="16" y="389">result, and the write-ups report the</text>
+<text x="16" y="410">predictions that failed as plainly as the</text>
+<text x="16" y="431">ones that held.</text>
+<text x="16" y="461"><tspan fill="#3FB950">$</tspan></text>
+<rect class="cursor at-2660 for-600" x="32.8" y="448" width="8" height="16" fill="#E6EDF3"/>
+</g>
+</g>
+</svg>
