@@ -1,209 +1,258 @@
-"""Values copied from docs/spec/01-prd.md (appendices A, B, D, E and A-1) and
-docs/spec/05-design-brief.md (section "Palette"). They pin what the product must
-contain. A change here is a specification change (PRD assumption A-10).
+"""Values copied from docs/spec/01-prd.md (appendices A to F, criteria AC-34,
+AC-37 and AC-40) and docs/spec/05-design-brief.md (section "Palette").
+
+They pin what the product must contain. A change here is a specification change.
+The phone number and email address of the resume are deliberately not here:
+AC-38 checks for them by pattern only (decision D-22).
 """
 
-# A-1: the baseline README.
-BASELINE_COMMIT = "21d3b47a75705e93dcdf5d3831fc3184ef2b1d7e"
-BASELINE_BLOB = "19290a18817dce61a3554023a29ff0ca2a5bba6c"
-BASELINE_LINES = 124
-BASELINE_BYTES = 13130
-
-# Appendix A: the 18 text lines of the header, in document order.
+# Appendix A: the 20 text lines of the header, in document order.
 HEADER_LINES = [
     'amos@nairobi: ~',
     '$ whoami',
     'Amos Bunde',
+    'Research Scientist',
+    'Empirical AI Research and Measurement',
     'role Head of Data and AI, Inkomoko',
     'location Nairobi, Kenya',
-    'focus evaluation and measurement, with plans',
-    'written before experiments',
-    'links iam-amos.io',
-    'linkedin.com/in/amos-bunde',
-    'orcid.org/0009-0003-3419-5715',
+    'open to relocation',
+    'experience 12 years building production',
+    'data and AI systems',
+    'education MSc Distinction, Liverpool',
+    'John Moores University',
+    'languages English, Swahili',
     '$ cat mission.txt',
-    'How wrong is a test set that sits next to its training data?',
-    'Place every test item at its distance from the training data,',
-    'then draw the curve.',
-    '$ ls ./studies/',
-    'crop-maps/ novel-view-3d/ reward-gaming/ eval-monitor/',
-    'runtime-simulator/ regenerated-benchmark/ honest-abstention/',
+    'Every study starts from a plan with',
+    'numbered predictions committed before any',
+    'result, and the write-ups report the',
+    'predictions that failed as plainly as the',
+    'ones that held.',
     '$',
 ]
 
 # Appendix B: alt text of the header image.
-HEADER_ALT = (
-    'Terminal window. $ whoami: Amos Bunde. role: Head of Data and AI, '
-    'Inkomoko. location: Nairobi, Kenya. focus: evaluation and measurement, '
-    'with plans written before experiments. links: iam-amos.io, '
-    'linkedin.com/in/amos-bunde, orcid.org/0009-0003-3419-5715. $ cat '
-    'mission.txt: How wrong is a test set that sits next to its training '
-    'data? Place every test item at its distance from the training data, '
-    'then draw the curve. $ ls ./studies/: crop-maps, novel-view-3d, '
-    'reward-gaming, eval-monitor, runtime-simulator, regenerated-benchmark, '
-    'honest-abstention.'
-)
+HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held.'
 
-# Appendix C, table "Headings": baseline line number, baseline text, new text.
-HEADING_EDITS = [
-    (23, "## The studies", "## `$ ls ./studies`"),
-    (37, "### Predictions I got wrong", "### `$ cat predictions-i-got-wrong.md`"),
-    (46, "## Open questions", "## `$ cat open-questions.md`"),
-    (54, "## Technical skills", "## `$ cat technical-skills.md`"),
-    (67, "## Background", "## `$ ls ./background`"),
-    (119, "## How I work", "## `$ cat how-i-work.md`"),
+# Appendix C: the link bar, in order: (NAME, LABEL, W, href).
+BUTTONS = [
+    ('resume', 'resume.pdf', 134, 'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf'),
+    ('site', 'iam-amos.io', 142, 'https://iam-amos.io'),
+    ('linkedin', 'linkedin', 116, 'https://www.linkedin.com/in/amos-bunde'),
+    ('orcid', 'orcid', 90, 'https://orcid.org/0009-0003-3419-5715'),
 ]
-# C-1: inserted before baseline line 6, followed by one empty line.
-OPENING_HEADING = "## `$ cat held-out-distance.md`"
 
-# AC-4: the seven heading lines of the new README, in order.
-HEADINGS = [OPENING_HEADING] + [new for _, _, new in HEADING_EDITS]
+# Appendix D: the six heading lines, in order.
+HEADINGS = [
+    '## `$ cat summary.txt`',
+    '## `$ ls ./research`',
+    '## `$ cat experience.log`',
+    '## `$ cat stack.txt`',
+    '## `$ ls ./writing`',
+    '## `$ cat education.txt`',
+]
 
-# C-8: baseline line 32, first cell loses its link.
-LINK_EDIT_LINE = 32
-LINK_EDIT_OLD = (
-    "[Real regression, or a broken measurement?]"
-    "(https://github.com/AmosBunde/Eval-Fleet_training-run-monitor)"
-)
-LINK_EDIT_NEW = "Real regression, or a broken measurement?"
+# Appendix D: the seven role openings of the experience section, in order.
+ROLE_OPENINGS = [
+    '**Head of Data and AI, Inkomoko.** Aug 2026 – Present.',
+    '**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
+    '**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.',
+    '**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.',
+    '**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.',
+    '**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
+    '**Earlier, 2014–2017.**',
+]
 
-PRIVATE_REPO = "Eval-Fleet_training-run-monitor"
-
-# Appendix D: the 101 recorded facts. The minus signs are U+2212.
-RECORDED_FACTS = [
-    '0.29 to 0.21',
-    '3,286 fields',
-    'Busia County, Kenya',
-    '1.9 dB of PSNR',
-    'depth error rose only 3%',
-    '20% of episodes',
-    'all 11 regressions of 5 points or more',
-    '3 of 18 clean runs',
-    '17 of 18',
-    'about 20% error',
-    'gradient boosting rose to 50%',
-    '30% repeat error',
-    'Nine open image-text and audio-text models',
-    '72 items per task',
-    'two of six image tasks',
-    '4.5-point regression',
-    '8.5-point gain',
-    'GC-Accuracy',
-    '1.02 against 1.08',
-    'difference −0.059',
-    '95% interval −0.101 to −0.018',
-    '18 parameters of a fitted growth curve',
-    'Beyond 400 m',
-    'twelve years',
-    '3% against 56%',
-    '88% of episodes',
-    'only 20% of the time',
-    'only a tenth of the loss',
-    '615 health care workers',
-    'About 250,000 transactions a day',
-    '99.95% uptime',
-    'cut referral payouts by 60%',
-    '35 AfriXNLI task configurations',
-    '18 African languages',
-    '200 documents produced 1 distinct prompt',
-    'Issue #3930',
-    'proposed patch #3932',
-    'closed without merge',
-    '87% fewer parameters',
-    '33 ms to 0.5 ms',
-    'sensitivity held at 98.2%',
-    'Nov 2026',
-    '0.32 to 0.24',
-    '0.22 to 0.16',
-    'near 0.16',
-    '2.15 times',
-    '1.1 times',
-    '3.45 times',
-    '2.25 times',
-    '0.93 times',
-    '95% intervals from a cluster bootstrap',
-    '0009-0003-3419-5715',
-    'Head of Data and AI at Inkomoko in Nairobi',
-    'Afya Gemma',
-    'Aga Khan University Hospital',
-    'Kenyan Ministry of Health guidelines',
-    'Google GenAI Accelerator Award',
-    'Research and clinical data platform, Aga Khan University',
-    'Kenya and Pakistan',
-    'NIH-funded consortium',
-    'Commercial data platform, Copia Global',
-    'EleutherAI/lm-evaluation-harness',
-    'Agent-Arena',
-    'corpus-gate',
-    'anomaly-desk',
-    'grounding-conditional-eval',
-    'UdaciMed',
-    'MSc in Computing and Information Systems, Liverpool John Moores University',
-    'AI-Driven Workload and Energy Optimization for Exascale Scientific Computing',
-    'Udacity Nanodegree, Machine Learning Model Optimization',
+# Appendix E: the 101 strings of the resume fact inventory.
+FACTS = [
+    'Amos Bunde',
+    'Research Scientist · Empirical AI Research and Measurement',
+    'Head of Data and AI, Inkomoko',
+    'Nairobi, Kenya · open to relocation',
+    '12 years building production data and AI systems',
+    'MSc Distinction, Liverpool John Moores University',
+    'English, Swahili',
+    'numbered predictions committed before any result',
+    'the predictions that failed as plainly as the ones that held',
+    'Empirical researcher with a statistics background',
+    "a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance",
+    'calcium imaging pipelines scored against simulated ground truth',
+    'What a persuasion score measures',
+    '3,939 ratings of 1,313 arguments on 75 claims',
+    'individual rater (90.6%)',
+    'reliability of 0.25',
+    'Nine predictions, two of them failed',
+    'Real-time against offline calcium imaging, scored on ground truth',
+    'Neurofinder recording with 330 labelled cells',
+    '79% of cells after a 20-second start and 99% by the end',
+    'agreeing at 0.97 with the offline result',
+    'Ten predictions: three supported, five mixed, two not supported',
+    'When the harness breaks the rule',
+    '1 in 41, against my prediction of at least 30%',
+    'from 71% to 38%',
+    'If an agent learns to game one grader, does it game another?',
+    'Of 108 PPO policies trained from scratch',
+    'gamed the unseen fourth in 20% of episodes',
+    'Ten predictions fixed in advance',
+    'Does error grow with distance from the training data, and the same way for every model?',
+    'up to 3.45 times for gradient boosting',
+    '0.93 times, interval 0.71 to 1.16',
+    'Stress tests for agent monitors',
+    'At a 1% alarm rate',
+    'Evaluation defects in public tools',
+    "EleutherAI's lm-evaluation-harness (issue #3930)",
+    '35 AfriXNLI task configurations across 18 languages',
+    'a 0.045 drop in standard accuracy showed as a 0.085 gain',
+    'Aug 2026 – Present',
+    'lender operating in five countries',
+    'Data Strategy 2026–2029',
+    'one versioned file per source table',
+    'Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering',
+    'Aga Khan University',
+    'Sep 2022 – Oct 2026',
+    'teams in Kenya and Pakistan',
+    'Promoted from senior engineer (2022) to lead (2023) to manager (2025)',
+    'reported to the Chief Data Officer',
+    'Afya Gemma, a MedGemma-based clinical decision support system',
+    'won a Google GenAI Accelerator Award',
+    'Reading 37 transcripts',
+    'recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer',
+    '165 queries in 4 arms',
+    '7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers)',
+    'a silent failure missed across four releases',
+    'from three to eight engineers across Kenya and Pakistan',
+    'NIH-funded Uzima-DS consortium (University of Michigan, KEMRI)',
+    'Senior Data Warehouse and Data Platform Manager, Copia Global',
+    'Feb 2020 – Aug 2022',
+    'cut referral programme payouts by 60%',
+    'about 250,000 transactions a day at 99.95% uptime',
+    'Data Engineering Lead (Contract), Zubale',
+    'Sep 2020 – Aug 2021',
+    'Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%',
+    'Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions',
+    'May 2019 – Jan 2020',
+    'customer-360 data marts',
+    'Senior Data Analytics and Support Engineer, Cropnuts',
+    'Jan 2018 – Apr 2019',
+    'soil data collection across Kenya, Senegal and Nigeria',
+    'Earlier, 2014–2017',
+    'Software Developer, SkyTOP Technologies',
+    'Data Systems Analyst, Kenya National Examinations Council',
+    'Research Assistant, Redbric Consultancy',
+    'Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS)',
+    'PPO (Stable-Baselines3)',
+    'exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals',
+    'Suite2p, Neurofinder',
+    'Python, SQL, Bash; MPI, OpenMP, CUDA; Linux, Docker, Kubernetes, GitHub Actions; AWS, Google Cloud, Azure',
+    '12 published articles on AI evaluation and measurement',
+    'A paper on failure and recovery measured on a computing platform',
+    'MSc, Computing and Information Systems, Distinction',
+    'Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026',
+    'Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure',
+    'BSc, Applied Statistics with Computing',
+    'University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015',
+    'English (fluent), Swahili (native)',
+    'Stanford University, Agentic AI (Nov 2026)',
+    'Stanford University, Human-Centered Generative AI',
+    'MIT Professional Education, Data Leadership, AI, Cloud and Governance',
+    'Saïd Business School, University of Oxford, Leading AI Implementation',
     'Udacity Nanodegree, Responsible AI',
-    'Stanford University, Agentic AI; BlueDot Impact, Technical AI Safety',
-    'HLRS Stuttgart: MPI, OpenMP and CUDA',
-    'non-separable-uq',
-    'ubuntu-rl',
-    'Your Eval Harness Is Optimizing a Number That Hides the Thing You Care About',
-    'Our Clinical RAG Evaluation Was Rewarding the Wrong Behaviour',
-    'Static vs Dynamic Quantization: What Actually Breaks, and When',
-    'Evaluation engineering',
-    'Statistics for evals',
-    'Models, RL and agents',
-    'Retrieval',
-    'Performance',
-    'Data platforms',
-    'Infrastructure',
-    'Languages',
-    'Inspect AI, lm-evaluation-harness, Langfuse',
-    'PyTorch, Hugging Face Transformers, PPO, CLIP, SigLIP and CLAP',
-    'pgvector, Qdrant, FAISS, LanceDB, Elasticsearch',
-    'MPI, OpenMP, CUDA',
-    'Databricks, Delta Lake, Iceberg, PostgreSQL and PostGIS, ClickHouse, BigQuery, Redshift',
-    'Terraform, Kubernetes, k3s, Helm, Docker, GitHub Actions; AWS, Azure, Google Cloud; Prometheus, Grafana, OpenTelemetry',
-    'Python, SQL, Bash, C++, TypeScript',
-    'Production systems I have led',
-    'Open source',
-    'Writing',
-    'Learning log: what I studied and what I made with it',
-    'The plan, the splits and the metrics are written down before the full run.',
-    'Every number in a README comes from a committed result file.',
-    'Failed predictions and noisy measurements go in the report, with the reason if I know it.',
-    'One issue, one branch, one pull request.',
+    'ISO 42001 AI management standards',
+    'Udacity Nanodegree, Machine Learning Model Optimization',
+    'BlueDot Impact (2025): Technical AI Safety',
+    "O'Reilly and Particular Software (2025)",
+    'HLRS, University of Stuttgart (2025)',
+    'Google Cloud (2025): AI Infrastructure series',
+    'Linux Foundation and Tetrate (2024–2025)',
+    'NVIDIA and Red Hat (2024)',
+    'Microsoft (2023): Certified: Azure Data Fundamentals',
 ]
 
-# Appendix E: the 25 link targets.
+# Appendix F: the eleven link targets. 1-4 link bar, 5-10 research, 11 writing.
 LINK_TARGETS = [
-    'https://github.com/AmosBunde/crop-map-spatial-validation/blob/main/FOLLOW_UP_PLAN.md',
+    'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf',
     'https://iam-amos.io',
     'https://www.linkedin.com/in/amos-bunde',
     'https://orcid.org/0009-0003-3419-5715',
-    'https://github.com/AmosBunde/crop-map-spatial-validation',
-    'https://iam-amos.io/work/crop-map-spatial-validation/',
-    'https://github.com/AmosBunde/Novel-View_3D-reconstruction-evaluation',
+    'https://github.com/AmosBunde/Moved-Minds_what-a-persuasion-score-measures',
+    'https://github.com/AmosBunde/Live-Trace',
+    'https://github.com/AmosBunde/Phantom-Violation_agent-harness-artifact-attribution',
     'https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments',
-    'https://github.com/AmosBunde/Tensor-Workload_runtime-simulator',
-    'https://github.com/AmosBunde/Procedural-Multimodal_benchmark-reliability-suite',
+    'https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests',
     'https://github.com/AmosBunde/grounding-conditional-eval',
-    'https://iam-amos.io/projects/',
-    'https://github.com/EleutherAI/lm-evaluation-harness/issues/3930',
-    'https://github.com/EleutherAI/lm-evaluation-harness/pull/3932',
-    'https://github.com/AmosBunde/Agent-Arena',
-    'https://github.com/AmosBunde/corpus-gate',
-    'https://github.com/AmosBunde/anomaly-desk',
-    'https://www.linkedin.com/pulse/your-eval-harness-optimizing-number-hides-thing-you-care-amos-b--3ourf/',
-    'https://www.linkedin.com/pulse/our-clinical-rag-evaluation-rewarding-wrong-behaviour-amos-b--kkv7f/',
-    'https://www.linkedin.com/pulse/static-dynamic-quantization-what-actually-breaks-when-amos-b--w6qsf/',
     'https://iam-amos.io/writing/',
-    'https://github.com/AmosBunde/UdaciMed',
-    'https://github.com/AmosBunde/non-separable-uq',
-    'https://github.com/AmosBunde/ubuntu-rl',
-    'analysis/held-out-distance/',
 ]
 
-# 05-design-brief.md, "Palette": nine roles per theme.
+# AC-34: research items with a link, by position (1-based), and the fifth study.
+LINKED_RESEARCH_ITEMS = (1, 2, 3, 4, 6, 7)
+UNLINKED_RESEARCH_OPENING = (
+    "- **Does error grow with distance from the training data, "
+    "and the same way for every model?**"
+)
+
+# AC-34: the experience section.
+EXPERIENCE_LABELS = ["*Model evaluation and investigation*", "*Leadership and platform*"]
+EXPERIENCE_ITEMS_PER_ROLE = [2, 7, 1, 1, 1, 1, 0]
+
+# AC-34: the stack table.
+STACK_HEADER = "| Area | Skills |"
+STACK_FIRST_CELLS = [
+    "**Experiments on AI systems**",
+    "**Statistics and design**",
+    "**Neuroscience and modelling**",
+    "**Computing**",
+]
+
+# AC-34: the education section.
+LANGUAGES_LINE = "Languages: English (fluent), Swahili (native)."
+DETAILS_SUMMARIES = [
+    ("<summary><b>Executive and professional education</b></summary>", 6),
+    ("<summary><b>Courses and certifications</b></summary>", 7),
+]
+
+# AC-37: the two private repositories (assumption A-21).
+PRIVATE_REPOS = [
+    "Held-Out_distance-generalization-synthesis",
+    "Eval-Fleet_training-run-monitor",
+]
+
+# AC-38: patterns only (decision D-22).
+EMAIL_PATTERN = r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"
+PHONE_PATTERN = r"\+?\d[\d ]{8,}\d"
+CONTACT_SCHEMES = ["mailto:", "tel:"]
+
+# AC-40: strings of the earlier README that must not occur.
+REMOVED_STRINGS = [
+    "held-out-distance",
+    "distance-dark",
+    "distance-light",
+    "analysis/",
+    "predictions-i-got-wrong",
+    "open-questions",
+    "how-i-work",
+    "technical-skills",
+    "./background",
+    "./studies",
+    "Learning log",
+    "Built with",
+    "crop-map",
+    "Novel-View",
+    "Tensor-Workload",
+    "Procedural-Multimodal",
+    "UdaciMed",
+    "Agent-Arena",
+    "terminal-",
+    "banner-",
+]
+
+# AC-43: images that must not exist.
+OLD_IMAGES = [
+    "assets/terminal-dark.svg",
+    "assets/terminal-light.svg",
+    "assets/banner-dark.svg",
+    "assets/banner-light.svg",
+]
+
+# 05-design-brief.md, "Palette": seven roles per theme.
 PALETTES = {
     "dark": {
         "window": "#161B22",
@@ -213,8 +262,6 @@ PALETTES = {
         "prompt": "#3FB950",
         "key": "#79C0FF",
         "muted": "#9198A1",
-        "dot": "#8FA0B8",
-        "patch": "#E8825F",
     },
     "light": {
         "window": "#F6F8FA",
@@ -224,14 +271,32 @@ PALETTES = {
         "prompt": "#116329",
         "key": "#0550AE",
         "muted": "#57606A",
-        "dot": "#1F2E43",
-        "patch": "#BA3D1A",
     },
 }
 TEXT_ROLES = ("text", "prompt", "key", "muted")
-MOTIF_ROLES = ("dot", "patch")
+THEMES = ("dark", "light")
 
-THEME_FILES = {
-    "dark": "assets/terminal-dark.svg",
-    "light": "assets/terminal-light.svg",
-}
+HEADER_FILES = {theme: f"assets/header-{theme}.svg" for theme in THEMES}
+HEADER_TITLE = "Terminal session: Amos Bunde"
+HEADER_VIEWBOX = "0 0 400 486"
+HEADER_MAX_BYTES = 20_000
+BUTTON_MAX_BYTES = 2_000
+
+
+def button_file(name, theme):
+    return f"assets/btn-{name}-{theme}.svg"
+
+
+# The ten images.
+IMAGES = sorted(
+    list(HEADER_FILES.values())
+    + [button_file(name, theme) for name, _, _, _ in BUTTONS for theme in THEMES]
+)
+
+# AC-53: the two commands (text after "$ " in lines 2 and 14 of Appendix A).
+COMMAND_LINES = (1, 13)  # zero-based indices into HEADER_LINES
+OUTPUT_GROUP_LINES = (range(2, 13), range(14, 20))
+LINES_OUTSIDE_OUTPUT = (0, 1, 13)
+KEY_X0 = 16
+KEY_ADVANCE = 8.4
+MAX_MOTION_SECONDS = 5
