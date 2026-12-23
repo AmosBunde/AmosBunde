@@ -66,6 +66,7 @@ Failure paths:
 - The resume file is renamed or removed in `AmosBunde/resume`. The first button leads to GitHub's "not found" page. The owner restores the file or changes the target through a specification change to PRD Appendices C and F (decision D-30). AC-56 checks the target before merge; nothing checks it afterwards.
 - A study repository is made private later. Its link gives a 404 to visitors. The owner removes the link through a specification change to Appendix F and AC-34, as was done for the fifth study.
 - LinkedIn shows a sign-in wall to a visitor who is signed out. This is LinkedIn's behaviour and is outside the page.
+- LinkedIn shows "Profile Not Found" to a visitor who is signed out. This was seen on 2026-12-23 in the check for AC-56 and is an open finding (PRD A-32): either the profile's public visibility is off or the address has changed. The owner confirms which (plan task T-51). The link is not changed until he does.
 
 ## F-7. GitHub's renderer handles the files
 

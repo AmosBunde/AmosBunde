@@ -25,7 +25,7 @@ On the branch `15-profile-upgrade`:
 |---|---|---|
 | `docs/spec/*.md` | rewrite | `[spec]` |
 | `tests/acceptance/test_readme.py`, `tests/acceptance/test_header_svg.py`, `tests/acceptance/_spec.py`, `tests/acceptance/_support.py` | rewrite to AC-30 to AC-53 (AC-39 is withdrawn and has no test); every test and constant of AC-1 to AC-18 is removed | `[test]` |
-| `tests/acceptance/test_buttons.py` | create, or hold the same tests in an existing module | `[test]` |
+| `tests/acceptance/test_buttons_svg.py` | create (delivered under this name in `7de2ac4`) | `[test]` |
 | `tests/acceptance/fixtures/readme-baseline.md` and the folder `fixtures/` | delete | `[test]` |
 | `assets/header-dark.svg`, `assets/header-light.svg` | create | `[impl]` |
 | `assets/btn-resume-dark.svg`, `assets/btn-resume-light.svg`, `assets/btn-site-dark.svg`, `assets/btn-site-light.svg`, `assets/btn-linkedin-dark.svg`, `assets/btn-linkedin-light.svg`, `assets/btn-orcid-dark.svg`, `assets/btn-orcid-light.svg` | create | `[impl]` |
@@ -345,7 +345,8 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
 - AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16.
-- Limits of the automated tests. They do not compare the page with the resume: the inventory of PRD Appendix E stands in for it, and was checked against the resume text when this specification was written. They do not check where each line sits inside the window, that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56.
+- Limits of the automated tests. They do not compare the page with the resume: the inventory of PRD Appendix E stands in for it, and was checked against the resume text when this specification was written. They do not check where each line sits inside the window, that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56. In the header files they also do not constrain the geometry of the `line` element (the separator under the title bar), the `letter-spacing` of any text, or the extent of the title-bar `path`: a file could pass every test with the separator misplaced, the letters spread or squeezed, or the bar drawn outside the window. Those three are covered by AC-54, which is checked by eye on the rendered page in both themes and at 360 px.
+- Open finding on a link target, of 2026-12-23. No test fetches a link target, so none reports that the LinkedIn address shows "Profile Not Found" to a signed-out visitor (PRD A-32). The address in Interface 2 is not changed; the finding is pending the owner's confirmation (plan task T-51).
 
 ## Performance requirements
 

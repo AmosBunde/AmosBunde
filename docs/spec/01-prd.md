@@ -57,6 +57,7 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 - A-29. New images get new file names, so that a cached copy of an old image can never be shown in a new slot.
 - A-30. GitHub does not turn `#3930` into a link in a README file, so the text "issue #3930" adds no link target.
 - A-31. In the resume the row label "Experiments on AI systems" and several role lines are set in two columns or on two lines. The README writes each as one run of text, with the words of the resume and no others (decision D-32).
+- A-32. **Open finding, pending the owner's confirmation.** On 2026-12-23 the LinkedIn address of A-22, `https://www.linkedin.com/in/amos-bunde`, showed "Profile Not Found" to a visitor who was not signed in to LinkedIn (recorded in pull request #16 under AC-56). The same address is printed in the resume and used on `iam-amos.io`. It is not known whether the profile's public visibility is off or the address has changed; that is for the owner to confirm (plan task T-51). Until he does, the address stays as it is in Appendices C, F and G, and no criterion changes.
 
 ## Decisions
 

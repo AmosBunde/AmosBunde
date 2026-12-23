@@ -187,7 +187,7 @@ The gap between buttons is the one space the browser puts between inline images.
 |---|---|---|
 | `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume` | the document the page is built from; GitHub shows the PDF and offers the download |
 | `[ iam-amos.io ]` | `https://iam-amos.io` | the owner's site, as printed in the resume |
-| `[ linkedin ]` | `https://www.linkedin.com/in/amos-bunde` | as printed in the resume |
+| `[ linkedin ]` | `https://www.linkedin.com/in/amos-bunde` | as printed in the resume; on 2026-12-23 it showed "Profile Not Found" to a signed-out visitor, an open finding pending the owner's confirmation (PRD A-32), and the target is unchanged |
 | `[ orcid ]` | `https://orcid.org/0009-0003-3419-5715` | as printed in the resume |
 
 ## Surface 3: the README body
