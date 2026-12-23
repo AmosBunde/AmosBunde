@@ -11,6 +11,8 @@ The product is one rendered page, the profile README, and two image files. There
 5. Over about two seconds the five blocks of the terminal appear in order: `$ whoami` and the name; the key and value block with the dot motif; `$ cat mission.txt` and its three lines; `$ ls ./studies/` and its two lines; the last prompt. The cursor then blinks three times and stays on. All motion has ended five seconds after load (AC-16, AC-20).
 6. Below the header the visitor reads the heading `$ cat held-out-distance.md`, the opening paragraph, the distance figure and the paragraphs after it, the one-line introduction with the Portfolio, LinkedIn and ORCID links, and then the sections under their command headings in the baseline order (AC-3, AC-4).
 
+Failure path: the visitor arrives through an outside link that ends in an anchor of a baseline heading (`#the-studies`, `#predictions-i-got-wrong`, `#open-questions`, `#technical-skills`, `#background` or `#how-i-work`). The rewritten headings have different generated anchors, so the old anchor matches nothing and the page opens at the top, on the header. The visitor reaches the section by scrolling; the section words are kept in every heading so it can be recognised (assumption A-11 of the PRD).
+
 ## F-2. Visitor opens the profile, dark theme
 
 1. Steps 1 and 2 of F-1.
@@ -70,6 +72,7 @@ Failure path: a public target is later made private or removed by its owner. Tha
 
 ## F-9. Delivery of this change
 
+0. Repository rules: the pull request opens with the `[init]` commit `5742c30`, which tightens `ci/check-paths.sh`, updates `ci/check-quick.sh`, renames the workflow file to `.github/workflows/checks.yml` (Checks) and runs it on every branch, and adds `.github` to `.github/CODEOWNERS`. Decision, 2026-12-23: the owner accepted this commit as part of this pull request (see `03-trd.md`, "Deliverables").
 1. Specification: the six documents in `docs/spec/` are committed with the prefix `[spec]`. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass.
 2. Tests: the acceptance tests and the baseline fixture are committed under `tests/acceptance/` with the prefix `[test]`. At this point they fail, because the images and the new README do not exist yet.
 3. Implementation: the two SVG files, the README edits and the removal of the old banners are committed with the prefix `[impl]`. `ci/test-acceptance.sh` passes.

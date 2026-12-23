@@ -50,6 +50,7 @@ The owner wants the page to read as a shell session: a terminal-window header th
 - A-8. The new images get new file names instead of reusing the banner names, so that a cached copy of an old banner can never be shown under the new alt text.
 - A-9. The header is animated (a short reveal and a cursor that blinks three times). The complete text is the resting state, so a renderer that ignores the animation shows everything.
 - A-10. The acceptance tests pin the README body to the baseline. A later content edit to the README is a specification change: it updates the baseline fixture and Appendix D in the same pull request.
+- A-11. Known consequence of Scope 3: GitHub generates each heading's anchor from its text, so the six rewritten headings (C-2 to C-7) get new anchors and the old ones no longer exist: `#the-studies`, `#predictions-i-got-wrong`, `#open-questions`, `#technical-skills`, `#background` and `#how-i-work`. A link from outside the README to one of them now opens the profile at the top of the page instead of at the section. The README itself links to none of them (Appendix E), no redirect is possible in a README, and none is provided.
 
 ## Acceptance criteria
 
@@ -84,7 +85,7 @@ AC-11 to AC-17 apply to both `assets/terminal-dark.svg` and `assets/terminal-lig
 ### Rendering on GitHub
 
 - **AC-19. Light, dark and narrow.** On the GitHub page for the branch, the header shows the light image in the light theme and the dark image in the dark theme; in each, all 18 lines of Appendix A are visible, no line runs outside the window and no text overlaps the dot motif. At a viewport 360 px wide the header fits the column with no sideways scroll, and every table in the README scrolls inside its own box as before. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request.*
-- **AC-20. Reduced motion and no motion.** With the browser set to emulate `prefers-reduced-motion: reduce`, a fresh load of the branch page shows the complete header at once with a steady cursor. Without that setting, all motion has stopped five seconds after load and the picture is then identical to the reduced-motion one. *Test: manual; one screenshot with the emulation on, and a note in the pull request confirming the five-second check.*
+- **AC-20. Reduced motion and no motion.** With the operating system or the browser set to prefer reduced motion (`prefers-reduced-motion: reduce`), a fresh load of the branch page shows the complete header at once with a steady cursor. Without that setting, all motion has stopped five seconds after load and the picture is then identical to the reduced-motion one. *Test: manual; one screenshot with the setting on, and a note in the pull request confirming the five-second check. Method: use the reduced-motion setting of the operating system or of the browser itself, not DevTools media emulation, which does not reach an SVG shown inside `<img>`.*
 - **AC-21. Headings render as headings.** On the same page each of the seven headings shows as a heading with the command in monospace, the dollar sign is visible, and no heading is rendered as mathematics. *Test: manual; visible in the screenshots for AC-19.*
 
 ## Appendix A: the 18 text lines of the header

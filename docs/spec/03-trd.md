@@ -22,8 +22,12 @@
 | `assets/banner-dark.svg`, `assets/banner-light.svg` | delete | `[impl]` |
 | `tests/acceptance/test_*.py` | create | `[test]` |
 | `tests/acceptance/fixtures/readme-baseline.md` | create: byte copy of the baseline README | `[test]` |
+| `ci/check-paths.sh` | edit: tighter path rules | `[init]` |
+| `ci/check-quick.sh` | edit | `[init]` |
+| `.github/workflows/checks.yml` | rename of the workflow file; the workflow is named Checks and runs on every branch | `[init]` |
+| `.github/CODEOWNERS` | edit: `.github` added | `[init]` |
 
-No other path changes. No `pyproject.toml` is added at the repository root: `ci/test-acceptance.sh` then runs `uv run --with pytest pytest -q tests/acceptance`, and `ci/test.sh` reports that there is nothing to test.
+The four `[init]` rows are one commit, `5742c30`, which is not part of the product. Decision, 2026-12-23: the owner accepted that commit as part of this pull request. No other path changes. No `pyproject.toml` is added at the repository root: `ci/test-acceptance.sh` then runs `uv run --with pytest pytest -q tests/acceptance`, and `ci/test.sh` reports that there is nothing to test.
 
 ## Interface 1: the README header block
 
@@ -134,7 +138,8 @@ No runtime dependency exists: the delivered product is three static files. The t
 - Tests do not call `git` and do not read `origin/main`. The baseline comes from the fixture, whose integrity is checked by computing the git blob hash in Python: SHA-1 over `b"blob 13130\0"` followed by the file bytes, expected `19290a18817dce61a3554023a29ff0ca2a5bba6c`.
 - AC-1 to AC-18 each have at least one automated test. AC-11 to AC-17 are parametrised over both SVG files.
 - Before implementation the tests fail for the right reason (missing files, old headings), not on import or collection.
-- AC-19 to AC-21 are manual and are recorded in the pull request.
+- AC-19 to AC-21 are manual and are recorded in the pull request. The evidence is in comment 7994321556 on pull request #14.
+- Limits of the automated tests. They do not check layout beyond the bounds of 24 to 696 horizontally and 0 to 528 vertically: where each line sits inside those bounds, and whether any text overlaps the dot motif, are not tested. They do not check the reveal groups `r1` to `r5`. They do not check which colour role a given line has, only that every text fill is one of the four text roles. Layout is covered by the manual check of AC-19. The automated tests are therefore complete for AC-1 to AC-18 as written, not for every statement in `05-design-brief.md`.
 
 ## Performance requirements
 
