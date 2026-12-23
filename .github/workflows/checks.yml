@@ -1,7 +1,7 @@
-name: factory
+name: Checks
 on:
   push:
-    branches: ["factory/**"]
+    branches-ignore: [main]
   pull_request:
     branches: [main]
 permissions:
