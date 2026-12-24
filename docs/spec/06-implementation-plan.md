@@ -1,6 +1,6 @@
 # 06 Implementation plan
 
-Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume.
+Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume. T-52 to T-56 are issue #17 on the branch `outcome-safety-fix`.
 
 Criteria named in T-1 to T-31 are AC-1 to AC-27 as they stood when those tasks were written. All of them are withdrawn (`01-prd.md`, "Withdrawn criteria"); the tasks are kept as a record. The sections for T-32 onward use AC-30 to AC-56; AC-39 was withdrawn on 2026-12-23 (PRD decision D-35).
 
@@ -208,3 +208,27 @@ Appended on 2026-12-23. No task above changes its number and no criterion change
 | T-51 | Obtain the owner's confirmation on the LinkedIn target (PRD A-32): either the profile's public visibility is off, or the address has changed. If he turns public visibility on, check again signed out and record the result in pull request #16. If the address has changed, amend PRD Appendices C, F and G and the places that repeat the address through a specification change first, then the tests' constants and `README.md`. Until he answers, the link stays as specified. | pull request #16; `docs/spec/` if the address changes | none, or `[spec]` | AC-56 | open |
 
 The evidence for AC-56 is complete for ten of the eleven targets. Whether T-48 waits for T-50 and T-51 is the owner's decision, since he alone merges (D-36).
+
+## Tasks for issue #17: the clinical safety fix described by its outcome
+
+Appended on 2026-12-24. Decisions D-37 and D-38, assumptions A-33 and A-34 and criterion AC-57 are in `01-prd.md`. No task above changes its number and no earlier criterion changes its pass condition.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-52 | Specify the change: replace the list item in PRD Appendix G, add scope item 8, A-33, A-34, D-37, D-38 and AC-57, and carry the change into the app flow (F-8, F-10), the TRD (deliverables, test, security and content rules), the schema (constraints, M-10, M-11) and the design brief (Content). Read the header images, the button images and the alt texts against the earlier wording of that item and record the result (A-33). Run `ci/check-spec.sh`. List the changed sections in a comment on issue #17. | `docs/spec/` | `[spec]` | none directly: defines AC-57 | done in the commit that adds this row |
+| T-56 | Narrow AC-57 to the exact item: remove its second part and every list of words from the earlier wording of that item in the six documents (PRD A-33, D-37, D-38 and AC-57; app flow F-8 and F-10; TRD deliverables, test and security requirements; schema constraints; plan rows T-52 and T-53 and the last "done when" line). Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. Carried out before T-53, so no test was written to the removed part. | `docs/spec/` | `[spec]` | none directly: narrows AC-57 | done in the commit that adds this row |
+| T-53 | Add the tests of AC-57 to `tests/acceptance/test_readme.py`, with the item text as the one new constant in `tests/acceptance/_spec.py`: exactly one item of the experience section contains `judge-free release gate`; the fifth item after the second role line equals the item text. The tests and constants hold no part of the earlier wording of that item. Confirm that the equality test fails on the present README for the right reason and that every earlier test still passes. | `tests/acceptance/` | `[test]` | AC-57 | open |
+| T-54 | Replace the one list item in `README.md` with its text in PRD Appendix G. Change no other byte and no image. Run `ci/test-acceptance.sh`; AC-30 to AC-53 and AC-57 pass. Run `ci/check-paths.sh origin/main`. | `README.md` | `[impl]` | AC-57; keeps AC-34, AC-35, AC-36 | open |
+| T-55 | Open the pull request for issue #17 once the owner asks for it, with the Checks workflow green. The owner reads the item on the branch page and merges; no one else merges. | the pull request | none | none: delivery | open |
+
+## Coverage for issue #17
+
+| Criterion | Tasks |
+|---|---|
+| AC-57 | T-52, T-56, T-53, T-54 |
+
+## Done when, for issue #17
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- The diff against `main` touches only `README.md`, `tests/acceptance/` and `docs/spec/`. Nothing under `assets/`, `.github/` or `ci/` changes.
+- In `README.md` the diff is the one list item, which now equals the text of AC-57.

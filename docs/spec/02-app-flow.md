@@ -84,6 +84,7 @@ Failure path: GitHub changes its sanitiser and drops `<picture>` or `<source>`. 
 4. An edit that removes or alters a recorded fact fails AC-35, which names the string. An edit that adds a number not in the inventory fails the second part of AC-35, which names the number. The owner restores the text, or changes Appendix E through a specification change in the same pull request, after the resume itself has the new fact.
 5. An edit that adds, removes or changes a link target fails AC-36. A link to either private repository fails AC-37 as well.
 6. An edit that adds an email address, a telephone number, an outside image or a disallowed tag fails AC-38, AC-41 or AC-42, each naming the offending value.
+7. An edit that rewords the list item on the clinical safety fix, moves it, or adds a second item that names the judge-free release gate, fails AC-57. The owner restores the item, or changes its wording through a specification change to PRD Appendix G and AC-57 first.
 
 Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20 until the owner asks for an update.
 
@@ -105,3 +106,19 @@ Failure paths:
 - A manual criterion fails on the branch page: a line overruns the window, the typing reads too fast or too slow, or a caret is left at rest. The SVG is corrected within AC-45 to AC-53, in both themes alike, and the evidence is retaken.
 - A link target does not load when checked for AC-56. The target is corrected at its source, or changed through a specification change. The README is not merged with a dead link.
 - The owner does not confirm a decision marked "to confirm". The affected text is changed through a specification change before the tests are written against it.
+
+## F-10. Delivery of issue #17
+
+Added on 2026-12-24. The change replaces one list item of the README (PRD decision D-37).
+
+1. Specification: PRD Appendix G carries the new item and AC-57 is defined. Committed with the prefix `[spec]` on the branch `outcome-safety-fix`.
+2. Tests: a test for AC-57 is added under `tests/acceptance/` and committed with the prefix `[test]`. At this point it fails on the item's text, because `README.md` still has the earlier wording of that item. Every earlier test still passes.
+3. Implementation: the one item in `README.md` is replaced with the text of PRD Appendix G and committed with the prefix `[impl]`. No image changes.
+4. `ci/check-spec.sh`, `ci/check-paths.sh origin/main` and `ci/test-acceptance.sh` exit 0, and the Checks workflow is green on the pull request.
+5. The owner reads the item on the branch page and merges.
+
+Failure paths:
+
+- The new item fails an earlier test. It holds no number and no link, and keeps the string `a silent failure missed across four releases`, so AC-34, AC-35 and AC-36 are expected to pass; if one fails, the README is corrected to the text of Appendix G, not the test.
+- Part of the earlier wording of that item is found in an image or an alt text. None was found on 2026-12-24 (PRD A-33), and AC-31, AC-44 and AC-47 hold those texts word for word, so it cannot arrive without a specification change to PRD Appendix A, B or C.
+- A visitor follows the first button to the resume file and reads the resume's own wording of the item. The file is the owner's, in another repository, and is his to change (PRD A-34).
