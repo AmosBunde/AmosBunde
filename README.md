@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
   </picture>
 </p>
 
@@ -34,7 +34,7 @@ AI systems engineer with a statistics background and 12 years building productio
 
 ## `$ cat experience.log`
 
-**Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
+**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
 
 - Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
 - Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
@@ -66,11 +66,11 @@ AI systems engineer with a statistics background and 12 years building productio
 
 - Delivered dashboards, customer-360 data marts and machine learning models, and directed analytics operations.
 
-**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
+**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
 
 - Built production chemometric calibration models for soil spectroscopy, supporting soil data collection across Kenya, Senegal and Nigeria.
 
-**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Research Assistant, Redbric Consultancy; Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS).
+**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Assistant Research Officer, Redbric Consultancy; Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS).
 
 ## `$ cat stack.txt`
 
