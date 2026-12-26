@@ -78,7 +78,7 @@ One list item of block 8.
 | Title | text in bold, ending with its own full stop | a string of PRD Appendix E |
 | Page | URL, required | targets 12 to 14 of PRD Appendix F, in order: two public repositories of the owner, then pull request #3954 of `apache/iceberg-rust` |
 | Findings | two to four sentences | every number is in Appendix E and on the item's own page (PRD A-35) |
-| Limit | the last sentence of the item | holds the two strings that AC-58 gives for the item |
+| Limit | the last sentence of the item | states what the item does not cover. For the first two items it holds both strings that AC-58 gives; for the third it holds `It covers the order of those two lists only`, and the other string, `merged as pull request #3954`, is in the findings |
 
 ### Role record
 
@@ -184,7 +184,7 @@ None. There is nothing to query. The lookups the tests perform are linear scans 
 
 ## Migrations
 
-M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15, M-10 and M-11 those of issue #17, and M-12 to M-14 those of issue #19.
+M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15, M-10 and M-11 those of issue #17 (pull request #18, merged into `main` on 2026-12-26), and M-12 to M-14 those of issue #19 (pull request #20).
 
 | Step | Change | Reversible by |
 |---|---|---|

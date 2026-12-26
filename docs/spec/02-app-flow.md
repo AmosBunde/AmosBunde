@@ -129,7 +129,7 @@ Failure paths:
 
 ## F-11. Delivery of issue #19
 
-Added on 2026-12-26. The change replaces the summary paragraph, changes one job title, adds one section of three items to the README and replaces the title and the mission in the two header images and in the alt text (PRD decisions D-39 to D-43). The branch `19-ai-systems-heading` is built on the branch of issue #17.
+Added on 2026-12-26. The change replaces the summary paragraph, changes one job title, adds one section of three items to the README and replaces the title and the mission in the two header images and in the alt text (PRD decisions D-39 to D-43). The branch `19-ai-systems-heading` was built on the branch of issue #17, which was merged into `main` on 2026-12-26 (pull request #18); its own pull request, #20, is against `main`.
 
 1. Specification: PRD Appendices A, B, D, E, F and G carry the new text, AC-33 to AC-36, AC-54 and AC-56 are amended and AC-58 and AC-59 are defined. Committed with the prefix `[spec]`. The changed sections are listed in a comment on issue #19.
 2. The owner reads the specification. Done: he approved it on 2026-12-26 with two decisions, the second title line `Evals, ML Infrastructure and Reliability` and a shorter summary (PRD decision D-43), which are made in a further `[spec]` commit. Nothing in the specification waits on him after that.

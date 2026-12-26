@@ -376,11 +376,11 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 
 ## Performance requirements
 
-- Each header SVG is at most 20,000 bytes (AC-45). As specified it holds 20 text lines, 20 keys, 23 carets and about 45 style rules, for about 9,000 bytes.
+- Each header SVG is at most 20,000 bytes (AC-45). As specified it holds 20 text lines, 20 keys, 23 carets and about 45 style rules; as delivered it is 7,650 bytes.
 - Each button SVG is at most 2,000 bytes (AC-44). A page view loads one header and four buttons.
 - The page makes no request to any host other than GitHub's own for the README and its images (AC-41).
 - Motion uses `opacity` and `fill-opacity` only, with no layout work, and ends within 5 seconds.
-- `README.md` is about 14,300 bytes with the text of issue #19 (PRD Appendix G is 14,340 bytes). Each header SVG stays about 9,000 bytes: the new mission is seven characters shorter than the old and the new title four characters longer.
+- `README.md` is about 14,300 bytes with the text of issue #19 (PRD Appendix G is 14,340 bytes). Each header SVG goes from 7,653 to 7,650 bytes with that issue: the new mission is seven characters shorter than the old and the new title four characters longer.
 - The acceptance suite completes in under 10 seconds on the workflow runner, excluding the time uv takes to fetch pytest.
 
 ## Security and privacy requirements
