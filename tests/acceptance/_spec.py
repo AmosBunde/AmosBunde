@@ -1,5 +1,5 @@
 """Values copied from docs/spec/01-prd.md (appendices A to G, criteria AC-34,
-AC-37, AC-40 and AC-57) and docs/spec/05-design-brief.md (section "Palette").
+AC-37, AC-40 and AC-57 to AC-59) and docs/spec/05-design-brief.md (section "Palette").
 
 They pin what the product must contain. A change here is a specification change.
 The phone number and email address of the resume are deliberately not here:
@@ -11,8 +11,8 @@ HEADER_LINES = [
     'amos@nairobi: ~',
     '$ whoami',
     'Amos Bunde',
-    'Research Scientist',
-    'Empirical AI Research and Measurement',
+    'AI Systems Engineer',
+    'Evals, ML Infrastructure and Reliability',
     'role Head of Data and AI, Inkomoko',
     'location Nairobi, Kenya',
     'open to relocation',
@@ -22,16 +22,16 @@ HEADER_LINES = [
     'John Moores University',
     'languages English, Swahili',
     '$ cat mission.txt',
-    'Every study starts from a plan with',
-    'numbered predictions committed before any',
-    'result, and the write-ups report the',
-    'predictions that failed as plainly as the',
-    'ones that held.',
+    'I build AI systems and measure how they',
+    'fail. Predictions are written down before',
+    'any result, and the ones that failed are',
+    'reported as plainly as the ones that',
+    'held.',
     '$',
 ]
 
 # Appendix B: alt text of the header image.
-HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held.'
+HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.'
 
 # Appendix C: the link bar, in order: (NAME, LABEL, W, href).
 BUTTONS = [
@@ -41,10 +41,11 @@ BUTTONS = [
     ('orcid', 'orcid', 90, 'https://orcid.org/0009-0003-3419-5715'),
 ]
 
-# Appendix D: the six heading lines, in order.
+# Appendix D: the seven heading lines, in order.
 HEADINGS = [
     '## `$ cat summary.txt`',
     '## `$ ls ./research`',
+    '## `$ ls ./infrastructure`',
     '## `$ cat experience.log`',
     '## `$ cat stack.txt`',
     '## `$ ls ./writing`',
@@ -54,7 +55,7 @@ HEADINGS = [
 # Appendix D: the seven role openings of the experience section, in order.
 ROLE_OPENINGS = [
     '**Head of Data and AI, Inkomoko.** Aug 2026 – Present.',
-    '**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
+    '**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
     '**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.',
     '**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.',
     '**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.',
@@ -62,20 +63,21 @@ ROLE_OPENINGS = [
     '**Earlier, 2014–2017.**',
 ]
 
-# Appendix E: the 101 strings of the resume fact inventory.
+# Appendix E: the 121 strings of the fact inventory.
 FACTS = [
     'Amos Bunde',
-    'Research Scientist · Empirical AI Research and Measurement',
+    'AI Systems Engineer · Evals, ML Infrastructure and Reliability',
     'Head of Data and AI, Inkomoko',
     'Nairobi, Kenya · open to relocation',
     '12 years building production data and AI systems',
     'MSc Distinction, Liverpool John Moores University',
     'English, Swahili',
-    'numbered predictions committed before any result',
-    'the predictions that failed as plainly as the ones that held',
-    'Empirical researcher with a statistics background',
-    "a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance",
-    'calcium imaging pipelines scored against simulated ground truth',
+    'I build AI systems and measure how they fail',
+    'Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held',
+    'AI systems engineer with a statistics background',
+    'I work on evaluation, ML infrastructure and reliability',
+    'Each study begins with numbered predictions',
+    'its report gives the failed ones the same space as the supported ones',
     'What a persuasion score measures',
     '3,939 ratings of 1,313 arguments on 75 claims',
     'individual rater (90.6%)',
@@ -102,11 +104,30 @@ FACTS = [
     "EleutherAI's lm-evaluation-harness (issue #3930)",
     '35 AfriXNLI task configurations across 18 languages',
     'a 0.045 drop in standard accuracy showed as a 0.085 gain',
+    'Cold-Restore: platform recovery and topology benchmark',
+    'three-node k3s cluster',
+    'With 50 requests a second arriving',
+    'failed a median of 154 requests per deploy',
+    'exact in 30 of 30 restores',
+    'no acknowledged rows in 5 of 5 runs',
+    'Sixteen predictions fixed in advance: six supported, seven mixed, three not supported',
+    'one 8-core laptop',
+    'says nothing about scale',
+    'GPU fabric congestion simulator and router',
+    'A deterministic discrete-event simulator of GPU training fabrics in C++20',
+    '64-host Clos fabric, 4:1 oversubscribed, over 20 paired seeds',
+    'halved p99 flow-completion time against static ECMP (15.9 ms to 7.9 ms)',
+    'a tabular contextual bandit, did worse than both baselines',
+    '1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core',
+    'The fabric is simulated, at packet-train granularity and not per packet',
+    'Stable order for view metadata in Apache Iceberg Rust',
+    'merged as pull request #3954',
+    'It covers the order of those two lists only',
     'Aug 2026 – Present',
     'lender operating in five countries',
     'Data Strategy 2026–2029',
     'one versioned file per source table',
-    'Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering',
+    'Manager, Data Infrastructure, AIOps and Cloud Engineering',
     'Aga Khan University',
     'Sep 2022 – Oct 2026',
     'teams in Kenya and Pakistan',
@@ -167,7 +188,8 @@ FACTS = [
     'Microsoft (2023): Certified: Azure Data Fundamentals',
 ]
 
-# Appendix F: the eleven link targets. 1-4 link bar, 5-10 research, 11 writing.
+# Appendix F: the fourteen link targets. 1-4 link bar, 5-10 research, 11 writing,
+# 12-14 infrastructure.
 LINK_TARGETS = [
     'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf',
     'https://iam-amos.io',
@@ -180,6 +202,9 @@ LINK_TARGETS = [
     'https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests',
     'https://github.com/AmosBunde/grounding-conditional-eval',
     'https://iam-amos.io/writing/',
+    'https://github.com/AmosBunde/Cold-Restore_platform-recovery-topology-benchmark',
+    'https://github.com/AmosBunde/GPU-Fabric-Congestion-Simulator-Router',
+    'https://github.com/apache/iceberg-rust/pull/3954',
 ]
 
 # AC-34: research items with a link, by position (1-based), and the fifth study.
@@ -213,6 +238,27 @@ SAFETY_FIX_ITEM = (
 )
 SAFETY_FIX_ROLE = 1  # zero-based: the second role line
 SAFETY_FIX_POSITION = 4  # zero-based: the fifth item after that line
+
+# AC-58: the two strings that state the limit of each infrastructure item, in order.
+INFRASTRUCTURE_LIMITS = [
+    ("one 8-core laptop", "says nothing about scale"),
+    ("The fabric is simulated", "no real hardware was measured"),
+    ("merged as pull request #3954", "It covers the order of those two lists only"),
+]
+
+# AC-59: how the summary opens, what it must also say, and the two sentences of
+# the header's mission (Appendix B) that it must not repeat.
+SUMMARY_OPENING = "AI systems engineer with a statistics background"
+SUMMARY_STRINGS = [
+    "I work on evaluation, ML infrastructure and reliability",
+    "Each study begins with numbered predictions",
+    "its report gives the failed ones the same space as the supported ones",
+]
+MISSION_SENTENCES = [
+    "I build AI systems and measure how they fail.",
+    "Predictions are written down before any result, and the ones that failed "
+    "are reported as plainly as the ones that held.",
+]
 
 # AC-34: the education section.
 LANGUAGES_LINE = "Languages: English (fluent), Swahili (native)."
