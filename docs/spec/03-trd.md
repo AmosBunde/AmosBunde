@@ -64,7 +64,15 @@ On the branch `21-resume-and-titles`, for issue #21 (added on 2026-12-26):
 | `README.md` | replace the role and the location in the alt text of the header, the title in the first role line, the title in the sixth role line and two titles in the "Earlier" line, all to the text of PRD Appendix G; no other byte changes | `[impl]` |
 | `assets/header-dark.svg`, `assets/header-light.svg` | change the three `<text>` elements of lines 6, 7 and 8 as "Interface 4" gives them; every other element, attribute, class and colour, and the whole style sheet, stays as it is | `[impl]` |
 
-No other path changes. The link bar block of the README and the eight button images do not change. The general resume replaces the content of the linked file in `AmosBunde/resume` through that repository's pull request #4; the file name and the address stay (PRD D-44, A-38).
+For the amendment of 2026-12-26 to issue #21 (PRD decision D-49), on the same branch:
+
+| Path | Action | Commit prefix |
+|---|---|---|
+| `docs/spec/*.md` | edit: PRD scope item 10 (e), D-49, AC-61, AC-62 and Appendices D, E and G, with dated notes on A-39, D-46 and D-48; the matching parts of the other five documents | `[spec]` |
+| `tests/acceptance/_spec.py`, `tests/acceptance/test_readme.py` | amend the fifth entry of `ROLE_OPENINGS` and three entries of `FACTS` (the Zealtech title, the Examinations Council entry and the dissertation string) to PRD Appendices D and E; add constants for the three lines of AC-61 and AC-62 and the tests of those two criteria. `FACTS` keeps 121 entries, and no other constant or test changes | `[test]` |
+| `README.md` | change the fifth role line, the "Earlier" line and the first item of the education section to the text of PRD Appendix G; no other byte changes | `[impl]` |
+
+No other path changes. The link bar block of the README and the eight button images do not change, and for the amendment neither header image changes. The general resume replaces the content of the linked file in `AmosBunde/resume` through that repository's pull request #4; the file name and the address stay (PRD D-44, A-38).
 
 ## Interface 1: the README header block
 
@@ -388,6 +396,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the seven headings, the seven role openings, the 121 fact strings and the fourteen link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
 - AC-57 has automated tests named `test_ac57_...`: one that exactly one list item of the experience section contains `judge-free release gate`, and one that the fifth item after the second role line equals the item text of AC-57. The only constant is that item text. The tests hold no part of the earlier wording of that item and no list of words taken from it.
 - AC-58 has an automated test named `test_ac58_...`, parametrised over the three items of the infrastructure section: each item contains its two strings. AC-59 has automated tests named `test_ac59_...`: the one paragraph of the summary section starts with its opening string, contains its three strings and contains neither sentence of the mission. The constants are those strings, copied from AC-58 and AC-59. AC-60 has automated tests named `test_ac60_...`, parametrised over both header files: the `y` of lines 6 to 13, the absence of `y` and `dy` on every `<tspan>` of those lines, the two columns and the key colour of lines 6, 8, 9, 11 and 13, the plain form of lines 7, 10 and 12, and the exact text of line 7 and of the values of lines 6 and 8. The amended tests of AC-34 count three items in the infrastructure section, each starting with `- **[` and holding one link, with targets 12 to 14 of PRD Appendix F in order.
+- AC-61 has automated tests named `test_ac61_...`: the fifth and the seventh role line of the experience section each equal their line of AC-61. AC-62 has automated tests named `test_ac62_...`: the first list item of the education section equals its line, and `Dissertation` occurs once in `README.md`. The constants are the three lines, copied from AC-61 and AC-62, which are also lines of PRD Appendix G. The tests of AC-34 and AC-35 need no change other than the constants they read.
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
 - AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16. For issue #19, AC-54 and AC-56 are checked again for the parts that issue changes and recorded in its pull request, and so they are for issue #21. The target of the first button is the one on `main`, so its check does not depend on any merge in `AmosBunde/resume` (PRD D-44).
@@ -402,6 +411,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Motion uses `opacity` and `fill-opacity` only, with no layout work, and ends within 5 seconds.
 - `README.md` is about 14,300 bytes with the text of issue #19 (PRD Appendix G is 14,340 bytes). Each header SVG goes from 7,653 to 7,650 bytes with that issue: the new mission is seven characters shorter than the old and the new title four characters longer.
 - With issue #21 `README.md` goes from 14,340 to 14,345 bytes and each header SVG from 7,650 to 7,638: the value of line 6 is two characters shorter and line 7 is ten characters shorter than the row it replaces (PRD A-40).
+- With the amendment to issue #21 `README.md` goes from 14,345 to 14,314 bytes: the dissertation title is 31 characters shorter, and the eleven characters of ` (Contract)` leave one line and join another (PRD D-49). No image changes size.
 - The acceptance suite completes in under 10 seconds on the workflow runner, excluding the time uv takes to fetch pytest.
 
 ## Security and privacy requirements
@@ -437,7 +447,7 @@ Target: WCAG 2.2 level AA for the parts the owner controls.
 
 ## Content and style rules
 
-- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section, and the title and the mission of the header. "The resume" in these rules is the file the page was built from (PRD A-20). Issue #21 adds the title of the present role, which is the owner's own (decision D-47), the location, which is the general resume's (decision D-45), and three earlier job titles, which follow the owner's site and the general resume (decision D-46).
+- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section, and the title and the mission of the header. "The resume" in these rules is the file the page was built from (PRD A-20). Issue #21 adds the title of the present role, which is the owner's own (decision D-47), the location, which is the general resume's (decision D-45), and three earlier job titles, which follow the owner's site and the general resume (decision D-46). Its amendment adds the dissertation title, the Zealtech title without `(Contract)` and the Examinations Council entry with it, which are the owner's own (decision D-49).
 - Spellings are as in the resume, including American spellings inside titles.
 - No hype and no claim beyond the resume and, for the infrastructure section, the pages of PRD A-35. The summary is the owner's text, in the first person, and uses only facts that are elsewhere on the page (decisions D-42 and D-43).
 - Commit subjects are imperative sentences with the node prefix. No trailer and no footer on commits or on the pull request.

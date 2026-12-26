@@ -318,3 +318,37 @@ T-67 and T-74 come first. T-68 to T-71 then run in this order: the tests, which 
 - The clinical safety item still equals the text of AC-57.
 - The pull request carries the note for AC-54 and AC-56 on the parts this issue changes.
 - Nothing under `.github/` or `ci/` changes, and no button image changes.
+
+## Tasks for the amendment to issue #21: the dissertation title and two contract marks
+
+Appended on 2026-12-26. Decision D-49 and criteria AC-61 and AC-62 are in `01-prd.md`. No task above changes its number or its status. AC-34 and AC-35 hold new text through Appendices D and E; no other criterion changes. T-73 stands: the pull request is open, and these tasks are done on its branch before the owner merges.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-75 | Specify the amendment: record D-49 and the dated notes on A-39, D-46 and D-48; add scope item 10 (e); define AC-61 and AC-62; write the three lines into PRD Appendices D, E and G; carry the change into the app flow (F-12), the TRD (deliverables, test, performance and content rules), the schema (M-18, M-19) and the design brief (Surface 3 content). Search `README.md`, `assets/` and `docs/` for any other statement of the three facts. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. | `docs/spec/` | `[spec]` | none directly: defines AC-61 and AC-62 | done in the commit that adds this row; the search found the three facts in the three lines only |
+| T-76 | In `tests/acceptance/_spec.py` amend the fifth entry of `ROLE_OPENINGS` and the three entries of `FACTS` that carry the Zealtech title, the Examinations Council entry and the dissertation string, to PRD Appendices D and E; `FACTS` keeps 121 entries. Add constants for the two lines of AC-61 and the line of AC-62, and add the tests `test_ac61_...` and `test_ac62_...` to `tests/acceptance/test_readme.py`. No other constant or test is edited. Confirm that the tests of AC-34, AC-35, AC-61 and AC-62 fail on the present `README.md` for the right reason (the earlier wording of the three lines) and that every other test passes. | `tests/acceptance/` | `[test]` | AC-34, AC-35, AC-61, AC-62 | open |
+| T-77 | Change three lines of `README.md` to the text of PRD Appendix G: the fifth role line loses ` (Contract)`; the second entry of the "Earlier" line gains it; the dissertation title is replaced, with `Dissertation (77%): ` and the full stop kept. Change no other byte: the file is 14,314 bytes. Confirm with a comparison against the appendix that no character differs. No image changes. | `README.md` | `[impl]` | AC-34, AC-35, AC-61, AC-62; keeps every other automated criterion | open |
+| T-78 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39, AC-57 to AC-62 | open |
+| T-79 | On the GitHub page of the branch, signed out, read the fifth role line, the "Earlier" line and the first item of the education section against PRD Appendix G, and note the result in pull request #22. | the pull request | none | AC-54 | open |
+
+T-75 comes first. T-76 to T-79 then run in this order: the tests, which are seen to fail; the README; the four scripts; the reading on the branch page.
+
+## Coverage for the amendment to issue #21
+
+| Criterion | Tasks |
+|---|---|
+| AC-34 | T-75, T-76, T-77 |
+| AC-35 | T-75, T-76, T-77 |
+| AC-61 | T-75, T-76, T-77 |
+| AC-62 | T-75, T-76, T-77 |
+| AC-30 to AC-33, AC-36 to AC-53 other than AC-39, AC-57 to AC-60 (pass conditions unchanged) | T-78 |
+| AC-54 | T-79 |
+
+## Done when, for the amendment to issue #21
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- `README.md` equals the text of PRD Appendix G, and its diff against the commit `827dc71` is the three lines of D-49 and nothing else.
+- No file under `assets/` differs from the commit `827dc71`.
+- The clinical safety item still equals the text of AC-57.
+- The pull request carries the note of T-79.
+- Nothing under `.github/` or `ci/` changes.

@@ -157,6 +157,13 @@ Added on 2026-12-26. The change gives the location as the city and country only,
 5. On the page of the branch, in the light and in the dark theme and at 360 px, the role on its two rows and the location on the row below are read against PRD Appendix A, and the first role line, the sixth role line and the "Earlier" line against PRD Appendix G (AC-54). The first button is followed and its target loads (AC-56).
 6. The owner merges this change. Pull request #4 of `AmosBunde/resume`, which replaces the content of the resume file, is merged by the owner before or after it; neither waits on the other. Once it is merged, the first button is followed again and the general resume is seen at the unchanged address, and that is noted in the pull request of this issue or on the issue.
 
+Amendment of 2026-12-26 (PRD decision D-49). The owner added three corrections in a comment on the issue, and they are delivered on the same branch before the merge of step 6:
+
+7. Specification: PRD scope item 10 (e), D-49, AC-61 and AC-62 are written, and Appendices D, E and G carry the three lines. Committed with the prefix `[spec]`.
+8. Tests: the fifth role opening and three fact strings are amended in `tests/acceptance/_spec.py`, and tests for AC-61 and AC-62 are added, committed with the prefix `[test]`. At this point the tests of AC-34, AC-35, AC-61 and AC-62 fail, because `README.md` still carries the earlier wording of the three lines, and every other test passes.
+9. Implementation: the three lines of `README.md` are changed to the text of PRD Appendix G, committed with the prefix `[impl]`. No image changes.
+10. The four scripts of step 4 exit 0, and the three lines are read on the page of the branch against PRD Appendix G and noted in the pull request.
+
 Failure paths:
 
 - Pull request #4 of `AmosBunde/resume` is not merged when this change is. The first button opens the earlier content of the file until it is. The link works throughout.
@@ -165,3 +172,5 @@ Failure paths:
 - After the merge the profile still shows the earlier header picture for a while, with the earlier role and location rows. The two header images keep their file names, so GitHub's image cache can serve the earlier copy until it expires (`04-backend-schema.md`, "Migrations"). The alt text and the body of the README are new at once. Nothing is done; the picture follows by itself.
 - A row of the key and value block is drawn on the wrong line, for instance the location above the organisation. AC-47 or AC-60 fails, and both header files are corrected alike.
 - The title of the present role is changed in one place and not in another. AC-31, AC-34, AC-35 or AC-47 fails and names the place; the page is corrected to PRD Appendices A, B and G.
+- One of the three lines of the amendment is corrected and another word of it is changed with it, or the earlier dissertation title is left beside the new one. AC-61 or AC-62 fails, since each holds its whole line; the line is corrected to PRD Appendix G.
+- The resume or the owner's site words one of the three facts differently. No test can see this, as in F-8. The owner's comment on the issue is the source for the page (PRD D-49); the other documents are the owner's to change, outside this repository.
