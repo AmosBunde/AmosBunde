@@ -1,5 +1,5 @@
 """Values copied from docs/spec/01-prd.md (appendices A to G, criteria AC-34,
-AC-37, AC-40 and AC-57 to AC-60) and docs/spec/05-design-brief.md (section "Palette").
+AC-37, AC-40 and AC-57 to AC-62) and docs/spec/05-design-brief.md (section "Palette").
 
 They pin what the product must contain. A change here is a specification change.
 The phone number and email address of the resume are deliberately not here:
@@ -58,7 +58,7 @@ ROLE_OPENINGS = [
     '**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
     '**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.',
     '**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.',
-    '**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.',
+    '**Business Intelligence and Analytics Consultant, Zealtech Data Solutions.** May 2019 – Jan 2020.',
     '**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
     '**Earlier, 2014–2017.**',
 ]
@@ -149,7 +149,7 @@ FACTS = [
     'Data Engineering Lead (Contract), Zubale',
     'Sep 2020 – Aug 2021',
     'Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%',
-    'Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions',
+    'Business Intelligence and Analytics Consultant, Zealtech Data Solutions',
     'May 2019 – Jan 2020',
     'customer-360 data marts',
     'Data Analytics and Support Engineer, Cropnuts',
@@ -157,7 +157,7 @@ FACTS = [
     'soil data collection across Kenya, Senegal and Nigeria',
     'Earlier, 2014–2017',
     'Software Developer, SkyTOP Technologies',
-    'Data Systems Analyst, Kenya National Examinations Council',
+    'Data Systems Analyst (Contract), Kenya National Examinations Council',
     'Assistant Research Officer, Redbric Consultancy',
     'Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)',
     'PPO (Stable-Baselines3)',
@@ -168,7 +168,7 @@ FACTS = [
     'A paper on failure and recovery measured on a computing platform',
     'MSc, Computing and Information Systems, Distinction',
     'Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026',
-    'Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure',
+    'Dissertation (77%): AI-Driven Workload and Energy Optimization for Exascale Scientific Computing',
     'BSc, Applied Statistics with Computing',
     'University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015',
     'English (fluent), Swahili (native)',
@@ -238,6 +238,30 @@ SAFETY_FIX_ITEM = (
 )
 SAFETY_FIX_ROLE = 1  # zero-based: the second role line
 SAFETY_FIX_POSITION = 4  # zero-based: the fifth item after that line
+
+# AC-61 and Appendix G: two role lines of the experience section held word for word.
+ZEALTECH_ROLE = 4  # zero-based: the fifth role line
+ZEALTECH_ROLE_LINE = (
+    "**Business Intelligence and Analytics Consultant, Zealtech Data Solutions.** "
+    "May 2019 – Jan 2020. Nairobi, Kenya."
+)
+EARLIER_ROLE = 6  # zero-based: the seventh role line, the last line of the section
+EARLIER_ROLE_LINE = (
+    "**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; "
+    "Data Systems Analyst (Contract), Kenya National Examinations Council; "
+    "Assistant Research Officer, Redbric Consultancy; "
+    "Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)."
+)
+
+# AC-62 and Appendix G: the first item of the education section, and the word
+# that occurs once in the whole file.
+MASTERS_ITEM = (
+    "- **MSc, Computing and Information Systems, Distinction.** "
+    "Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. "
+    "Dissertation (77%): AI-Driven Workload and Energy Optimization for "
+    "Exascale Scientific Computing."
+)
+DISSERTATION_WORD = "Dissertation"
 
 # AC-58: the two strings that state the limit of each infrastructure item, in order.
 INFRASTRUCTURE_LIMITS = [
