@@ -1,5 +1,5 @@
 """Values copied from docs/spec/01-prd.md (appendices A to G, criteria AC-34,
-AC-37, AC-40 and AC-57 to AC-59) and docs/spec/05-design-brief.md (section "Palette").
+AC-37, AC-40 and AC-57 to AC-60) and docs/spec/05-design-brief.md (section "Palette").
 
 They pin what the product must contain. A change here is a specification change.
 The phone number and email address of the resume are deliberately not here:
@@ -13,9 +13,9 @@ HEADER_LINES = [
     'Amos Bunde',
     'AI Systems Engineer',
     'Evals, ML Infrastructure and Reliability',
-    'role Head of Data and AI, Inkomoko',
+    'role Head of Data and Applied AI',
+    'Inkomoko',
     'location Nairobi, Kenya',
-    'open to relocation',
     'experience 12 years building production',
     'data and AI systems',
     'education MSc Distinction, Liverpool',
@@ -31,11 +31,11 @@ HEADER_LINES = [
 ]
 
 # Appendix B: alt text of the header image.
-HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.'
+HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.'
 
 # Appendix C: the link bar, in order: (NAME, LABEL, W, href).
 BUTTONS = [
-    ('resume', 'resume.pdf', 134, 'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf'),
+    ('resume', 'resume.pdf', 134, 'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf'),
     ('site', 'iam-amos.io', 142, 'https://iam-amos.io'),
     ('linkedin', 'linkedin', 116, 'https://www.linkedin.com/in/amos-bunde'),
     ('orcid', 'orcid', 90, 'https://orcid.org/0009-0003-3419-5715'),
@@ -54,12 +54,12 @@ HEADINGS = [
 
 # Appendix D: the seven role openings of the experience section, in order.
 ROLE_OPENINGS = [
-    '**Head of Data and AI, Inkomoko.** Aug 2026 – Present.',
+    '**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present.',
     '**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
     '**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.',
     '**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.',
     '**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.',
-    '**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
+    '**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
     '**Earlier, 2014–2017.**',
 ]
 
@@ -67,8 +67,8 @@ ROLE_OPENINGS = [
 FACTS = [
     'Amos Bunde',
     'AI Systems Engineer · Evals, ML Infrastructure and Reliability',
-    'Head of Data and AI, Inkomoko',
-    'Nairobi, Kenya · open to relocation',
+    'Head of Data and Applied AI, Inkomoko',
+    'Nairobi, Kenya',
     '12 years building production data and AI systems',
     'MSc Distinction, Liverpool John Moores University',
     'English, Swahili',
@@ -152,14 +152,14 @@ FACTS = [
     'Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions',
     'May 2019 – Jan 2020',
     'customer-360 data marts',
-    'Senior Data Analytics and Support Engineer, Cropnuts',
+    'Data Analytics and Support Engineer, Cropnuts',
     'Jan 2018 – Apr 2019',
     'soil data collection across Kenya, Senegal and Nigeria',
     'Earlier, 2014–2017',
     'Software Developer, SkyTOP Technologies',
     'Data Systems Analyst, Kenya National Examinations Council',
-    'Research Assistant, Redbric Consultancy',
-    'Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS)',
+    'Assistant Research Officer, Redbric Consultancy',
+    'Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)',
     'PPO (Stable-Baselines3)',
     'exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals',
     'Suite2p, Neurofinder',
@@ -191,7 +191,7 @@ FACTS = [
 # Appendix F: the fourteen link targets. 1-4 link bar, 5-10 research, 11 writing,
 # 12-14 infrastructure.
 LINK_TARGETS = [
-    'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf',
+    'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf',
     'https://iam-amos.io',
     'https://www.linkedin.com/in/amos-bunde',
     'https://orcid.org/0009-0003-3419-5715',
@@ -358,3 +358,20 @@ LINES_OUTSIDE_OUTPUT = (0, 1, 13)
 KEY_X0 = 16
 KEY_ADVANCE = 8.4
 MAX_MOTION_SECONDS = 5
+
+# AC-60: lines 6 to 13 of Appendix A, the key and value block, one row each.
+KEY_BLOCK_Y = {6: 149, 7: 170, 8: 191, 9: 212, 10: 233, 11: 254, 12: 275, 13: 296}
+KEYED_ROWS = {
+    6: ("role", "Head of Data and Applied AI"),
+    8: ("location", "Nairobi, Kenya"),
+    9: ("experience", "12 years building production"),
+    11: ("education", "MSc Distinction, Liverpool"),
+    13: ("languages", "English, Swahili"),
+}
+CONTINUATION_ROWS = {
+    7: "Inkomoko",
+    10: "data and AI systems",
+    12: "John Moores University",
+}
+VALUE_X = 116.8
+COORDINATE_TOLERANCE = 0.05
