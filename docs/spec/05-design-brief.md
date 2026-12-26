@@ -2,7 +2,7 @@
 
 Three surfaces: the header image, the link bar, and the README page body. The idea is one shell session read from top to bottom: the header is the session being typed, the bar holds the ways out of the page, and each section below is the output of a command named in its heading.
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume. Issue #19 (2026-12-26) adds the infrastructure section to Surface 3 and gives it a new summary (PRD decisions D-39 to D-42). On Surface 1 the title, lines 4 and 5, and the mission, lines 15 to 19, are new with issue #19 (PRD A-36, D-43). Issue #21 (2026-12-26) changes lines 6, 7 and 8 of Surface 1, the role on two rows and the location on one (PRD A-40, D-45, D-47), the target of the first button of Surface 2 (PRD D-44) and four job titles of Surface 3 (PRD D-46, D-47).
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume. Issue #19 (2026-12-26) adds the infrastructure section to Surface 3 and gives it a new summary (PRD decisions D-39 to D-42). On Surface 1 the title, lines 4 and 5, and the mission, lines 15 to 19, are new with issue #19 (PRD A-36, D-43). Issue #21 (2026-12-26) changes lines 6, 7 and 8 of Surface 1, the role on two rows and the location on one (PRD A-40, D-45, D-47), what the first button of Surface 2 opens, at its unchanged address (PRD D-44), and four job titles of Surface 3 (PRD D-46, D-47).
 
 All measurements for images are in view-box units. The header is shown at 400 px on a desktop column, so one unit is one pixel there; on a phone one unit is about 0.75 to 0.8 px.
 
@@ -187,7 +187,7 @@ The gap between buttons is the one space the browser puts between inline images.
 
 | Button | Leads to | Why this target |
 |---|---|---|
-| `[ resume.pdf ]` | GitHub's page for `Amos_Bunde_Resume_AI_Systems_Engineer.pdf` in `AmosBunde/resume` | the owner's current general resume (PRD decision D-44); GitHub shows the PDF and offers the download. The page was built from an earlier file of that repository, which the button no longer opens (PRD A-20, A-39) |
+| `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume`, at the address the button has always had | the owner's current general resume; GitHub shows the PDF and offers the download. The file name in the address is historical and names an earlier application; the owner keeps it because links to it are in use, and the content is the general resume (PRD decision D-44). The page was built from the earlier content of that file (PRD A-20, A-39) |
 | `[ iam-amos.io ]` | `https://iam-amos.io` | the owner's site, as printed in the resume |
 | `[ linkedin ]` | `https://www.linkedin.com/in/amos-bunde` | as printed in the resume; on 2026-12-23 it showed "Profile Not Found" to a signed-out visitor, an open finding pending the owner's confirmation (PRD A-32), and the target is unchanged |
 | `[ orcid ]` | `https://orcid.org/0009-0003-3419-5715` | as printed in the resume |
