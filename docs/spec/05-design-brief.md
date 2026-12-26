@@ -187,7 +187,7 @@ The gap between buttons is the one space the browser puts between inline images.
 
 | Button | Leads to | Why this target |
 |---|---|---|
-| `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume`, at the address the button has always had | the owner's current general resume; GitHub shows the PDF and offers the download. The file name in the address is historical and names an earlier application; the owner keeps it because links to it are in use, and the content is the general resume (PRD decision D-44). The page was built from the earlier content of that file (PRD A-20, A-39) |
+| `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume`, at the address the button has always had | the owner's current general resume; GitHub shows the PDF and offers the download. The file name is historical and is kept because existing links use it; the content is the general resume (PRD decision D-44). The page was built from the earlier content of that file (PRD A-20, A-39) |
 | `[ iam-amos.io ]` | `https://iam-amos.io` | the owner's site, as printed in the resume |
 | `[ linkedin ]` | `https://www.linkedin.com/in/amos-bunde` | as printed in the resume; on 2026-12-23 it showed "Profile Not Found" to a signed-out visitor, an open finding pending the owner's confirmation (PRD A-32), and the target is unchanged |
 | `[ orcid ]` | `https://orcid.org/0009-0003-3419-5715` | as printed in the resume |
