@@ -8,6 +8,8 @@ Issue #17, "Describe the clinical safety fix by its outcome", branch `outcome-sa
 
 Issue #19, "Lead the profile with AI systems engineering and add the infrastructure work", branch `19-ai-systems-heading`, pull request #20 into `main`, changes the summary, one job title and the list of sections of the README on 2026-12-26, and changes the mission text of the header (item 5 of the issue, added by the owner on 2026-12-26) and the title of the header. Its parts of this document are scope items 4 and 9, the user "The owner", the first non-goal, assumptions A-35 to A-37, decisions D-21 (one clause) and D-39 to D-43, criteria AC-33, AC-34, AC-35, AC-36, AC-54 and AC-56 as amended, the new criteria AC-58 and AC-59, and Appendices A, B, D, E, F and G, through which AC-31 and AC-47 change what they hold. The owner approved this specification on 2026-12-26 with two decisions, the words of the second title line and a shorter summary (decision D-43); both are carried through this document, and with them lines 4 and 5 of the header and the title in its alt text are specified in full (assumption A-36, now closed).
 
+Issue #21, "Point the resume button at the general resume and correct three job titles", branch `21-resume-and-titles`, changes on 2026-12-26 the target of the first button, the location and the role in the header, the title of the present role and three earlier job titles. The owner added the title of the present role to the issue on the same day. Its parts of this document are scope item 10, the user "The owner", the first and the last non-goal, a dated note on each of assumptions A-20, A-29, A-34 and A-37, the new assumptions A-38 to A-40, a dated note on each of decisions D-22, D-23, D-27 and D-30, the new decisions D-44 to D-48, criterion AC-56 as amended, the paragraph that opens "Rendering on GitHub", the new criterion AC-60, and Appendices A to G, through which AC-31, AC-32, AC-34, AC-35, AC-36 and AC-47 change what they hold. The header keeps its 20 lines, its view box of 400 by 486, its commands, its carets, its cursor and its motion; three of its rows change (assumption A-40).
+
 ## Problem
 
 The profile README of `AmosBunde/AmosBunde` is the first page a visitor to the owner's GitHub account sees. As merged in #14 it reads as one research essay: a figure, an analysis of error against distance, predictions that failed, open questions, a learning log. It does not say what the owner does, where he has worked, or what he has studied until far down the page, and its content differs from the resume he sends with applications.
@@ -22,7 +24,7 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 | Visitor on a phone, about 360 px wide | The same, with a header that can be read without zooming and no sideways scrolling of the page. |
 | Visitor using a screen reader, or with images turned off | Everything the header shows as text, link buttons with plain names, and headings that make sense read aloud. |
 | Visitor who has asked for reduced motion | A static page. |
-| The owner | A page whose every statement matches his resume or, where he has decided to depart from it (decisions D-37 and D-39), the source named for it; that he can edit as plain Markdown, with no build step and no outside service. |
+| The owner | A page whose every statement has a named source: the resume it was built from (assumption A-20) or, where he has decided otherwise (decisions D-37, D-39 and D-45 to D-47), the source named there; whose first button opens his current general resume (decision D-44); and that he can edit as plain Markdown, with no build step and no outside service. |
 
 ## Scope
 
@@ -42,10 +44,17 @@ The owner wants the page to be his resume, presented as a shell session: who he 
    - (d) The title lines of the header, lines 4 and 5, read `AI Systems Engineer` and `Evals, ML Infrastructure and Reliability`, in both header images, at the positions, in the size and in the colours of the lines they replace; the alt text carries `AI Systems Engineer · Evals, ML Infrastructure and Reliability` (Appendices A and B). The second line has 40 characters and fits the line budget of 42, so there is no extra row, and the window, the view box, the number of lines and the motion do not change (assumption A-36, decision D-43). This part is specified in full.
 
    The resume button and its target, every other role, date and figure, and the clinical safety item of scope item 8 stay as they are.
+10. Issue #21: the resume button, the location, the present title and three earlier titles.
+   - (a) The first button of the link bar opens `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf`, the owner's general resume (decision D-44). Its label, its two images, its width and its place in the bar stay as they are.
+   - (b) The location is the city and country only (decision D-45). In both header images the location is one row, `location` with the value `Nairobi, Kenya`, and the row that continued it is gone; the alt text reads `location: Nairobi, Kenya.`; the fact string of Appendix E is `Nairobi, Kenya`.
+   - (c) The title of the present role is `Head of Data and Applied AI`, everywhere on the page (decision D-47): in the role row of both header images, in the alt text, in the first role line of the experience section and in the fact string of Appendix E. In the header the value `Head of Data and Applied AI, Inkomoko` is too long for one row, so it is set on two rows of the value column, as the experience and the education values are: line 6 is `role` with `Head of Data and Applied AI`, line 7 is `Inkomoko`, and line 8 is `location` with `Nairobi, Kenya`. The alt text reads `role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience:` and the role line begins `**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present.`
+   - (d) Three earlier job titles (decision D-46): `Data Analytics and Support Engineer, Cropnuts`; `Assistant Research Officer, Redbric Consultancy`; `Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)`. Dates, places and the bullet under the Cropnuts role stay as they are.
+
+   With (b) and (c) together the header keeps 20 lines: one row leaves the key and value block and one row joins it. Lines 6, 7 and 8 are the only lines that change; the view box, the window, every other line, the prompts, the carets, the cursor, the motion and the size of the image in the README stay as they are (assumption A-40). This is specified in full. Every other fact, link, heading and image of the page, the eight button images and the clinical safety item of scope item 8 stay as they are.
 
 ## Non-goals
 
-- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim. The exceptions are the wording the owner gave in issue #17 (decision D-37) and the five departures he decided in issue #19 (decision D-39), each with a named source.
+- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim. The exceptions are the wording the owner gave in issue #17 (decision D-37) and the five departures he decided in issue #19 (decision D-39), each with a named source. "The resume" in this line is the file the page was built from (assumption A-20). The changes of issue #21 have their own sources: the location is the general resume's (decision D-45), the three earlier titles follow the owner's site and the general resume (decision D-46), and the title of the present role is the owner's own (decision D-47).
 - No badges, counters, statistics cards, activity widgets or visitor counts.
 - No image, font, script or style sheet loaded from outside this repository. No third-party image service.
 - No scheduled workflow, and no change to any file under `.github/` or `ci/`.
@@ -54,11 +63,11 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 - No link to a private repository, and no text that names one.
 - No text, layout detail, artwork or branding taken from any other person's page. The page uses the general idea of a shell session and nothing more specific.
 - No second header for wide screens. No hover or pressed artwork for the buttons: an image in a README cannot respond to the pointer.
-- No change to the resume or to `iam-amos.io`.
+- No change to the resume or to `iam-amos.io`. The general resume is added to `AmosBunde/resume` by a pull request of that repository (assumption A-38), not by this one.
 
 ## Assumptions
 
-- A-20. The source of every fact is the file `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in the public repository `AmosBunde/resume`, branch `main` (108,454 bytes when read on 2026-12-23). Its text was taken with `pdftotext -layout`. The page shown at `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` answered on that date.
+- A-20. The source of every fact is the file `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in the public repository `AmosBunde/resume`, branch `main` (108,454 bytes when read on 2026-12-23). Its text was taken with `pdftotext -layout`. The page shown at `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` answered on that date. **Note of issue #21 (2026-12-26).** This file is being removed from `AmosBunde/resume`, and the first button no longer opens it (decision D-44). It stays in this document as the record of where the facts of the page were read on 2026-12-23. The resume the page now links to is that of A-38, and A-39 records how the page stands against it.
 - A-21. Repository visibility, read from GitHub on 2026-12-23. Public: `Moved-Minds_what-a-persuasion-score-measures`, `Live-Trace`, `Phantom-Violation_agent-harness-artifact-attribution`, `Reward-Gaming_RL-safety-environments`, `Honest-Mistake_agent-monitor-stress-tests`, `grounding-conditional-eval`, `resume`. Private: `Held-Out_distance-generalization-synthesis`, `Eval-Fleet_training-run-monitor`.
 - A-22. `https://iam-amos.io` and `https://iam-amos.io/writing/` answered with status 200 on 2026-12-23. The LinkedIn and ORCID addresses are those already in `README.md` on `main`: `https://www.linkedin.com/in/amos-bunde` and `https://orcid.org/0009-0003-3419-5715`. Both are also printed in the resume.
 - A-23. The window title `amos@nairobi: ~`, the commands and the file names in headings (`mission.txt`, `summary.txt`, `experience.log`, `stack.txt`, `education.txt`, `./research`, `./writing`) are presentation. They are not claims and no such files need to exist.
@@ -67,12 +76,12 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 - A-26. At a viewport 360 px wide, GitHub's README column is between about 290 and 330 px wide, depending on the page and the client.
 - A-27. The monospace faces in the font stack have a character advance between 0.55 and 0.62 of the font size.
 - A-28. `fill-opacity` can be animated with CSS on a `<tspan>`, and `opacity` on a `<rect>` or `<g>`. The complete header is the resting state of the image, so a renderer that ignores the style sheet shows everything, with no typing caret left behind.
-- A-29. New images get new file names, so that a cached copy of an old image can never be shown in a new slot.
+- A-29. New images get new file names, so that a cached copy of an old image can never be shown in a new slot. **Note of issue #21.** This holds for the ten images that issue #15 added. The two header images were changed in place by issue #19 and are changed in place again by issue #21, under the same file names, so a cached copy of the earlier picture can be shown for a while after such a merge (`04-backend-schema.md`, "Migrations").
 - A-30. GitHub does not turn `#3930` into a link in a README file, so the text "issue #3930" adds no link target.
 - A-31. In the resume the row label "Experiments on AI systems" and several role lines are set in two columns or on two lines. The README writes each as one run of text, with the words of the resume and no others (decision D-32).
 - A-32. **Open finding, pending the owner's confirmation.** On 2026-12-23 the LinkedIn address of A-22, `https://www.linkedin.com/in/amos-bunde`, showed "Profile Not Found" to a visitor who was not signed in to LinkedIn (recorded in pull request #16 under AC-56). The same address is printed in the resume and used on `iam-amos.io`. It is not known whether the profile's public visibility is off or the address has changed; that is for the owner to confirm (plan task T-51). Until he does, the address stays as it is in Appendices C, F and G, and no criterion changes.
 - A-33. On 2026-12-24 the two header images, the eight button images and every `alt` attribute of `README.md` were read against the earlier wording of that item. None of them carries any part of it. In `README.md` on `main` before issue #17 that wording is in one place only, the list item that issue #17 replaces, so that item is the only text of the page that changes. The earlier wording is not reproduced here.
-- A-34. The resume of assumption A-20, as read on 2026-12-23, words this item in its own way, and the first button of the link bar opens that file. The file was not read again on 2026-12-24. It is in another repository and is not changed by this issue (non-goal "No change to the resume").
+- A-34. The resume of assumption A-20, as read on 2026-12-23, words this item in its own way, and the first button of the link bar opens that file. The file was not read again on 2026-12-24. It is in another repository and is not changed by this issue (non-goal "No change to the resume"). **Note of issue #21.** The first button now opens the general resume, which gives this item by its outcome, in the words of decision D-37 (A-39).
 - A-35. The sources of the three additions of issue #19, read on 2026-12-26 through the GitHub API. All three are public, and no test reads them: Appendix E stands in for them, as it does for the resume.
   1. `README.md` of `AmosBunde/Cold-Restore_platform-recovery-topology-benchmark`, branch `main`, 8,380 bytes. It gives: three services; one host with Docker Compose and a three-node k3s cluster with the same images; every deploy, rollback, failure and database restore timed; 50 requests a second arriving; a median of 154 requests failed per deploy with one replica replaced in place (range 126 to 187) and 0 with two replicas behind a proxy and with k3s; point-in-time restores exact in 30 of 30 across two runs; 0 rows lost in 5 of 5 runs when the database and its disk are lost and the log is streamed; 16 predictions committed before any code was written, of which six were supported, seven mixed and three not supported; one 8-core laptop, with the three nodes of the cluster as containers on it; and under "Limits", that the study "says nothing about scale".
   2. `README.md` of `AmosBunde/GPU-Fabric-Congestion-Simulator-Router`, branch `main`, 15,319 bytes. It gives: a deterministic discrete-event simulator for GPU training fabrics with a C++20 core and the routing policy behind one interface; a 64-host Clos fabric, 4:1 oversubscribed, with 20 paired seeds; p99 flow-completion time of 15.9 ms with ECMP and 7.9 ms with congestion-aware flowlet routing, the median unchanged; a learned router, a tabular contextual bandit, that underperforms both baselines; the incast throughput-collapse curve reproduced; a 1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core; and under "Limitations", a simulated fabric at packet-train granularity, not per packet.
@@ -86,7 +95,43 @@ The owner wants the page to be his resume, presented as a shell session: who he 
   6. the two new lines have 59 characters where the earlier two had 55, so the title adds 4 bytes to each header file and 4 characters to the alt text. The new mission is 7 characters shorter than the old (D-39), so with both changes each header file shrinks by 3 bytes, from 7,653 to 7,650, and the alt text by 3 characters.
 
   AC-45, AC-48, AC-50, AC-52 and AC-53 therefore keep their pass conditions, and AC-31 and AC-47 hold the new title through Appendices B and A.
-- A-37. The resume of A-20 is not changed by issue #19, and the first button of the link bar still opens it. After this issue the page differs from that file in the summary, in the title of the Aga Khan University role, in the three additions, in the mission of the header and in the title of the header; the file's own title line and its file name still say "Research Scientist". This is the owner's decision (D-39). Pointing the button at another file remains a specification change to Appendices C and F (D-30).
+- A-37. The resume of A-20 is not changed by issue #19, and the first button of the link bar still opens it. After this issue the page differs from that file in the summary, in the title of the Aga Khan University role, in the three additions, in the mission of the header and in the title of the header; the file's own title line and its file name still say "Research Scientist". This is the owner's decision (D-39). Pointing the button at another file remains a specification change to Appendices C and F (D-30). **Note of issue #21.** That change has now been made: the button opens the general resume (D-44), and A-39 records how the page stands against that file.
+- A-38. **The general resume (issue #21).** The file `Amos_Bunde_Resume_AI_Systems_Engineer.pdf` is the owner's current general resume. It is published in the public repository `AmosBunde/resume`, branch `main`, by a pull request of that repository (its issue #3), which is separate from this change. Its page at the address of Appendix C is therefore checked by hand once that pull request is merged (AC-56); no automated test reads it, as none reads any link target. Its text was read on 2026-12-26 from the copy the owner supplied for publication (a PDF of 117,922 bytes, text taken with `pdftotext -layout`). Of what this issue uses, it gives:
+  1. the title line `AI Systems Engineer · Evaluation, ML Infrastructure, Reliability`;
+  2. the location `Nairobi, Kenya`, and nothing after it;
+  3. a summary of five sentences;
+  4. the Inkomoko role as `Head of Data and AI`, Aug 2026 – Present;
+  5. the Aga Khan University role as `Manager, Data Infrastructure, AIOps and Cloud Engineering`;
+  6. the Cropnuts role as `Data Analytics and Support Engineer`;
+  7. under "Earlier, 2014–2017", `Assistant Research Officer, Redbric Consultancy` and `Health Information Systems Assistant, Ahero Sub-County Hospital`;
+  8. under "Selected work: infrastructure", the Cold-Restore benchmark and the GPU fabric congestion simulator, and in its open source entry the fix merged into Apache Iceberg Rust as #3954.
+
+  As read, it holds no match of either pattern of AC-38 and neither `mailto:` nor `tel:`. The owner's site was read on the same day at `https://iam-amos.io/experience/`. It gives `Data Analytics and Support Engineer` for Cropnuts, `Assistant Research Officer` for Redbric Consultancy and `Health Information Systems Assistant` for the hospital at Ahero, and `Head of Data and AI` for the present role.
+- A-39. **How the page stands against the general resume (issue #21).** The page was built from the file of A-20 and is not rebuilt by this issue. Read against the general resume of A-38 on 2026-12-26:
+  1. the heading (D-39, item 1) carries the resume's title, `AI Systems Engineer`. Its second line differs in wording only: the resume has `Evaluation, ML Infrastructure, Reliability` and the page `Evals, ML Infrastructure and Reliability`, shortened so that it fits the window (A-36, D-43);
+  2. the summary (D-39, item 2) is the resume's summary word for word, less one clause of its first sentence, on the years spent leading engineers, which the page does not carry. Words are left out and none is added;
+  3. the title of the Aga Khan University role (D-39, item 3) is the resume's, word for word;
+  4. the three pieces of work of the infrastructure section (D-39, item 4) are all in the resume: the first two under "Selected work: infrastructure" and the third in its open source entry. The page says more about each than the resume does, and the source of its figures is still each item's own page (A-35);
+  5. the mission of the header (D-39, item 5) is not in the resume. It remains the owner's own two sentences; the resume states the same practice in the last sentence of its summary;
+  6. the location (D-45) is the resume's;
+  7. the three earlier titles (D-46) are the resume's, with one difference: the page keeps `(DHIS2/KHIS)` after the name of the hospital, as it had it, and the resume does not print it;
+  8. the item on the clinical safety fix (D-37) is in the resume in the owner's outcome-level words, the same as the first half of the item that AC-57 holds;
+  9. the title of the present role (D-47), `Head of Data and Applied AI`, is not the resume's: the copy read has `Head of Data and AI`, and so has the owner's site. The page follows the owner's word of 2026-12-26.
+
+  So of the five departures of D-39, the first four no longer depart from the linked resume in substance and the fifth still does, and issue #21 adds one place, the title of the present role, where the page is ahead of the resume as read. Everything else on the page is as it was read from the file of A-20 on 2026-12-23 and is neither changed nor compared again by this issue. The two documents are not the same text: the general resume is arranged differently, is shorter in places and holds entries the page does not, and the page holds entries the general resume does not, for example the calcium imaging study and the stack table. No criterion compares the page with either file; Appendix E stands in for the sources, as before. Bringing the rest of the page into line with the general resume would be a further specification change and is not part of this issue.
+- A-40. **The three changed rows of the header (issue #21, D-45 and D-47).** Worked out from the rules already in this specification: a value of the key and value block starts at x 116.8 and may hold at most 30 characters, and a value that is longer continues on the next row at x 116.8 (`05-design-brief.md`, "Layout" and "Line budget").
+  1. `Head of Data and Applied AI, Inkomoko` has 37 characters, seven over the 30 that a value may hold, so it is set on two rows and broken after the comma, which is not drawn, as the comma after `Liverpool` is not: `Head of Data and Applied AI` (27 characters) and `Inkomoko` (8).
+  2. Line 6 keeps its element and its place: one `<text>` at y 149 with two `<tspan>` elements, the key `role` at x 16 in the `key` colour and the value at x 116.8 in the `text` colour. Only the text of the value changes. At the widest character advance of A-27 (8.68 units) the value ends at x 351.2, against the limit of x 384.
+  3. Line 7 is a `<text>` at x 116.8, y 170, with the text `Inkomoko`, no `<tspan>`, no class and no `fill` of its own, so it takes the `text` colour from the group that encloses it. This is the form of the continuation rows of lines 10 and 12. It stands where the location row stood. At the widest advance it ends at x 186.2.
+  4. Line 8 is the location row, moved down by one line step of 21 units and otherwise unchanged: one `<text>` at y 191 with the key `location` at x 16 in the `key` colour and the value `Nairobi, Kenya` at x 116.8 in the `text` colour. It stands where the continuation of the location stood, and that continuation, a `<text>` at x 116.8, y 191, is removed.
+  5. In document order the three elements are the role row, its continuation and the location row. All three are inside the first output group, after line 5 and before line 9, appear with it at 1000 ms and are not typed. None has a class, a caret or a key.
+  6. The count of `<text>` elements stays at 20, so no later line changes its number, its `x` or its `y`: the experience rows are still lines 9 and 10 at y 212 and 233, the second command is still line 14 at y 326 and the mission is still lines 15 to 19. The rows of the key and value block still step by 21 from y 149 to y 296, with no row left empty.
+  7. The lines that hold a key and a value are now 6, 8, 9, 11 and 13, where they were 6, 7, 9, 11 and 13. The longest value in use is line 9, `12 years building production`, with 28 characters, where it was line 6 with 29.
+  8. Nothing else in the image changes: the view box of 400 by 486, the window outline, the title bar, the separator and the window dots; the 20 keys, the 23 carets and their positions, delays and durations; the cursor at x 32.8, y 448; the two output groups; the 24 delay rules and 5 duration rules; and the end of motion at 3.26 seconds. The style sheet is the same, byte for byte.
+  9. In `README.md` the header `<img>` keeps `width="400"` and no `height` (AC-30). The image has the same size and proportions as before, on a desktop and on a phone, and its type renders at the same size (AC-54).
+  10. The value of line 6 is two characters shorter and the continuation row ten characters shorter than the text it replaces, so each header file goes from 7,650 to 7,638 bytes. The alt text goes from 524 to 511 characters, and `README.md` from 14,340 to 14,328 bytes with all the changes of this issue.
+
+  AC-45, AC-48, AC-49, AC-50, AC-51, AC-52 and AC-53 therefore keep their pass conditions, AC-31 and AC-47 hold the new text through Appendices B and A, and AC-60 holds the three rows.
 
 ## Decisions
 
@@ -94,15 +139,15 @@ All dated 2026-12-23. D-20 is the owner's. The others are choices made inside hi
 
 - D-20. **Direction (owner).** The README is rebuilt from the resume as a terminal-style page. The research-narrative direction of commit `d79fac6` is withdrawn: its typed three-command header, its command bar of `[ studies ]`, `[ writing ]`, `[ contact ]`, `[ cv ]`, its first-screen block and its ten collapsed sections are not built. Its decisions D-1 to D-13 and assumptions A-1 to A-19 no longer apply; the ones that still hold are restated here under new numbers.
 - D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20, with the exceptions of decisions D-37 and D-39. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
-- D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change.
-- D-23. **House rule on tooling (confirmed, D-35).** The profile does not describe the tools used to produce the work. The tooling lines of the resume are therefore left out of the README text in Appendix G: the last sentence of the resume Summary and the skills row about research automation are left out. No criterion and no list in this repository checks for them (D-35). Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
+- D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change. **Note of issue #21.** That was the file of A-20. The general resume, which the button now opens, holds neither, as read on 2026-12-26 (A-38).
+- D-23. **House rule on tooling (confirmed, D-35).** The profile does not describe the tools used to produce the work. The tooling lines of the resume are therefore left out of the README text in Appendix G: the last sentence of the resume Summary and the skills row about research automation are left out. No criterion and no list in this repository checks for them (D-35). Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages. **Note of issue #21.** That was the file of A-20. The general resume has no such sentence in its summary and no such row in its skills, as read on 2026-12-26 (A-38).
 - D-24. **Removed content (confirmed, D-35).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
 - D-25. **The private study.** The study "Does error grow with distance from the training data, and the same way for every model?" is listed with its findings and without a link, because its repository `Held-Out_distance-generalization-synthesis` is private. The resume prints that repository's address; the page does not.
 - D-26. **Header content.** Two commands, `whoami` and `cat mission.txt`, and 20 text lines (Appendix A). The key and value block has five keys: role, location, experience, education, languages. The mission is one sentence of the resume summary, starting at "every study" with a capital letter (replaced by the owner's two sentences in issue #19, D-39). The dot motif of the #13 header belonged to the distance figure and is dropped, which leaves a palette of seven colours.
-- D-27. **Wording of three header values.** "MSc Distinction, Liverpool John Moores University" joins two parts of the resume's education line. "English, Swahili" leaves out "(fluent)" and "(native)", which the education section gives in full. "12 years building production data and AI systems" is cut from the first sentence of the summary. No word is added.
+- D-27. **Wording of three header values.** "MSc Distinction, Liverpool John Moores University" joins two parts of the resume's education line. "English, Swahili" leaves out "(fluent)" and "(native)", which the education section gives in full. "12 years building production data and AI systems" is cut from the first sentence of the summary. No word is added. **Note of issue #21.** The role value is now the owner's title of 2026-12-26 with the organisation, set on two rows (D-47), and the location value is the general resume's (D-45).
 - D-28. **Motion ends within 5 seconds.** WCAG 2.2.2 requires a pause control for motion that starts by itself and lasts longer than 5 seconds, and an image cannot offer one. The schedule in `03-trd.md` ends at 3.26 seconds. Each typed character is its own `<tspan>` on a fixed grid, revealed by a step of `fill-opacity`; the caret is a row of `<rect>` elements, each shown for its own slot. Nothing is clipped, moved or masked.
 - D-29. **One compact header for every width.** View box 400 by 486, 14-unit type, lines of at most 41 characters, shown 400 px wide. On a 360 px phone its type renders at 10 px or more. On a desktop it is a small centred window, not a banner across the column.
-- D-30. **Link bar.** Four buttons in this order: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]` (Appendix C). The resume button opens GitHub's page for the one file named in A-20. That file name is specific to one application, so pointing the button at a later resume is a specification change to Appendices C and F. Each button is as wide as its label needs (134, 142, 116 and 90 px), so that two fit side by side on a phone; the alt text of each is the text on it without brackets.
+- D-30. **Link bar.** Four buttons in this order: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]` (Appendix C). The resume button opens GitHub's page for the one file named in A-20. That file name is specific to one application, so pointing the button at a later resume is a specification change to Appendices C and F. Each button is as wide as its label needs (134, 142, 116 and 90 px), so that two fit side by side on a phone; the alt text of each is the text on it without brackets. **Changed by issue #21 through those two appendices:** the button opens the general resume (D-44).
 - D-31. **Sections and order (confirmed, D-35).** Summary, research, experience, stack, writing, education. The summary section is the resume's Summary without its last sentence (D-23); it gives a screen reader and a visitor without images the same opening as the header. Writing is its own short section, made of the three parts of the resume's skills row "Writing", so the stack table has four rows: the six of the resume less "Writing" and the row about research automation.
 - D-32. **How the resume text is set.** Research entries keep the title and the sentences that carry the headline numbers; three passages of method and secondary findings are left out (listed in `05-design-brief.md`, "Content"). Experience entries are complete. Each role is written as one line, "Title, Organisation." followed by dates and place, from the resume's two-line layout. Dates, punctuation inside quoted text and American spellings in titles ("Optimization") are as in the resume.
 - D-33. **Criteria renumbered.** AC-1 to AC-27 are withdrawn, and the criteria of this document are AC-30 to AC-56 (AC-39 was later withdrawn, D-35), so that no number has two meanings. The table "Withdrawn criteria" below gives the successor of each. The tests now in `tests/acceptance/` (written for AC-1 to AC-18) and the fixture `tests/acceptance/fixtures/readme-baseline.md` are superseded and are replaced by tests for AC-30 to AC-53 other than AC-39.
@@ -127,6 +172,11 @@ All dated 2026-12-23. D-20 is the owner's. The others are choices made inside hi
   2. The summary is the paragraph now in Appendix G, word for word as he gave it (D-42).
 
   The mission, the title of the Aga Khan University role, the infrastructure section and the unchanged resume button are approved as they were specified. The two decisions change Appendices A, B, E and G; AC-59, whose strings are now those of the new paragraph; the account of the 121 strings in D-41; and, through the appendices, the text that AC-31, AC-35 and AC-47 hold. They change no other pass condition. AC-45 keeps the view box 400 by 486; AC-48 keeps its limit of 41 characters, which line 5 meets with 40; AC-50, AC-52 and AC-53 are untouched because lines 4 and 5 are not typed (A-36); AC-54 still counts 20 lines. AC-57 is untouched as well: it counts the list items of the experience section that contain `judge-free release gate`, and the summary, which names a release gate, is not in that section, is not a list item and does not contain that string. With nothing left to wait for, the tests, the two images and the README of this issue are delivered in one pass (plan tasks T-60 to T-64).
+- D-44. **The resume button opens the general resume (owner, issue #21, 2026-12-26).** The first button of the link bar opens GitHub's page for `Amos_Bunde_Resume_AI_Systems_Engineer.pdf` in `AmosBunde/resume`, at the address of Appendix C. The label `resume.pdf`, the two button images, the width of 134 and the first place in the bar do not change, so no image is edited for this part and AC-44 keeps its pass condition. The file named in A-20 is being removed from that repository, and the README no longer links to it. The new file name is not tied to one application, which answers the note in D-30; a later change of target is still a specification change to Appendices C and F. The file is published by a pull request of `AmosBunde/resume`, not by this change (A-38). No automated test fetches it, as none fetches any link target: that the address answers with status 200 is checked by hand once that pull request is merged, and is recorded in the pull request of this issue (AC-56). The README is not merged with a dead link (`02-app-flow.md`, F-9), so this change is merged after the resume's pull request; both merges are the owner's.
+- D-45. **The location is the city and country only (owner, issue #21, 2026-12-26).** The header gives the location as `Nairobi, Kenya` on one row, the alt text gives `location: Nairobi, Kenya.`, and the fact string of Appendix E is `Nairobi, Kenya`, as the general resume has it (A-38). The row that continued the location in the earlier header is removed, and its words are nowhere on the page: they were in the two header images and in the alt text only, and the body of the README never held them. The row it leaves is taken by the role, which now needs two rows (D-47), so the header keeps its 20 lines and no row is left empty.
+- D-46. **Three earlier job titles (owner, issue #21, 2026-12-26).** The sixth role of the experience section is `Data Analytics and Support Engineer, Cropnuts`, without the first word it carried. In the line "Earlier, 2014–2017" the third and the fourth entries are `Assistant Research Officer, Redbric Consultancy` and `Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)`. The three titles are those of the owner's site, `https://iam-amos.io/experience/`, and of the general resume (A-38); the file of A-20 had them otherwise, and the earlier titles are not kept on the page. The organisations, the dates, the places, the bullet under the Cropnuts role, the first two entries of the "Earlier" line and `(DHIS2/KHIS)` stay as they are. The counts of AC-34 do not change. No number is added or removed, so the second part of AC-35 is not affected.
+- D-47. **The title of the present role (owner, added to issue #21 on 2026-12-26).** The present role is `Head of Data and Applied AI` at Inkomoko, everywhere on the page: the role row of both header images, the alt text, the first role line of the experience section and the fact string of Appendix E. The earlier title is not kept anywhere on the page. This is the owner's word; the general resume and the owner's site, as read on 2026-12-26, still have the earlier title (A-39, item 9), and changing either is outside this repository. In the header the value with its organisation is too long for one row and is set on two (A-40): line 6, `role` and `Head of Data and Applied AI`; line 7, `Inkomoko`; line 8, `location` and `Nairobi, Kenya`. In the alt text and in the README the title and the organisation are joined by a comma, as before. The dates, the place and the two bullets of the role stay as they are. The geometry of the three rows is worked out inside the owner's direction and is open to his correction.
+- D-48. **How the change of issue #21 is held.** AC-32 and AC-36 hold the new target of the first button through Appendices C and F; the set still has fourteen targets. AC-31 holds the alt text, with the role and the location, through Appendix B. AC-47 holds the 20 lines, with the new lines 6, 7 and 8, through Appendix A, in both images. AC-60, which is new, holds the row, the columns and the colours of every line of the key and value block, so that an image with the right words on the wrong rows, or with a row left empty, fails. AC-34 holds the present title and the Cropnuts title through the first and the sixth role opening of Appendix D. AC-35 holds the present title, the location and the three earlier titles through Appendix E, which keeps 121 strings: five are changed in place and none is added or removed. AC-56 is amended for the check of the resume target, and AC-54 and AC-56 are checked again by eye for the parts this issue changes. AC-30, AC-33, AC-37 to AC-46, AC-48 to AC-53 and AC-57 to AC-59 keep their pass conditions. No criterion lists words to keep off the page (D-35): the alt text and the header lines are held word for word, which is what keeps the removed row and the earlier titles out of them.
 
 ## Acceptance criteria
 
@@ -178,7 +228,7 @@ Each criterion names how it is tested. "Automated" means a Python test under `te
 
 ### Header images
 
-AC-45 to AC-53 apply to both `assets/header-dark.svg` and `assets/header-light.svg`.
+AC-45 to AC-53 and AC-60 apply to both `assets/header-dark.svg` and `assets/header-light.svg`.
 
 - **AC-45. Well-formed and sized.** The file parses as XML, has a root element `svg` in the namespace `http://www.w3.org/2000/svg` with `viewBox="0 0 400 486"`, no `width` or `height` on the root, and is at most 20,000 bytes. *Test: automated.*
 - **AC-46. Nothing executable or external.** The file contains no `script`, `foreignObject`, `image`, `iframe`, `a`, `use`, `animate`, `animateTransform`, `animateMotion` or `set` element; no attribute whose name begins with `on`; no `href` attribute in any namespace; no `url(` other than `url(#`; no `@import` and no `@font-face`; and no occurrence of `http` other than the one SVG namespace declaration. *Test: automated; walk the element tree and search the source text.*
@@ -197,14 +247,20 @@ AC-45 to AC-53 apply to both `assets/header-dark.svg` and `assets/header-light.s
   - *Pace.* The first key has a delay of at least 200. Within a command, the delays of successive keys differ by 40 to 250. From the last key of a command to its output group is 150 to 600. From the first output group to the first key of the second command is 200 to 800.
 
   *Test: automated; read classes from the element tree and times from the parsed style sheet.*
+- **AC-60. Rows of the key and value block.** Added for issue #21 (decisions D-45 and D-47, assumption A-40). Lines 6 to 13 of Appendix A are the sixth to the thirteenth `<text>` element of the file in document order, and each has its `y` on the `<text>` element: 149, 170, 191, 212, 233, 254, 275 and 296 in that order, a step of 21 from each to the next.
+  - Lines 6, 8, 9, 11 and 13 each hold exactly two `<tspan>` elements and have no `x` on the `<text>`. The first `<tspan>` has `x="16"`, a `fill` in the `key` colour of the theme and the text `role`, `location`, `experience`, `education` and `languages` respectively. The second has `x="116.8"` and no `fill`, and holds the value.
+  - Lines 7, 10 and 12 each have `x="116.8"` on the `<text>`, no `<tspan>`, no `class` and no `fill`. Line 7 holds exactly `Inkomoko`.
+  - The value of line 6 is exactly `Head of Data and Applied AI` and the value of line 8 exactly `Nairobi, Kenya`.
+
+  *Test: automated; take the 20 `<text>` elements in document order, then for the sixth to the thirteenth compare the `y` and `x` attributes as numbers within 0.05, count the `<tspan>` children and compare their attributes and text.*
 
 ### Rendering on GitHub
 
-AC-54 to AC-56 are checked by eye on the GitHub page of the branch `15-profile-upgrade` and recorded in pull request #16. For issue #19 the parts that issue changes (lines 4, 5 and 15 to 19 of the header in both themes, the seven headings, the three new links and the fourteen targets) are checked again on the page of the branch `19-ai-systems-heading` and recorded in that issue's pull request.
+AC-54 to AC-56 are checked by eye on the GitHub page of the branch `15-profile-upgrade` and recorded in pull request #16. For issue #19 the parts that issue changes (lines 4, 5 and 15 to 19 of the header in both themes, the seven headings, the three new links and the fourteen targets) are checked again on the page of the branch `19-ai-systems-heading` and recorded in that issue's pull request. For issue #21 the parts that issue changes (lines 6, 7 and 8 of the header in both themes and at 360 px, the first role line, the sixth role line, the "Earlier" line and the target of the first button) are checked again on the page of the branch `21-resume-and-titles` and recorded in that issue's pull request.
 
 - **AC-54. Light, dark and narrow.** The header shows the light image in the light theme and the dark image in the dark theme; in each, after the motion has ended, all 20 lines of Appendix A are visible and no line runs outside the window. The four buttons show in the matching theme, in the order of Appendix C, on one row on a desktop. At a viewport 360 px wide: the page does not scroll sideways; the header image is at least 286 px wide, so that its 14-unit type renders at 10 px or more, and every line can be read without zooming; the buttons are each fully visible at their own width on at most two rows; and the stack table scrolls inside its own box if it is wider than the column. Each of the seven headings shows as a heading with the command in monospace and a visible dollar sign, and none is rendered as mathematics. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request, with the measured width of the header image at 360 px.*
 - **AC-55. Typing and reduced motion.** Without a reduced-motion setting, a fresh load of the branch page shows `whoami` typed one character at a time behind a caret, then its output, then `cat mission.txt` typed and its output; all motion has stopped 5 seconds after the image appears; nothing repeats; and no caret remains other than the cursor after the last prompt. With the browser or the operating system set to prefer reduced motion, a fresh load shows the complete header at once with a steady cursor, identical to the resting picture without the setting. *Test: manual; one screenshot with the setting on and a timed note or recording with it off, with the browsers used (a Chromium browser and Firefox; Safari if one is at hand). Method: the reduced-motion setting of the browser itself or of the operating system, not DevTools media emulation, which does not reach an SVG shown inside `<img>`.*
-- **AC-56. Links and sections work.** On the branch page, signed out of GitHub: each of the four buttons opens its target of Appendix C and the target loads; each button can be reached with the Tab key, shows a focus ring and is announced by its label; each of the six repository links in the research section opens a public repository; each of the three links in the infrastructure section opens its page, which is a public repository for the first two and the merged pull request #3954 of `apache/iceberg-rust` for the third; the link in the writing section opens the writing page of `iam-amos.io`; and each of the two `<details>` elements is closed on load and opens and closes with a click and with the keyboard. *Test: manual; a note in the pull request listing the fourteen targets reached.*
+- **AC-56. Links and sections work.** On the branch page, signed out of GitHub: each of the four buttons opens its target of Appendix C and the target loads; for the first button this is checked once the file is on `main` of `AmosBunde/resume` (assumption A-38): its address answers a signed-out request with status 200 and GitHub shows the PDF; each button can be reached with the Tab key, shows a focus ring and is announced by its label; each of the six repository links in the research section opens a public repository; each of the three links in the infrastructure section opens its page, which is a public repository for the first two and the merged pull request #3954 of `apache/iceberg-rust` for the third; the link in the writing section opens the writing page of `iam-amos.io`; and each of the two `<details>` elements is closed on load and opens and closes with a click and with the keyboard. *Test: manual; a note in the pull request listing the fourteen targets reached.*
 
 ### Withdrawn criteria
 
@@ -233,7 +289,7 @@ AC-1 to AC-27 are withdrawn (decision D-33). AC-28 and AC-29 were never used.
 | AC-26 | Collapsed sections | AC-34 |
 | AC-27 | Buttons and sections work | AC-56 |
 
-New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed), AC-57 (the clinical safety fix described by its outcome, issue #17), AC-58 (each infrastructure item states its limit, issue #19), AC-59 (the summary leads with AI systems engineering and keeps the predictions practice, issue #19). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
+New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed), AC-57 (the clinical safety fix described by its outcome, issue #17), AC-58 (each infrastructure item states its limit, issue #19), AC-59 (the summary leads with AI systems engineering and keeps the predictions practice, issue #19), AC-60 (rows of the key and value block, issue #21). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
 
 ## Appendix A: the 20 text lines of the header
 
@@ -246,9 +302,9 @@ In document order. A double space in the source may separate columns; after coll
 | 3 | `Amos Bunde` |
 | 4 | `AI Systems Engineer` |
 | 5 | `Evals, ML Infrastructure and Reliability` |
-| 6 | `role Head of Data and AI, Inkomoko` |
-| 7 | `location Nairobi, Kenya` |
-| 8 | `open to relocation` |
+| 6 | `role Head of Data and Applied AI` |
+| 7 | `Inkomoko` |
+| 8 | `location Nairobi, Kenya` |
 | 9 | `experience 12 years building production` |
 | 10 | `data and AI systems` |
 | 11 | `education MSc Distinction, Liverpool` |
@@ -267,7 +323,7 @@ In document order. A double space in the source may separate columns; after coll
 One line, no line breaks, no double quotation mark, `<`, `>` or `&`:
 
 ```text
-Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.
+Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.
 ```
 
 ## Appendix C: the link bar
@@ -276,7 +332,7 @@ In this order (AC-32, AC-44). LABEL is the alt text, the `<title>` of both image
 
 | # | NAME | LABEL | Text drawn | W | `href` |
 |---|---|---|---|---|---|
-| 1 | `resume` | `resume.pdf` | `[ resume.pdf ]` | 134 | `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` |
+| 1 | `resume` | `resume.pdf` | `[ resume.pdf ]` | 134 | `https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf` |
 | 2 | `site` | `iam-amos.io` | `[ iam-amos.io ]` | 142 | `https://iam-amos.io` |
 | 3 | `linkedin` | `linkedin` | `[ linkedin ]` | 116 | `https://www.linkedin.com/in/amos-bunde` |
 | 4 | `orcid` | `orcid` | `[ orcid ]` | 90 | `https://orcid.org/0009-0003-3419-5715` |
@@ -300,24 +356,24 @@ The seven heading lines, in order (AC-33). Each is two hash marks, one space and
 The seven role openings of the experience section, in order (AC-34). Each role line begins with one of them.
 
 ```text
-**Head of Data and AI, Inkomoko.** Aug 2026 – Present.
+**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present.
 **Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.
 **Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.
 **Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.
 **Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.
-**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.
+**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.
 **Earlier, 2014–2017.**
 ```
 
 ## Appendix E: the resume fact inventory
 
-121 strings, one per line (AC-35). Each occurs in `README.md` exactly as written here, including the en dashes in date ranges, the middle dots and the straight apostrophes. Each is taken from the resume of assumption A-20; where the resume sets a phrase across two columns or two lines, the string joins its parts in reading order (A-31, D-27). The exceptions are the strings of issue #19 (decisions D-41 and D-43), which are not in the resume: `AI Systems Engineer · Evals, ML Infrastructure and Reliability` (the title of the header, D-39), `I build AI systems and measure how they fail` and the string that begins `Predictions are written down` (the mission, D-39), `AI systems engineer with a statistics background`, `I work on evaluation, ML infrastructure and reliability`, `Each study begins with numbered predictions` and `its report gives the failed ones the same space as the supported ones` (the summary, D-42), `Manager, Data Infrastructure, AIOps and Cloud Engineering` (D-39), and the 19 strings from `Cold-Restore: platform recovery and topology benchmark` to `It covers the order of those two lists only`, which are taken from the pages of assumption A-35.
+121 strings, one per line (AC-35). Each occurs in `README.md` exactly as written here, including the en dashes in date ranges, the middle dots and the straight apostrophes. Each is taken from the resume of assumption A-20; where the resume sets a phrase across two columns or two lines, the string joins its parts in reading order (A-31, D-27). The exceptions are the strings of issue #19 (decisions D-41 and D-43), which are not in the resume: `AI Systems Engineer · Evals, ML Infrastructure and Reliability` (the title of the header, D-39), `I build AI systems and measure how they fail` and the string that begins `Predictions are written down` (the mission, D-39), `AI systems engineer with a statistics background`, `I work on evaluation, ML infrastructure and reliability`, `Each study begins with numbered predictions` and `its report gives the failed ones the same space as the supported ones` (the summary, D-42), `Manager, Data Infrastructure, AIOps and Cloud Engineering` (D-39), and the 19 strings from `Cold-Restore: platform recovery and topology benchmark` to `It covers the order of those two lists only`, which are taken from the pages of assumption A-35. Five strings are those of issue #21: `Head of Data and Applied AI, Inkomoko` is the owner's title of 2026-12-26 (decision D-47); `Nairobi, Kenya` is the location (decision D-45); and `Data Analytics and Support Engineer, Cropnuts`, `Assistant Research Officer, Redbric Consultancy` and `Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)` follow the owner's site and the general resume (decision D-46, assumption A-38), where the file of A-20 had them otherwise.
 
 ```text
 Amos Bunde
 AI Systems Engineer · Evals, ML Infrastructure and Reliability
-Head of Data and AI, Inkomoko
-Nairobi, Kenya · open to relocation
+Head of Data and Applied AI, Inkomoko
+Nairobi, Kenya
 12 years building production data and AI systems
 MSc Distinction, Liverpool John Moores University
 English, Swahili
@@ -401,14 +457,14 @@ Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%
 Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions
 May 2019 – Jan 2020
 customer-360 data marts
-Senior Data Analytics and Support Engineer, Cropnuts
+Data Analytics and Support Engineer, Cropnuts
 Jan 2018 – Apr 2019
 soil data collection across Kenya, Senegal and Nigeria
 Earlier, 2014–2017
 Software Developer, SkyTOP Technologies
 Data Systems Analyst, Kenya National Examinations Council
-Research Assistant, Redbric Consultancy
-Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS)
+Assistant Research Officer, Redbric Consultancy
+Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)
 PPO (Stable-Baselines3)
 exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals
 Suite2p, Neurofinder
@@ -442,7 +498,7 @@ Microsoft (2023): Certified: Azure Data Fundamentals
 The complete set (AC-36). Targets 1 to 4 are the link bar, 5 to 10 the research section in order, 11 the writing section, and 12 to 14 the infrastructure section in order (issue #19; numbered last so that no earlier target changes its number).
 
 ```text
-https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf
+https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf
 https://iam-amos.io
 https://www.linkedin.com/in/amos-bunde
 https://orcid.org/0009-0003-3419-5715
@@ -460,18 +516,18 @@ https://github.com/apache/iceberg-rust/pull/3954
 
 ## Appendix G: the text of `README.md`
 
-The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 and AC-57 to AC-59 still pass. The one item that AC-57 holds word for word is the exception. In the header block of this text the title and the mission are those of issue #19, and the summary is the owner's paragraph of 2026-12-26 (decision D-43).
+The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 and AC-57 to AC-59 still pass. The one item that AC-57 holds word for word is the exception. In the header block of this text the title and the mission are those of issue #19, and the summary is the owner's paragraph of 2026-12-26 (decision D-43). The role and the location in the alt text, the target of the first button, the title in the first role line and the three earlier job titles are those of issue #21 (decisions D-44 to D-47).
 
 `````markdown
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
+  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
   <a href="https://iam-amos.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="iam-amos.io" width="142"></picture></a>
   <a href="https://www.linkedin.com/in/amos-bunde"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="linkedin" width="116"></picture></a>
   <a href="https://orcid.org/0009-0003-3419-5715"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-orcid-dark.svg"><img src="assets/btn-orcid-light.svg" alt="orcid" width="90"></picture></a>
@@ -499,7 +555,7 @@ AI systems engineer with a statistics background and 12 years building productio
 
 ## `$ cat experience.log`
 
-**Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
+**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
 
 - Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
 - Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
@@ -531,11 +587,11 @@ AI systems engineer with a statistics background and 12 years building productio
 
 - Delivered dashboards, customer-360 data marts and machine learning models, and directed analytics operations.
 
-**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
+**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019. Nairobi, Kenya.
 
 - Built production chemometric calibration models for soil spectroscopy, supporting soil data collection across Kenya, Senegal and Nigeria.
 
-**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Research Assistant, Redbric Consultancy; Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS).
+**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Assistant Research Officer, Redbric Consultancy; Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS).
 
 ## `$ cat stack.txt`
 

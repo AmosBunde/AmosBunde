@@ -55,6 +55,17 @@ On the branch `19-ai-systems-heading`, for issue #19 (added on 2026-12-26):
 
 No other path changes. The tests come first, then the two images and the README in one `[impl]` step (PRD decision D-43). The eight button images do not change at all.
 
+On the branch `21-resume-and-titles`, for issue #21 (added on 2026-12-26):
+
+| Path | Action | Commit prefix |
+|---|---|---|
+| `docs/spec/*.md` | edit: PRD scope item 10, A-38 to A-40, D-44 to D-48, AC-56, AC-60 and Appendices A to G, with dated notes on the earlier assumptions and decisions they touch; the matching parts of the other five documents | `[spec]` |
+| `tests/acceptance/_spec.py`, `tests/acceptance/test_header_svg.py` | amend the constants (lines 6, 7 and 8 of the header, the alt text, the `href` of the first button, the first and the sixth role opening, five fact strings, the first link target); add the test of AC-60. The tests of AC-31, AC-32, AC-34, AC-35, AC-36 and AC-47 need no change other than their constants | `[test]` |
+| `README.md` | replace the role and the location in the alt text of the header, the `href` of the first button, the title in the first role line, the title in the sixth role line and two titles in the "Earlier" line, all to the text of PRD Appendix G; no other byte changes | `[impl]` |
+| `assets/header-dark.svg`, `assets/header-light.svg` | change the three `<text>` elements of lines 6, 7 and 8 as "Interface 4" gives them; every other element, attribute, class and colour, and the whole style sheet, stays as it is | `[impl]` |
+
+No other path changes. The eight button images do not change: the first button keeps its label and its artwork, and only its `href` in the README changes. The general resume itself is published in `AmosBunde/resume` by that repository's own pull request (PRD A-38).
+
 ## Interface 1: the README header block
 
 The file begins with this block, followed by one empty line. `ALT` stands for the text of PRD Appendix B.
@@ -76,7 +87,7 @@ Directly after Interface 1 and its empty line comes this block, followed by one 
 
 ```html
 <p align="center">
-  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
+  <a href="https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-resume-dark.svg"><img src="assets/btn-resume-light.svg" alt="resume.pdf" width="134"></picture></a>
   <a href="https://iam-amos.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="iam-amos.io" width="142"></picture></a>
   <a href="https://www.linkedin.com/in/amos-bunde"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="linkedin" width="116"></picture></a>
   <a href="https://orcid.org/0009-0003-3419-5715"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-orcid-dark.svg"><img src="assets/btn-orcid-light.svg" alt="orcid" width="90"></picture></a>
@@ -136,10 +147,19 @@ Text:
 - Exactly 20 `<text>` elements, one per rendered line, in the order of PRD Appendix A.
 - `font-family` is set once, on a `<g>` that encloses all text: `ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'DejaVu Sans Mono', monospace`.
 - `font-size="14"` on that group and nowhere else. `font-weight="700"` on line 3 only.
-- Where a line has a key and a value (lines 6, 7, 9, 11 and 13), each is a `<tspan>` with its own `x`, with one space between the two `<tspan>` elements in the source.
+- Where a line has a key and a value (lines 6, 8, 9, 11 and 13), each is a `<tspan>` with its own `x`, with one space between the two `<tspan>` elements in the source. A value that continues on a second row (lines 7, 10 and 12) is a plain `<text>` at x 116.8.
 - Colour and font are presentation attributes on elements (`fill`, `stroke`, `font-family`, `font-size`, `font-weight`, `text-anchor`). The style sheet holds motion only (AC-48, AC-50).
 - Positions and colours are in `05-design-brief.md`, "Layout" and "Colour by line".
 - Lines 4 and 5, the title, are plain `<text>` elements with no `<tspan>`, no class and no attribute other than those shown. In the dark theme they are `<text x="16" y="98">AI Systems Engineer</text>` and `<text x="16" y="119" fill="#9198A1">Evals, ML Infrastructure and Reliability</text>`; in the light theme the `fill` of line 5 is `#57606A`. Line 4 takes the `text` colour from the group that encloses it. Neither has a `textLength` or a `letter-spacing`, and both are inside output group 1, so they appear with the rest of the first output at 1000 and are not typed (PRD A-36).
+- Lines 6, 7 and 8, the role and the location, are these three elements in this order, directly after line 5 and directly before line 9 inside output group 1 (PRD A-40, AC-60). In the dark theme:
+
+  ```xml
+  <text y="149"><tspan x="16" fill="#79C0FF">role</tspan> <tspan x="116.8">Head of Data and Applied AI</tspan></text>
+  <text x="116.8" y="170">Inkomoko</text>
+  <text y="191"><tspan x="16" fill="#79C0FF">location</tspan> <tspan x="116.8">Nairobi, Kenya</tspan></text>
+  ```
+
+  In the light theme the two `fill` values are `#0550AE`. The values and line 7 take the `text` colour from the group that encloses them. None of the three has a class, a `textLength` or a `letter-spacing`. Against the image of issue #19 the change is: the value of the role row is new; the location row moves from y 170 to y 191 and now comes third; and the plain row at x 116.8 moves from y 191 to y 170, comes second and holds `Inkomoko`. No other element of the file is added, removed, moved or edited.
 
 ### The typing grid
 
@@ -353,7 +373,7 @@ Requirements:
 | pytest | test runner | supplied by `uv run --with pytest`; no pin, no lock file |
 | Python standard library | `xml.etree.ElementTree`, `html.parser`, `re`, `pathlib` | n/a |
 | uv | runs the tests | provided by the workflow step `astral-sh/setup-uv@v6` |
-| `AmosBunde/resume` | target of the first button; source of the page's facts | the file of assumption A-20; not fetched by any test |
+| `AmosBunde/resume` | target of the first button | the general resume, `Amos_Bunde_Resume_AI_Systems_Engineer.pdf` (PRD A-38), published by that repository's own pull request; not fetched by any test. The facts of the page were read from an earlier file of that repository (PRD A-20), which is being removed |
 | Six public study repositories, `iam-amos.io`, LinkedIn, ORCID | link targets | not fetched by any test |
 | Two public infrastructure repositories of the owner and pull request #3954 of `apache/iceberg-rust` | link targets; sources of the figures of the infrastructure section | as read on 2026-12-26 (PRD A-35); not fetched by any test |
 
@@ -367,20 +387,21 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - AC-30 to AC-53, other than the withdrawn AC-39, each have at least one automated test. AC-45 to AC-51 and AC-53 are parametrised over both header files, and AC-44 over the eight button files. AC-37 is parametrised over the README and the ten images.
 - Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the seven headings, the seven role openings, the 121 fact strings and the fourteen link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
 - AC-57 has automated tests named `test_ac57_...`: one that exactly one list item of the experience section contains `judge-free release gate`, and one that the fifth item after the second role line equals the item text of AC-57. The only constant is that item text. The tests hold no part of the earlier wording of that item and no list of words taken from it.
-- AC-58 has an automated test named `test_ac58_...`, parametrised over the three items of the infrastructure section: each item contains its two strings. AC-59 has automated tests named `test_ac59_...`: the one paragraph of the summary section starts with its opening string, contains its three strings and contains neither sentence of the mission. The constants are those strings, copied from AC-58 and AC-59. The amended tests of AC-34 count three items in the infrastructure section, each starting with `- **[` and holding one link, with targets 12 to 14 of PRD Appendix F in order.
+- AC-58 has an automated test named `test_ac58_...`, parametrised over the three items of the infrastructure section: each item contains its two strings. AC-59 has automated tests named `test_ac59_...`: the one paragraph of the summary section starts with its opening string, contains its three strings and contains neither sentence of the mission. The constants are those strings, copied from AC-58 and AC-59. AC-60 has an automated test named `test_ac60_...`, parametrised over both header files: the `y` of lines 6 to 13, the two columns and the key colour of lines 6, 8, 9, 11 and 13, the plain form of lines 7, 10 and 12, and the exact text of line 7 and of the values of lines 6 and 8. The amended tests of AC-34 count three items in the infrastructure section, each starting with `- **[` and holding one link, with targets 12 to 14 of PRD Appendix F in order.
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
-- AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16. For issue #19, AC-54 and AC-56 are checked again for the parts that issue changes and recorded in its pull request.
-- Limits of the automated tests. They do not compare the page with the resume or with the source pages of the infrastructure items: the inventory of PRD Appendix E stands in for them, and was checked against the resume text when this specification was written and against the source pages on 2026-12-26 (PRD A-35). They do not check where each line sits inside the window, that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56. In the header files they also do not constrain the geometry of the `line` element (the separator under the title bar), the `letter-spacing` of any text, or the extent of the title-bar `path`: a file could pass every test with the separator misplaced, the letters spread or squeezed, or the bar drawn outside the window. Those three are covered by AC-54, which is checked by eye on the rendered page in both themes and at 360 px.
+- AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16. For issue #19, AC-54 and AC-56 are checked again for the parts that issue changes and recorded in its pull request, and so they are for issue #21. The status of the new resume target is checked by hand after the merge in `AmosBunde/resume` that publishes the file (AC-56, PRD A-38); no offline test can check it.
+- Limits of the automated tests. They do not compare the page with the resume or with the source pages of the infrastructure items: the inventory of PRD Appendix E stands in for them, and was checked against the resume text when this specification was written and against the source pages on 2026-12-26 (PRD A-35). They do not check where each line sits inside the window, other than the rows and columns of lines 6 to 13 (AC-60) and the carets of the two commands (AC-53), that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56. In the header files they also do not constrain the geometry of the `line` element (the separator under the title bar), the `letter-spacing` of any text, or the extent of the title-bar `path`: a file could pass every test with the separator misplaced, the letters spread or squeezed, or the bar drawn outside the window. Those three are covered by AC-54, which is checked by eye on the rendered page in both themes and at 360 px.
 - Open finding on a link target, of 2026-12-23. No test fetches a link target, so none reports that the LinkedIn address shows "Profile Not Found" to a signed-out visitor (PRD A-32). The address in Interface 2 is not changed; the finding is pending the owner's confirmation (plan task T-51).
 
 ## Performance requirements
 
-- Each header SVG is at most 20,000 bytes (AC-45). As specified it holds 20 text lines, 20 keys, 23 carets and about 45 style rules; as delivered it is 7,650 bytes.
+- Each header SVG is at most 20,000 bytes (AC-45). As specified it holds 20 text lines, 20 keys, 23 carets and about 45 style rules; as delivered for issue #19 it is 7,650 bytes, and with issue #21 it is 7,638.
 - Each button SVG is at most 2,000 bytes (AC-44). A page view loads one header and four buttons.
 - The page makes no request to any host other than GitHub's own for the README and its images (AC-41).
 - Motion uses `opacity` and `fill-opacity` only, with no layout work, and ends within 5 seconds.
 - `README.md` is about 14,300 bytes with the text of issue #19 (PRD Appendix G is 14,340 bytes). Each header SVG goes from 7,653 to 7,650 bytes with that issue: the new mission is seven characters shorter than the old and the new title four characters longer.
+- With issue #21 `README.md` goes from 14,340 to 14,328 bytes and each header SVG from 7,650 to 7,638: the value of line 6 is two characters shorter and line 7 is ten characters shorter than the row it replaces (PRD A-40).
 - The acceptance suite completes in under 10 seconds on the workflow runner, excluding the time uv takes to fetch pytest.
 
 ## Security and privacy requirements
@@ -416,7 +437,7 @@ Target: WCAG 2.2 level AA for the parts the owner controls.
 
 ## Content and style rules
 
-- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section, and the title and the mission of the header.
+- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section, and the title and the mission of the header. "The resume" in these rules is the file the page was built from (PRD A-20). Issue #21 adds the title of the present role, which is the owner's own (decision D-47), the location, which is the general resume's (decision D-45), and three earlier job titles, which follow the owner's site and the general resume (decision D-46).
 - Spellings are as in the resume, including American spellings inside titles.
 - No hype and no claim beyond the resume and, for the infrastructure section, the pages of PRD A-35. The summary is the owner's text, in the first person, and uses only facts that are elsewhere on the page (decisions D-42 and D-43).
 - Commit subjects are imperative sentences with the node prefix. No trailer and no footer on commits or on the pull request.

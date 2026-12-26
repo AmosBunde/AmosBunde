@@ -1,16 +1,16 @@
 # 04 Data and file schema
 
-This product has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the terms a data schema would use, so the tests and the implementation share one definition. It was rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). Issue #19 (2026-12-26) adds the infrastructure block and its record, renumbers the blocks after it and adds M-12 to M-14.
+This product has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the terms a data schema would use, so the tests and the implementation share one definition. It was rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). Issue #19 (2026-12-26) adds the infrastructure block and its record, renumbers the blocks after it and adds M-12 to M-14. Issue #21 (2026-12-26) changes the resume entity, the columns of the text line record and the last paragraph of "Migrations", and adds the header rows constraint and M-15 to M-17.
 
 ## Entities
 
 | Entity | Path | Kind | Owner of truth |
 |---|---|---|---|
-| Profile README | `README.md` | Markdown, UTF-8, LF | this repository; its facts come from the resume and, for the infrastructure section, from the pages of PRD A-35 |
+| Profile README | `README.md` | Markdown, UTF-8, LF | this repository; its facts come from the resume file it was built from (PRD A-20), for the infrastructure section from the pages of PRD A-35, and for the changes of issue #21 from the sources of PRD D-45 to D-47 |
 | Header image, dark | `assets/header-dark.svg` | SVG 1.1, UTF-8 | this repository |
 | Header image, light | `assets/header-light.svg` | SVG 1.1, UTF-8 | this repository |
 | Button image, four names in two themes | `assets/btn-NAME-dark.svg`, `assets/btn-NAME-light.svg` for NAME in `resume`, `site`, `linkedin`, `orcid` | SVG 1.1, UTF-8 | this repository |
-| Resume | `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in `AmosBunde/resume` | PDF | that repository; referenced, never copied |
+| Resume | `Amos_Bunde_Resume_AI_Systems_Engineer.pdf` in `AmosBunde/resume`, the general resume (PRD A-38) | PDF | that repository, which publishes it by its own pull request; referenced, never copied. The earlier file, from which the page was built (PRD A-20), is being removed there and is no longer referenced |
 | Study repositories | six public repositories under `github.com/AmosBunde` | repositories | referenced |
 | Infrastructure pages | two public repositories under `github.com/AmosBunde` and pull request #3954 of `apache/iceberg-rust` | repositories, pull request | referenced; the source of the figures of the infrastructure section (PRD A-35) |
 | Site, LinkedIn profile, ORCID record | the addresses of PRD Appendix F | web pages | referenced |
@@ -86,7 +86,7 @@ One entry of block 10.
 
 | Field | Type | Rule |
 |---|---|---|
-| Opening | bold "Title, Organisation." then the dates and a full stop | one of the seven strings of PRD Appendix D, in order; the second carries the title `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39) |
+| Opening | bold "Title, Organisation." then the dates and a full stop | one of the seven strings of PRD Appendix D, in order; the first carries the title `Head of Data and Applied AI` (PRD decision D-47), the second `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39) and the sixth `Data Analytics and Support Engineer` (PRD decision D-46) |
 | Place | text ending with a full stop | on the same line; absent for "Earlier" |
 | Note | sentence | only for the second role: the promotions and the reporting line |
 | Group labels | italic line | only for the second role: two labels |
@@ -112,6 +112,7 @@ Both files; values in view-box units.
 | `<title>` | first child; `Terminal session: Amos Bunde` | AC-51 |
 | `<style>` | exactly one; motion only | AC-50 |
 | Text lines | 20 text line records | AC-47 |
+| Key and value block | lines 6 to 13 at y 149 to 296 in steps of 21; a key and a value on lines 6, 8, 9, 11 and 13; a continued value on lines 7, 10 and 12 | AC-60 |
 | Keys | 20 key records | AC-53 |
 | Carets | 23 caret records | AC-53 |
 | Output groups | 2: `out at-1000` (lines 3 to 13), `out at-2660` (lines 15 to 20 and the cursor) | AC-53 |
@@ -123,9 +124,9 @@ Both files; values in view-box units.
 | Field | Type | Rule |
 |---|---|---|
 | Number | 1 to 20 | document order |
-| Content | string of at most 41 characters | PRD Appendix A; line 4 has 19 characters and line 5 has 40 |
+| Content | string of at most 41 characters | PRD Appendix A; line 4 has 19 characters and line 5 has 40; the value of line 6 has 27 and line 7 has 8 |
 | `x`, `y` | numbers | `05-design-brief.md`, "Layout"; 16 ≤ x ≤ 384, 0 ≤ y ≤ 486 |
-| Columns | zero or two `<tspan>` with their own `x` | lines 6, 7, 9, 11 and 13: key at 16, value at 116.8 |
+| Columns | zero or two `<tspan>` with their own `x` | lines 6, 8, 9, 11 and 13: key at 16 in the `key` colour, value at 116.8. Lines 7, 10 and 12 continue the value above them: no `<tspan>`, `x` 116.8 on the `<text>` (AC-60) |
 | Fill | one of `text`, `prompt`, `key`, `muted` | `05-design-brief.md`, "Colour by line" |
 
 ### Key record
@@ -184,7 +185,7 @@ None. There is nothing to query. The lookups the tests perform are linear scans 
 
 ## Migrations
 
-M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15, M-10 and M-11 those of issue #17 (pull request #18, merged into `main` on 2026-12-26), and M-12 to M-14 those of issue #19 (pull request #20).
+M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15, M-10 and M-11 those of issue #17 (pull request #18, merged into `main` on 2026-12-26), M-12 to M-14 those of issue #19 (pull request #20, merged into `main` on 2026-12-26), and M-15 to M-17 those of issue #21.
 
 | Step | Change | Reversible by |
 |---|---|---|
@@ -202,5 +203,12 @@ M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. 
 | M-12 | Issue #19: amend the constants of AC-31 and AC-47, amend the constants and the tests of AC-33 to AC-36 and add the tests of AC-58 and AC-59 | `git revert` of the commit |
 | M-13 | Issue #19: in `README.md`, replace the title and the mission in the header's alt text and the summary paragraph, insert the infrastructure section and change the title in the second role line, to the text of PRD Appendix G | `git revert` of the commit |
 | M-14 | Issue #19: in `assets/header-dark.svg` and `assets/header-light.svg`, replace the text of lines 4, 5 and 15 to 19 with the lines of PRD Appendix A; the file names stay, since the slot and the structure are the same | `git revert` of the commit |
+| M-15 | Issue #21: amend the constants of AC-31, AC-32, AC-34, AC-35, AC-36 and AC-47 and add the test of AC-60 | `git revert` of the commit |
+| M-16 | Issue #21: in `README.md`, replace the role and the location in the header's alt text, the `href` of the first button, the title in the first role line, the title in the sixth role line and two titles in the "Earlier" line, to the text of PRD Appendix G | `git revert` of the commit; the button then points at a file that is being removed from `AmosBunde/resume` |
+| M-17 | Issue #21: in `assets/header-dark.svg` and `assets/header-light.svg`, change the three `<text>` elements of lines 6, 7 and 8 as `03-trd.md`, Interface 4, gives them; the file names stay, since the slot, the view box and the structure are the same | `git revert` of the commit |
 
-M-12 comes before M-13 and M-14, which belong together so that the alt text and the images never differ in their title or their mission. Lines 4 and 5 change in the same step as lines 15 to 19: the new line 5 has 40 characters and needs no change to any other field of the image (PRD A-36, D-43). M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).
+M-12 comes before M-13 and M-14, which belong together so that the alt text and the images never differ in their title or their mission. Lines 4 and 5 change in the same step as lines 15 to 19: the new line 5 has 40 characters and needs no change to any other field of the image (PRD A-36, D-43). M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change to the README takes effect when the pull request is merged to `main`.
+
+M-15 comes before M-16 and M-17, which belong together so that the alt text and the images never differ in the role or the location. No migration of this repository publishes the general resume: that is a pull request of `AmosBunde/resume`, which is merged before M-16 reaches `main` so that the first button never leads to a missing file (PRD D-44).
+
+The ten images of issue #15 were added under new file names, so a cached copy of an older image could not be shown in their slots (assumption A-29). That does not hold for M-14 and M-17: the two header images keep their file names, `assets/header-dark.svg` and `assets/header-light.svg`, and are changed in place. GitHub serves README images through its image cache, so after such a merge a visitor may be shown the earlier picture for a while, beside the new alt text and the new body of the README. No step of this repository clears that cache; the picture follows when the cached copy expires. Because the view box and the `width` attribute are the same before and after, the earlier picture fills the same space while it is shown.
