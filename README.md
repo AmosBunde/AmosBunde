@@ -62,7 +62,7 @@ AI systems engineer with a statistics background and 12 years building productio
 
 - Re-architected the financial data platform on Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%; built and led a two-engineer team.
 
-**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020. Nairobi, Kenya.
+**Business Intelligence and Analytics Consultant, Zealtech Data Solutions.** May 2019 – Jan 2020. Nairobi, Kenya.
 
 - Delivered dashboards, customer-360 data marts and machine learning models, and directed analytics operations.
 
@@ -70,7 +70,7 @@ AI systems engineer with a statistics background and 12 years building productio
 
 - Built production chemometric calibration models for soil spectroscopy, supporting soil data collection across Kenya, Senegal and Nigeria.
 
-**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst, Kenya National Examinations Council; Assistant Research Officer, Redbric Consultancy; Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS).
+**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; Data Systems Analyst (Contract), Kenya National Examinations Council; Assistant Research Officer, Redbric Consultancy; Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS).
 
 ## `$ cat stack.txt`
 
@@ -89,7 +89,7 @@ AI systems engineer with a statistics background and 12 years building productio
 
 ## `$ cat education.txt`
 
-- **MSc, Computing and Information Systems, Distinction.** Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure.
+- **MSc, Computing and Information Systems, Distinction.** Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. Dissertation (77%): AI-Driven Workload and Energy Optimization for Exascale Scientific Computing.
 - **BSc, Applied Statistics with Computing.** University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015.
 
 Languages: English (fluent), Swahili (native).
