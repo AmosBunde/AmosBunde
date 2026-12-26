@@ -44,6 +44,17 @@ On the branch `outcome-safety-fix`, for issue #17 (added on 2026-12-24):
 
 No other path changes. The ten images are not edited.
 
+On the branch `19-ai-systems-heading`, for issue #19 (added on 2026-12-26):
+
+| Path | Action | Commit prefix |
+|---|---|---|
+| `docs/spec/*.md` | edit: PRD scope items 4 and 9, A-35 to A-37, D-39 to D-42, AC-33 to AC-36, AC-54, AC-56, AC-58, AC-59 and Appendices A, B and D to G; the matching parts of the other five documents | `[spec]` |
+| `tests/acceptance/_spec.py`, `tests/acceptance/test_readme.py` | amend the constants (lines 15 to 19 of the header, the alt text, seven headings, the second role opening, 121 fact strings, fourteen link targets) and the tests of AC-33 to AC-36; add the tests of AC-58 and AC-59. The tests of AC-31 and AC-47 need no change other than their constants | `[test]` |
+| `README.md` | replace the mission in the alt text of the header, replace the summary paragraph, insert the section `$ ls ./infrastructure` after the research section and change the title in the second role line, all to the text of PRD Appendix G; no other byte changes | `[impl]` |
+| `assets/header-dark.svg`, `assets/header-light.svg` | replace the text content of the five `<text>` elements of lines 15 to 19 with the lines of PRD Appendix A; every attribute, position, class and colour, and every other element, stays as it is | `[impl]` |
+
+No other path changes in this step. Lines 4 and 5 of the two header images and the title in the alt text change only after the owner's choice on PRD A-36, through a further specification change; the eight button images do not change at all.
+
 ## Interface 1: the README header block
 
 The file begins with this block, followed by one empty line. `ALT` stands for the text of PRD Appendix B.
@@ -86,8 +97,9 @@ Structure:
 
 | Heading | Content, in order |
 |---|---|
-| `` ## `$ cat summary.txt` `` | One paragraph: the first four sentences of the resume summary. |
+| `` ## `$ cat summary.txt` `` | One paragraph: the summary of PRD Appendix G, written for issue #19 (PRD decision D-42). It begins with `AI systems engineer with a statistics background` (AC-59). |
 | `` ## `$ ls ./research` `` | A list of seven items. Each is the study title in bold, ending with the title's own full stop or question mark inside the bold, then its findings. In six items the title is a link to the study's repository, written `**[Title.](URL)**`. The fifth item has no link. |
+| `` ## `$ ls ./infrastructure` `` | A list of three items, in the form of the research items: the title in bold, ending with its own full stop inside the bold, written `**[Title.](URL)**`, then the findings and the item's limit (AC-58). All three titles are links. |
 | `` ## `$ cat experience.log` `` | Seven roles. Each is one line that begins with the role opening of PRD Appendix D, followed, for the first six, by the place. After the line of a role comes an empty line and its list of bullets. The second role has two italic labels, each on its own line, each followed by its own list. The seventh role, "Earlier", is one line with no list. |
 | `` ## `$ cat stack.txt` `` | One table of two columns, `Area` and `Skills`, with four rows. The first cell of each row is bold. |
 | `` ## `$ ls ./writing` `` | A list of three items. The second holds the link to `https://iam-amos.io/writing/` on the words `iam-amos.io`. |
@@ -342,6 +354,7 @@ Requirements:
 | uv | runs the tests | provided by the workflow step `astral-sh/setup-uv@v6` |
 | `AmosBunde/resume` | target of the first button; source of the page's facts | the file of assumption A-20; not fetched by any test |
 | Six public study repositories, `iam-amos.io`, LinkedIn, ORCID | link targets | not fetched by any test |
+| Two public infrastructure repositories of the owner and pull request #3954 of `apache/iceberg-rust` | link targets; sources of the figures of the infrastructure section | as read on 2026-12-26 (PRD A-35); not fetched by any test |
 
 No runtime dependency exists: the delivered product is eleven static files. The tests use no network and no third-party parser.
 
@@ -351,12 +364,13 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Tests read files relative to the repository root, found from the test file's own path, so they pass from any working directory.
 - Tests do not call `git`, do not use the network, do not read the resume and read no fixture.
 - AC-30 to AC-53, other than the withdrawn AC-39, each have at least one automated test. AC-45 to AC-51 and AC-53 are parametrised over both header files, and AC-44 over the eight button files. AC-37 is parametrised over the README and the ten images.
-- Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the six headings, the seven role openings, the 101 fact strings and the eleven link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
+- Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the seven headings, the seven role openings, the 121 fact strings and the fourteen link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
 - AC-57 has automated tests named `test_ac57_...`: one that exactly one list item of the experience section contains `judge-free release gate`, and one that the fifth item after the second role line equals the item text of AC-57. The only constant is that item text. The tests hold no part of the earlier wording of that item and no list of words taken from it.
+- AC-58 has an automated test named `test_ac58_...`, parametrised over the three items of the infrastructure section: each item contains its two strings. AC-59 has automated tests named `test_ac59_...`: the one paragraph of the summary section starts with its opening string, contains its three strings and contains neither sentence of the mission. The constants are those strings, copied from AC-58 and AC-59. The amended tests of AC-34 count three items in the infrastructure section, each starting with `- **[` and holding one link, with targets 12 to 14 of PRD Appendix F in order.
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
-- AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16.
-- Limits of the automated tests. They do not compare the page with the resume: the inventory of PRD Appendix E stands in for it, and was checked against the resume text when this specification was written. They do not check where each line sits inside the window, that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56. In the header files they also do not constrain the geometry of the `line` element (the separator under the title bar), the `letter-spacing` of any text, or the extent of the title-bar `path`: a file could pass every test with the separator misplaced, the letters spread or squeezed, or the bar drawn outside the window. Those three are covered by AC-54, which is checked by eye on the rendered page in both themes and at 360 px.
+- AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16. For issue #19, AC-54 and AC-56 are checked again for the parts that issue changes and recorded in its pull request.
+- Limits of the automated tests. They do not compare the page with the resume or with the source pages of the infrastructure items: the inventory of PRD Appendix E stands in for them, and was checked against the resume text when this specification was written and against the source pages on 2026-12-26 (PRD A-35). They do not check where each line sits inside the window, that a browser plays the animation as scheduled, or that a link target loads. Those are covered by AC-54, AC-55 and AC-56. In the header files they also do not constrain the geometry of the `line` element (the separator under the title bar), the `letter-spacing` of any text, or the extent of the title-bar `path`: a file could pass every test with the separator misplaced, the letters spread or squeezed, or the bar drawn outside the window. Those three are covered by AC-54, which is checked by eye on the rendered page in both themes and at 360 px.
 - Open finding on a link target, of 2026-12-23. No test fetches a link target, so none reports that the LinkedIn address shows "Profile Not Found" to a signed-out visitor (PRD A-32). The address in Interface 2 is not changed; the finding is pending the owner's confirmation (plan task T-51).
 
 ## Performance requirements
@@ -365,7 +379,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Each button SVG is at most 2,000 bytes (AC-44). A page view loads one header and four buttons.
 - The page makes no request to any host other than GitHub's own for the README and its images (AC-41).
 - Motion uses `opacity` and `fill-opacity` only, with no layout work, and ends within 5 seconds.
-- `README.md` is about 12,300 bytes.
+- `README.md` is about 14,800 bytes with the text of issue #19 (PRD Appendix G is 14,813 bytes). Each header SVG stays about 9,000 bytes: the new mission is seven characters shorter than the old.
 - The acceptance suite completes in under 10 seconds on the workflow runner, excluding the time uv takes to fetch pytest.
 
 ## Security and privacy requirements
@@ -375,6 +389,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - No link or text that identifies either private repository (AC-37).
 - No telephone number and no email address in the README, in any alt text or in any image (AC-38). The specification and the tests do not write those values either; they use patterns.
 - The page states the outcome of the clinical safety fix only (PRD decision D-37). The README item is held word for word by AC-57, the header alt text by AC-31, the header lines by AC-47 and the button labels by AC-44. The earlier wording of that item is not quoted in the specification, in the tests or in any commit message or pull request text.
+- The infrastructure items claim no more than their source pages give, and each states its limit in its own text (AC-58, PRD decision D-40). The page makes no claim about scale and none about real GPU hardware.
 - No workflow is added, scheduled or given new permissions.
 - The files contain no mention of how they were produced: no generator comment, editor metadata or tool signature in the SVG source, and none in commit messages or in the pull request.
 
@@ -393,14 +408,14 @@ Target: WCAG 2.2 level AA for the parts the owner controls.
 | 2.2.2 Pause, stop, hide | All motion ends within 5 seconds (AC-50, decision D-28). |
 | 2.3.1 Three flashes | No element flashes more than once: each caret is shown once, and the cursor goes off once for 0.3 seconds. Each covers 8 by 16 units. |
 | 2.3.3 Animation from interactions (AAA, adopted) | Motion is removed under `prefers-reduced-motion: reduce` (AC-50, AC-55). |
-| 2.4.4 Link purpose | Each button's accessible name is the label that names its target; each study link is the study's title. |
+| 2.4.4 Link purpose | Each button's accessible name is the label that names its target; each study link and each infrastructure link is the title of its item. |
 | 2.4.6 Headings and labels | Each heading's argument names its section (AC-33); each summary is the plain name of its block (AC-34). |
 | 2.5.3 Label in name | The accessible name of each button is the text drawn on it; the brackets are punctuation. |
 | 2.5.8 Target size (minimum) | Each button is 32 px high and at least 90 px wide, above the 24 px minimum. |
 
 ## Content and style rules
 
-- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The one exception is the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37).
+- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section and the mission of the header, with the title of the header to follow once assumption A-36 is settled.
 - Spellings are as in the resume, including American spellings inside titles.
-- No hype and no claim beyond the resume.
+- No hype and no claim beyond the resume and, for the infrastructure section, the pages of PRD A-35. The summary is in the first person and uses only facts that are elsewhere on the page or on those pages (decision D-42).
 - Commit subjects are imperative sentences with the node prefix. No trailer and no footer on commits or on the pull request.

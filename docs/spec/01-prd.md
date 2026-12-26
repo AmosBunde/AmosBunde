@@ -6,6 +6,8 @@ History. Issue #13 (pull request #14, merged) gave the README a terminal-window 
 
 Issue #17, "Describe the clinical safety fix by its outcome", branch `outcome-safety-fix`, changes one list item of the README on 2026-12-24. Its parts of this document are scope item 8, the note on the first non-goal, assumptions A-33 and A-34, decisions D-37 and D-38, criterion AC-57 and one line of Appendix G. Nothing else in this document changes.
 
+Issue #19, "Lead the profile with AI systems engineering and add the infrastructure work", branch `19-ai-systems-heading`, built on the branch of issue #17, changes the summary, one job title and the list of sections of the README on 2026-12-26, and changes the mission text of the header (item 5 of the issue, added by the owner on 2026-12-26) and decides new words for the header's title. Its parts of this document are scope items 4 and 9, the user "The owner", the first non-goal, assumptions A-35 to A-37, decisions D-21 (one clause) and D-39 to D-42, criteria AC-33, AC-34, AC-35, AC-36, AC-54 and AC-56 as amended, the new criteria AC-58 and AC-59, and Appendices A, B, D, E, F and G, through which AC-31 and AC-47 change what they hold. Lines 4 and 5 of the header, and the title in its alt text, do not change yet: the second new line does not fit the window as it is drawn, and how to set it is for the owner to choose (assumption A-36).
+
 ## Problem
 
 The profile README of `AmosBunde/AmosBunde` is the first page a visitor to the owner's GitHub account sees. As merged in #14 it reads as one research essay: a figure, an analysis of error against distance, predictions that failed, open questions, a learning log. It does not say what the owner does, where he has worked, or what he has studied until far down the page, and its content differs from the resume he sends with applications.
@@ -20,22 +22,30 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 | Visitor on a phone, about 360 px wide | The same, with a header that can be read without zooming and no sideways scrolling of the page. |
 | Visitor using a screen reader, or with images turned off | Everything the header shows as text, link buttons with plain names, and headings that make sense read aloud. |
 | Visitor who has asked for reduced motion | A static page. |
-| The owner | A page whose every statement matches his resume, that he can edit as plain Markdown, with no build step and no outside service. |
+| The owner | A page whose every statement matches his resume or, where he has decided to depart from it (decisions D-37 and D-39), the source named for it; that he can edit as plain Markdown, with no build step and no outside service. |
 
 ## Scope
 
 1. `README.md` is rebuilt from the resume (decision D-21). Its full text is Appendix G.
 2. Two header images, dark and light, drawn as a terminal window, served through `<picture>`. They show `$ whoami` with the name and title line, a block of five keys and values, and `$ cat mission.txt` with one sentence from the resume summary. The two commands are typed; all motion ends within 5 seconds and is removed under reduced motion.
 3. A link bar of four bracketed buttons under the header, each a small image inside a link: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
-4. Six sections under command-style headings: summary, research (seven studies), experience, stack, writing, education. Executive education and certifications are folded inside two `<details>` elements.
+4. Seven sections under command-style headings: summary, research (seven studies), infrastructure (three pieces of work, added by issue #19), experience, stack, writing, education. Executive education and certifications are folded inside two `<details>` elements.
 5. The content of the present README that is not in the resume is removed, and the two header images of #13 are deleted (decision D-24).
 6. The phone number and the email address of the resume are not on the page (decision D-22). The two resume passages named in decision D-23 are not on the page.
 7. Acceptance tests in Python under `tests/acceptance/`, run by `ci/test-acceptance.sh`, written to the criteria below. The tests of #13 are superseded.
 8. Issue #17: the fifth item under "Model evaluation and investigation" in the Aga Khan University entry describes the clinical safety fix by its outcome, in place of the earlier wording of that item (decision D-37). The second half of the item, on the judge-free release gate, stays. Every other fact, link, heading and image of the page stays as it is.
+9. Issue #19: the page leads with AI systems engineering (decision D-39).
+   - (a) The summary paragraph is replaced by the text of Appendix G. It opens with evaluation, ML infrastructure and reliability and keeps the practice of committing predictions before results (decision D-42).
+   - (b) The Aga Khan University role is titled `Manager, Data Infrastructure, AIOps and Cloud Engineering`.
+   - (c) A new section, `$ ls ./infrastructure`, directly after the research section, lists three pieces of infrastructure work with figures from their own pages and with their limits (decision D-40).
+   - (e) The five mission lines of the header, lines 15 to 19, read as Appendix A gives them, in both header images, at the positions, in the size and in the colour of the lines they replace; the alt text carries the same two sentences joined (Appendix B). This part is specified in full.
+   - (d) The title lines of the header are to read `AI Systems Engineer` and `Evaluation, ML Infrastructure and Reliability`, in both header images and in the alt text. The words are decided; the layout is not (assumption A-36), so Appendices A and B and the criteria on the header stand as they were, and this part alone is specified in a later change.
+
+   The resume button and its target, every other role, date and figure, and the clinical safety item of scope item 8 stay as they are.
 
 ## Non-goals
 
-- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim. The one exception is the wording the owner gave in issue #17 (decision D-37).
+- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim. The exceptions are the wording the owner gave in issue #17 (decision D-37) and the five departures he decided in issue #19 (decision D-39), each with a named source.
 - No badges, counters, statistics cards, activity widgets or visitor counts.
 - No image, font, script or style sheet loaded from outside this repository. No third-party image service.
 - No scheduled workflow, and no change to any file under `.github/` or `ci/`.
@@ -63,18 +73,29 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 - A-32. **Open finding, pending the owner's confirmation.** On 2026-12-23 the LinkedIn address of A-22, `https://www.linkedin.com/in/amos-bunde`, showed "Profile Not Found" to a visitor who was not signed in to LinkedIn (recorded in pull request #16 under AC-56). The same address is printed in the resume and used on `iam-amos.io`. It is not known whether the profile's public visibility is off or the address has changed; that is for the owner to confirm (plan task T-51). Until he does, the address stays as it is in Appendices C, F and G, and no criterion changes.
 - A-33. On 2026-12-24 the two header images, the eight button images and every `alt` attribute of `README.md` were read against the earlier wording of that item. None of them carries any part of it. In `README.md` on `main` before issue #17 that wording is in one place only, the list item that issue #17 replaces, so that item is the only text of the page that changes. The earlier wording is not reproduced here.
 - A-34. The resume of assumption A-20, as read on 2026-12-23, words this item in its own way, and the first button of the link bar opens that file. The file was not read again on 2026-12-24. It is in another repository and is not changed by this issue (non-goal "No change to the resume").
+- A-35. The sources of the three additions of issue #19, read on 2026-12-26 through the GitHub API. All three are public, and no test reads them: Appendix E stands in for them, as it does for the resume.
+  1. `README.md` of `AmosBunde/Cold-Restore_platform-recovery-topology-benchmark`, branch `main`, 8,380 bytes. It gives: three services; one host with Docker Compose and a three-node k3s cluster with the same images; every deploy, rollback, failure and database restore timed; 50 requests a second arriving; a median of 154 requests failed per deploy with one replica replaced in place (range 126 to 187) and 0 with two replicas behind a proxy and with k3s; point-in-time restores exact in 30 of 30 across two runs; 0 rows lost in 5 of 5 runs when the database and its disk are lost and the log is streamed; 16 predictions committed before any code was written, of which six were supported, seven mixed and three not supported; one 8-core laptop, with the three nodes of the cluster as containers on it; and under "Limits", that the study "says nothing about scale".
+  2. `README.md` of `AmosBunde/GPU-Fabric-Congestion-Simulator-Router`, branch `main`, 15,319 bytes. It gives: a deterministic discrete-event simulator for GPU training fabrics with a C++20 core and the routing policy behind one interface; a 64-host Clos fabric, 4:1 oversubscribed, with 20 paired seeds; p99 flow-completion time of 15.9 ms with ECMP and 7.9 ms with congestion-aware flowlet routing, the median unchanged; a learned router, a tabular contextual bandit, that underperforms both baselines; the incast throughput-collapse curve reproduced; a 1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core; and under "Limitations", a simulated fabric at packet-train granularity, not per packet.
+  3. Pull request #3954 of `apache/iceberg-rust`, "fix(spec): write view metadata lists in a stable order", opened by the owner, in the state "merged", merged on 2026-12-17. Its description gives: view metadata kept schemas and versions in hash maps and wrote them in iteration order, so two writes of the same view could list them differently; both are now sorted by id; the test reads five schemas and five versions; the change covers the lists only, and the properties and each version's summary still follow hash map order.
+- A-36. **Open finding, pending the owner's choice.** The header line `Evaluation, ML Infrastructure and Reliability` is 45 characters long. A full-width line of the header may hold at most 42 characters and the longest in use has 41 (`05-design-brief.md`, "Line budget"; AC-48 allows 41). At the widest character advance of A-27 a line of 45 characters ends at x 406.6, outside the window, which is 400 wide; at the usual advance of 0.6 it ends at x 394, which is 5.5 units from the border against 16 on the left. (The five mission lines of scope item 9 (e) do fit: they have 39, 41, 40, 36 and 5 characters.) So the line cannot be set where line 5 is, in 14-unit type, with the words as decided. Three ways to set it were found, and each changes something already decided:
+  1. two rows, `Evaluation, ML Infrastructure` and `and Reliability`, as lines 7 and 8 already do for the place. This makes 21 lines, a view box 21 units taller, and every later line, caret and the cursor 21 units lower;
+  2. one row in a wider window, of at least 423 units. On a 360 px phone the type then renders under 10 px (9.7 px at the measured column of 294 px), which AC-54 does not allow;
+  3. shorter words on line 5, which changes the heading the owner asked for.
+
+  Until he chooses, the title of the header does not change: lines 4 and 5 of Appendix A, the title in Appendix B, the string of Appendix E that carries the header's title, and AC-45, AC-48 and AC-53 stay as delivered, and no test or image for part (d) of scope item 9 is written (plan task T-59). The mission lines do not wait: they keep their positions under the first two ways, and under the first they would move 21 units lower with every other later line. In the meantime the page as specified has the earlier title in its header and the new opening in its summary, so the README change of issue #19 is not merged before T-59 is closed.
+- A-37. The resume of A-20 is not changed by issue #19, and the first button of the link bar still opens it. After this issue the page differs from that file in the summary, in the title of the Aga Khan University role, in the three additions, in the mission of the header and, once A-36 is settled, in the title of the header; the file's own title line and its file name still say "Research Scientist". This is the owner's decision (D-39). Pointing the button at another file remains a specification change to Appendices C and F (D-30).
 
 ## Decisions
 
 All dated 2026-12-23. D-20 is the owner's. The others are choices made inside his direction and are open to his correction; those marked "to confirm" change what a visitor reads and needed his answer before merge; his approval of 2026-12-23 (D-35) is that answer.
 
 - D-20. **Direction (owner).** The README is rebuilt from the resume as a terminal-style page. The research-narrative direction of commit `d79fac6` is withdrawn: its typed three-command header, its command bar of `[ studies ]`, `[ writing ]`, `[ contact ]`, `[ cv ]`, its first-screen block and its ten collapsed sections are not built. Its decisions D-1 to D-13 and assumptions A-1 to A-19 no longer apply; the ones that still hold are restated here under new numbers.
-- D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20, with the one exception of decision D-37. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
+- D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20, with the exceptions of decisions D-37 and D-39. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
 - D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change.
 - D-23. **House rule on tooling (confirmed, D-35).** The profile does not describe the tools used to produce the work. The tooling lines of the resume are therefore left out of the README text in Appendix G: the last sentence of the resume Summary and the skills row about research automation are left out. No criterion and no list in this repository checks for them (D-35). Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
 - D-24. **Removed content (confirmed, D-35).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
 - D-25. **The private study.** The study "Does error grow with distance from the training data, and the same way for every model?" is listed with its findings and without a link, because its repository `Held-Out_distance-generalization-synthesis` is private. The resume prints that repository's address; the page does not.
-- D-26. **Header content.** Two commands, `whoami` and `cat mission.txt`, and 20 text lines (Appendix A). The key and value block has five keys: role, location, experience, education, languages. The mission is one sentence of the resume summary, starting at "every study" with a capital letter. The dot motif of the #13 header belonged to the distance figure and is dropped, which leaves a palette of seven colours.
+- D-26. **Header content.** Two commands, `whoami` and `cat mission.txt`, and 20 text lines (Appendix A). The key and value block has five keys: role, location, experience, education, languages. The mission is one sentence of the resume summary, starting at "every study" with a capital letter (replaced by the owner's two sentences in issue #19, D-39). The dot motif of the #13 header belonged to the distance figure and is dropped, which leaves a palette of seven colours.
 - D-27. **Wording of three header values.** "MSc Distinction, Liverpool John Moores University" joins two parts of the resume's education line. "English, Swahili" leaves out "(fluent)" and "(native)", which the education section gives in full. "12 years building production data and AI systems" is cut from the first sentence of the summary. No word is added.
 - D-28. **Motion ends within 5 seconds.** WCAG 2.2.2 requires a pause control for motion that starts by itself and lasts longer than 5 seconds, and an image cannot offer one. The schedule in `03-trd.md` ends at 3.26 seconds. Each typed character is its own `<tspan>` on a fixed grid, revealed by a step of `fill-opacity`; the caret is a row of `<rect>` elements, each shown for its own slot. Nothing is clipped, moved or masked.
 - D-29. **One compact header for every width.** View box 400 by 486, 14-unit type, lines of at most 41 characters, shown 400 px wide. On a 360 px phone its type renders at 10 px or more. On a desktop it is a small centred window, not a banner across the column.
@@ -87,6 +108,17 @@ All dated 2026-12-23. D-20 is the owner's. The others are choices made inside hi
 - D-36. **Merge (owner).** Pull request #16 will be squash-merged, so `main` receives the whole change as one commit and the commits of the branch are not carried into its history.
 - D-37. **The clinical safety fix is described by its outcome (owner, issue #17, 2026-12-24).** The page says that a clinical AI safety defect was identified and resolved, that release controls were strengthened and that residual risk was escalated through clinical governance. It states the outcome and nothing of the earlier wording of that item. The first half of the list item, up to the semicolon, is the owner's wording from issue #17 and replaces the resume's wording; this is the one place where the page does not use the words of the resume (D-21, D-32). The second half, "built a judge-free release gate that caught a silent failure missed across four releases", is unchanged. The item keeps its place as the fifth under "Model evaluation and investigation", so the counts of AC-34 do not change. It holds no number, so the second part of AC-35 is not affected, and Appendix E keeps its 101 strings, none of which comes from the replaced words.
 - D-38. **How the change is held.** AC-57 holds the item to its exact text, and requires that it is the only item naming the judge-free release gate, so the earlier wording of that item cannot return beside it. The alt text of the header is already held word for word by AC-31, the 20 lines of the header images by AC-47 and the button labels by AC-44; none of them carries the earlier wording (A-33) and none is edited. The specification, the tests and the plan do not quote the earlier wording or list words from it; they refer to it only as "the earlier wording of that item". This follows the owner's choice in D-35 that the repository holds no list of strings to keep off the page.
+- D-39. **The page leads with AI systems engineering, and departs from the resume in five places (owner, issue #19, 2026-12-26).** The README was built from the resume of A-20 (D-20, D-21). From this issue it deliberately departs from that resume in five places and in no other:
+  1. the heading. Header lines 4 and 5 are to read `AI Systems Engineer` and `Evaluation, ML Infrastructure and Reliability`, at the positions and in the colours of the present lines 4 and 5, and the alt text is to carry `AI Systems Engineer · Evaluation, ML Infrastructure and Reliability` where it now carries the earlier title;
+  2. the summary, whose text is in Appendix G (D-42);
+  3. the title of the Aga Khan University role, which is exactly `Manager, Data Infrastructure, AIOps and Cloud Engineering`;
+  4. three additions that the resume does not hold (D-40);
+  5. the mission of the header. Lines 15 to 19 read `I build AI systems and measure how they`, `fail. Predictions are written down before`, `any result, and the ones that failed are`, `reported as plainly as the ones that` and `held.`, at the positions, in the size and in the colour of the present lines 15 to 19, and the alt text carries them joined: "I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." These are the owner's words, given as item 5 of the issue, and replace the sentence taken from the resume summary (D-26).
+
+  Departures 2, 3, 4 and 5 are specified in this document. Departure 1 is decided in its words and waits on A-36 for its layout. The resume button and its target, every other role, date and figure, and the clinical safety item of D-37 are unchanged (A-37).
+- D-40. **The infrastructure section (issue #19).** A seventh section, `$ ls ./infrastructure`, comes straight after the research section. It is a list of three items in the form of the research items: a bold title that is a link, then the findings. In order they are the Cold-Restore benchmark, the GPU fabric congestion simulator and the merged fix to Apache Iceberg Rust. The first two titles are the titles their own pages carry; the third names what the fix does. Every figure is from the item's own page (A-35). Each item states its limit in its own text: Cold-Restore ran on one laptop with small services; the simulator is a simulated fabric; the Iceberg fix covers the order of the schema and version lists in view metadata and nothing else. The page makes no claim about scale and none about real GPU hardware. The third link goes to a merged pull request in a public repository that the owner does not own.
+- D-41. **How the change of issue #19 is held.** AC-33 holds the seven headings. AC-34 holds the three items, their links and the new opening of the second role. AC-35 holds the facts and numbers, with Appendix E now at 121 strings: the 101 of D-37, less the four that only the earlier summary and the earlier mission carried, plus 24 for this issue (three from the summary, two from the mission and 19 from the three items); two more are changed in place, the opening words of the summary and the title of the Aga Khan University role. AC-36 holds the fourteen link targets. AC-31 and AC-47 hold the mission word for word, in the alt text and in both images, through Appendices B and A. AC-58 holds each limit inside its own item, and AC-59 holds the opening of the summary and the predictions practice inside it, in words that are not the mission's. No criterion lists words to keep off the page (D-35).
+- D-42. **The summary (issue #19).** It replaces the summary of D-31, which was the resume's. Written for this issue in the first person, from facts that are on the page or in the sources of A-35 and from no others: the title and field of D-39; the statistics degree and the 12 years (header and education); the evaluation harness and safety gates of the clinical decision support system and its daily use by doctors, the release gate, and the research and clinical data platform with agreed service levels (Aga Khan University entry); the evaluation defects found in his own pipelines and in a public harness (the same entry and the seventh research item); the recommendation API and the platform behind about 250,000 transactions a day at 99.95% uptime (Copia Global entry); the timing of deploys, rollbacks and database restores on one host and on Kubernetes (first infrastructure item); and the study of agents, monitors and evaluation harnesses (research section). Its last sentence keeps the practice of the earlier summary, predictions committed before any result and failed predictions reported in full, and says it in words of its own, so that the summary does not repeat the mission of the header (D-39) word for word. It does not say that he has run GPU clusters or training infrastructure, because no source says so. The two examples of the earlier summary, the persuasion reanalysis and the calcium imaging pipelines, stay on the page as the first two research items.
 
 ## Acceptance criteria
 
@@ -97,10 +129,11 @@ Each criterion names how it is tested. "Automated" means a Python test under `te
 - **AC-30. Header block.** The first element of `README.md` is `<p align="center">` whose only child is one `<picture>`. The `<picture>` contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/header-dark.svg"`, followed by exactly one `<img>` with `src="assets/header-light.svg"`, `width="400"` and no `height` attribute. The header `<picture>` is not inside an `<a>`. *Test: automated; parse the HTML at the top of the file.*
 - **AC-31. Header alt text.** The `alt` attribute of that `<img>` equals the text of Appendix B, character for character. *Test: automated; string equality.*
 - **AC-32. Link bar block.** The second element of `README.md`, separated from the header block by one empty line, is `<p align="center">` whose children are exactly four `<a>` elements and nothing else. Taken in order, the four have the `href` values, names and widths of Appendix C. Each `<a>` has no attribute other than `href` and holds exactly one `<picture>`, which contains exactly one `<source>` with `media="(prefers-color-scheme: dark)"` and `srcset="assets/btn-NAME-dark.svg"`, followed by exactly one `<img>` with `src="assets/btn-NAME-light.svg"`, the `alt` and `width` of Appendix C and no `height`. *Test: automated; parse the block.*
-- **AC-33. Headings.** The Markdown heading lines of `README.md`, in order, are exactly the six lines of Appendix D. There is no other heading line, and no heading line is inside a `<details>` element. *Test: automated; collect lines that start with `#` and compare.*
+- **AC-33. Headings.** The Markdown heading lines of `README.md`, in order, are exactly the seven lines of Appendix D. There is no other heading line, and no heading line is inside a `<details>` element. *Test: automated; collect lines that start with `#` and compare.*
 - **AC-34. Sections.** Counting only the lines between one heading and the next (or the end of the file):
   - under `$ cat summary.txt`: exactly one non-empty line, a paragraph;
   - under `$ ls ./research`: a list of exactly seven items and no other non-empty line. Each item starts with `- **`. Items 1, 2, 3, 4, 6 and 7 start with `- **[` and contain exactly one link each, whose targets in order are targets 5 to 10 of Appendix F. Item 5 contains no link and starts with `- **Does error grow with distance from the training data, and the same way for every model?**`;
+  - under `$ ls ./infrastructure`: a list of exactly three items and no other non-empty line. Each item starts with `- **[` and contains exactly one link; the targets in order are targets 12 to 14 of Appendix F;
   - under `$ cat experience.log`: exactly seven lines that start with `**`, beginning in order with the seven role openings of Appendix D; exactly two lines that are an italic label (`*Model evaluation and investigation*` and `*Leadership and platform*`); and exactly thirteen list items, distributed after the role lines as 2, 7, 1, 1, 1, 1, 0;
   - under `$ cat stack.txt`: one table with the header row `| Area | Skills |` and exactly four data rows, whose first cells in order are `**Experiments on AI systems**`, `**Statistics and design**`, `**Neuroscience and modelling**` and `**Computing**`;
   - under `$ ls ./writing`: a list of exactly three items and no other non-empty line;
@@ -110,13 +143,15 @@ Each criterion names how it is tested. "Automated" means a Python test under `te
 
 ### README content
 
-- **AC-35. Resume fact inventory.** Each of the 101 strings of Appendix E occurs in `README.md`. In addition, no number is on the page that is not in the inventory: after removing HTML tags and Markdown link targets from `README.md`, every match of the pattern `\d+(?:[.,]\d+)*` in what remains is a substring of at least one string of Appendix E. *Test: automated; substring search per string, then the number check.*
-- **AC-36. Exact link set.** The set of link targets in `README.md` (Markdown links and `href` attributes) equals the eleven targets of Appendix F, no more and no fewer. *Test: automated; extract and compare sets.*
+- **AC-35. Resume fact inventory.** Each of the 121 strings of Appendix E occurs in `README.md`. In addition, no number is on the page that is not in the inventory: after removing HTML tags and Markdown link targets from `README.md`, every match of the pattern `\d+(?:[.,]\d+)*` in what remains is a substring of at least one string of Appendix E. *Test: automated; substring search per string, then the number check.*
+- **AC-36. Exact link set.** The set of link targets in `README.md` (Markdown links and `href` attributes) equals the fourteen targets of Appendix F, no more and no fewer. *Test: automated; extract and compare sets.*
 - **AC-37. No private repository.** Neither `Held-Out_distance-generalization-synthesis` nor `Eval-Fleet_training-run-monitor` occurs in `README.md` or in any of the ten images, compared without regard to case. *Test: automated.*
 - **AC-38. No contact details.** `README.md`, and the text content (`<title>`, `<text>` and `<tspan>`) of each of the ten images, contain: no match of the email pattern `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`; no match of the telephone pattern `\+?\d[\d ]{8,}\d`; and neither `mailto:` nor `tel:`. *Test: automated; the patterns are applied to the whole README and to the text nodes of each image.*
 - **AC-39. Withdrawn.** Withdrawn on 2026-12-23 at the owner's direction (decision D-35). It has no test and no successor, and its number is not reused.
 - **AC-40. Earlier content removed.** None of these strings occurs in `README.md`: `held-out-distance`, `distance-dark`, `distance-light`, `analysis/`, `predictions-i-got-wrong`, `open-questions`, `how-i-work`, `technical-skills`, `./background`, `./studies`, `Learning log`, `Built with`, `crop-map`, `Novel-View`, `Tensor-Workload`, `Procedural-Multimodal`, `UdaciMed`, `Agent-Arena`, `terminal-`, `banner-`. *Test: automated.*
 - **AC-57. The clinical safety fix is described by its outcome.** Added for issue #17 (decision D-37); placed here with the other content criteria. In the section `$ cat experience.log`, exactly one list item contains the string `judge-free release gate`. That item is the fifth of the seven that follow the second role line, and is, character for character: `- Identified and resolved a critical clinical AI safety defect, strengthened release controls and escalated residual risk through clinical governance; built a judge-free release gate that caught a silent failure missed across four releases.` *Test: automated; count the items that contain the string, then string equality on the fifth item after the second role line.*
+- **AC-58. Each infrastructure item states its limit.** Added for issue #19 (decision D-40). In the section `$ ls ./infrastructure`: the first item contains `one 8-core laptop` and `says nothing about scale`; the second item contains `The fabric is simulated` and `no real hardware was measured`; the third item contains `merged as pull request #3954` and `It covers the order of those two lists only`. *Test: automated; take the three list items of the section in order and search each for its two strings.*
+- **AC-59. The summary leads with AI systems engineering and keeps the predictions practice.** Added for issue #19 (decisions D-39 and D-42). The one paragraph under `$ cat summary.txt` begins with `AI systems engineer with a statistics background`, and contains each of `My work is in evaluation, ML infrastructure and reliability`, `numbered predictions are committed before the first result` and `the failed predictions the same space as the supported ones`. It contains neither of the two sentences of the mission as Appendix B gives them, `I build AI systems and measure how they fail.` and `Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.`, so the practice is stated there in other words than the header's. *Test: automated; take the one non-empty line of the section, test its start, search it for the three strings, then confirm that neither mission sentence is in it.*
 - **AC-41. Images.** `README.md` contains exactly five `<picture>` elements (the header and the four buttons) and no Markdown image syntax. Every `src` and `srcset` value is a relative path that starts with `assets/`, contains no `:`, and names a file that exists. Every `<img>` has a non-empty `alt`. *Test: automated.*
 - **AC-42. HTML allowed.** The only HTML tags in `README.md` are `p`, `picture`, `source`, `img`, `a`, `details`, `summary` and `b`. No tag has a `style` attribute or an attribute whose name begins with `on`. *Test: automated; tokenise tags.*
 - **AC-43. Files.** The folder `assets/` holds exactly the ten images and nothing else; in particular `assets/terminal-dark.svg`, `assets/terminal-light.svg`, `assets/banner-dark.svg` and `assets/banner-light.svg` do not exist. No file exists under `tests/acceptance/fixtures/`. *Test: automated.*
@@ -157,11 +192,11 @@ AC-45 to AC-53 apply to both `assets/header-dark.svg` and `assets/header-light.s
 
 ### Rendering on GitHub
 
-AC-54 to AC-56 are checked by eye on the GitHub page of the branch `15-profile-upgrade` and recorded in pull request #16.
+AC-54 to AC-56 are checked by eye on the GitHub page of the branch `15-profile-upgrade` and recorded in pull request #16. For issue #19 the parts that issue changes (the seven headings, the three new links and the fourteen targets) are checked again on the page of the branch `19-ai-systems-heading` and recorded in that issue's pull request.
 
-- **AC-54. Light, dark and narrow.** The header shows the light image in the light theme and the dark image in the dark theme; in each, after the motion has ended, all 20 lines of Appendix A are visible and no line runs outside the window. The four buttons show in the matching theme, in the order of Appendix C, on one row on a desktop. At a viewport 360 px wide: the page does not scroll sideways; the header image is at least 286 px wide, so that its 14-unit type renders at 10 px or more, and every line can be read without zooming; the buttons are each fully visible at their own width on at most two rows; and the stack table scrolls inside its own box if it is wider than the column. Each of the six headings shows as a heading with the command in monospace and a visible dollar sign, and none is rendered as mathematics. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request, with the measured width of the header image at 360 px.*
+- **AC-54. Light, dark and narrow.** The header shows the light image in the light theme and the dark image in the dark theme; in each, after the motion has ended, all 20 lines of Appendix A are visible and no line runs outside the window. The four buttons show in the matching theme, in the order of Appendix C, on one row on a desktop. At a viewport 360 px wide: the page does not scroll sideways; the header image is at least 286 px wide, so that its 14-unit type renders at 10 px or more, and every line can be read without zooming; the buttons are each fully visible at their own width on at most two rows; and the stack table scrolls inside its own box if it is wider than the column. Each of the seven headings shows as a heading with the command in monospace and a visible dollar sign, and none is rendered as mathematics. *Test: manual; three screenshots (light desktop, dark desktop, 360 px) attached to the pull request, with the measured width of the header image at 360 px.*
 - **AC-55. Typing and reduced motion.** Without a reduced-motion setting, a fresh load of the branch page shows `whoami` typed one character at a time behind a caret, then its output, then `cat mission.txt` typed and its output; all motion has stopped 5 seconds after the image appears; nothing repeats; and no caret remains other than the cursor after the last prompt. With the browser or the operating system set to prefer reduced motion, a fresh load shows the complete header at once with a steady cursor, identical to the resting picture without the setting. *Test: manual; one screenshot with the setting on and a timed note or recording with it off, with the browsers used (a Chromium browser and Firefox; Safari if one is at hand). Method: the reduced-motion setting of the browser itself or of the operating system, not DevTools media emulation, which does not reach an SVG shown inside `<img>`.*
-- **AC-56. Links and sections work.** On the branch page, signed out of GitHub: each of the four buttons opens its target of Appendix C and the target loads; each button can be reached with the Tab key, shows a focus ring and is announced by its label; each of the six repository links in the research section opens a public repository; the link in the writing section opens the writing page of `iam-amos.io`; and each of the two `<details>` elements is closed on load and opens and closes with a click and with the keyboard. *Test: manual; a note in the pull request listing the eleven targets reached.*
+- **AC-56. Links and sections work.** On the branch page, signed out of GitHub: each of the four buttons opens its target of Appendix C and the target loads; each button can be reached with the Tab key, shows a focus ring and is announced by its label; each of the six repository links in the research section opens a public repository; each of the three links in the infrastructure section opens its page, which is a public repository for the first two and the merged pull request #3954 of `apache/iceberg-rust` for the third; the link in the writing section opens the writing page of `iam-amos.io`; and each of the two `<details>` elements is closed on load and opens and closes with a click and with the keyboard. *Test: manual; a note in the pull request listing the fourteen targets reached.*
 
 ### Withdrawn criteria
 
@@ -190,7 +225,7 @@ AC-1 to AC-27 are withdrawn (decision D-33). AC-28 and AC-29 were never used.
 | AC-26 | Collapsed sections | AC-34 |
 | AC-27 | Buttons and sections work | AC-56 |
 
-New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed), AC-57 (the clinical safety fix described by its outcome, issue #17). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
+New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed), AC-57 (the clinical safety fix described by its outcome, issue #17), AC-58 (each infrastructure item states its limit, issue #19), AC-59 (the summary leads with AI systems engineering and keeps the predictions practice, issue #19). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
 
 ## Appendix A: the 20 text lines of the header
 
@@ -212,11 +247,11 @@ In document order. A double space in the source may separate columns; after coll
 | 12 | `John Moores University` |
 | 13 | `languages English, Swahili` |
 | 14 | `$ cat mission.txt` |
-| 15 | `Every study starts from a plan with` |
-| 16 | `numbered predictions committed before any` |
-| 17 | `result, and the write-ups report the` |
-| 18 | `predictions that failed as plainly as the` |
-| 19 | `ones that held.` |
+| 15 | `I build AI systems and measure how they` |
+| 16 | `fail. Predictions are written down before` |
+| 17 | `any result, and the ones that failed are` |
+| 18 | `reported as plainly as the ones that` |
+| 19 | `held.` |
 | 20 | `$` |
 
 ## Appendix B: alt text of the header image
@@ -224,7 +259,7 @@ In document order. A double space in the source may separate columns; after coll
 One line, no line breaks, no double quotation mark, `<`, `>` or `&`:
 
 ```text
-Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held.
+Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.
 ```
 
 ## Appendix C: the link bar
@@ -242,11 +277,12 @@ Image files: `assets/btn-NAME-dark.svg` and `assets/btn-NAME-light.svg`.
 
 ## Appendix D: headings and role openings
 
-The six heading lines, in order (AC-33). Each is two hash marks, one space and one code span, with nothing after the closing backtick.
+The seven heading lines, in order (AC-33). Each is two hash marks, one space and one code span, with nothing after the closing backtick.
 
 ```text
 ## `$ cat summary.txt`
 ## `$ ls ./research`
+## `$ ls ./infrastructure`
 ## `$ cat experience.log`
 ## `$ cat stack.txt`
 ## `$ ls ./writing`
@@ -257,7 +293,7 @@ The seven role openings of the experience section, in order (AC-34). Each role l
 
 ```text
 **Head of Data and AI, Inkomoko.** Aug 2026 – Present.
-**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.
+**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.
 **Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.
 **Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.
 **Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.
@@ -267,7 +303,7 @@ The seven role openings of the experience section, in order (AC-34). Each role l
 
 ## Appendix E: the resume fact inventory
 
-101 strings, one per line (AC-35). Each occurs in `README.md` exactly as written here, including the en dashes in date ranges, the middle dots and the straight apostrophes. Each is taken from the resume of assumption A-20; where the resume sets a phrase across two columns or two lines, the string joins its parts in reading order (A-31, D-27).
+121 strings, one per line (AC-35). Each occurs in `README.md` exactly as written here, including the en dashes in date ranges, the middle dots and the straight apostrophes. Each is taken from the resume of assumption A-20; where the resume sets a phrase across two columns or two lines, the string joins its parts in reading order (A-31, D-27). The exceptions are the strings of issue #19 (decision D-41), which are not in the resume: `I build AI systems and measure how they fail` and the string that begins `Predictions are written down` (the mission, D-39), `AI systems engineer with a statistics background`, `My work is in evaluation, ML infrastructure and reliability`, `numbered predictions are committed before the first result` and `the failed predictions the same space as the supported ones` (the summary, D-42), `Manager, Data Infrastructure, AIOps and Cloud Engineering` (D-39), and the 19 strings from `Cold-Restore: platform recovery and topology benchmark` to `It covers the order of those two lists only`, which are taken from the pages of assumption A-35.
 
 ```text
 Amos Bunde
@@ -277,11 +313,12 @@ Nairobi, Kenya · open to relocation
 12 years building production data and AI systems
 MSc Distinction, Liverpool John Moores University
 English, Swahili
-numbered predictions committed before any result
-the predictions that failed as plainly as the ones that held
-Empirical researcher with a statistics background
-a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance
-calcium imaging pipelines scored against simulated ground truth
+I build AI systems and measure how they fail
+Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held
+AI systems engineer with a statistics background
+My work is in evaluation, ML infrastructure and reliability
+numbered predictions are committed before the first result
+the failed predictions the same space as the supported ones
 What a persuasion score measures
 3,939 ratings of 1,313 arguments on 75 claims
 individual rater (90.6%)
@@ -308,11 +345,30 @@ Evaluation defects in public tools
 EleutherAI's lm-evaluation-harness (issue #3930)
 35 AfriXNLI task configurations across 18 languages
 a 0.045 drop in standard accuracy showed as a 0.085 gain
+Cold-Restore: platform recovery and topology benchmark
+three-node k3s cluster
+With 50 requests a second arriving
+failed a median of 154 requests per deploy
+exact in 30 of 30 restores
+no acknowledged rows in 5 of 5 runs
+Sixteen predictions fixed in advance: six supported, seven mixed, three not supported
+one 8-core laptop
+says nothing about scale
+GPU fabric congestion simulator and router
+A deterministic discrete-event simulator of GPU training fabrics in C++20
+64-host Clos fabric, 4:1 oversubscribed, over 20 paired seeds
+halved p99 flow-completion time against static ECMP (15.9 ms to 7.9 ms)
+a tabular contextual bandit, did worse than both baselines
+1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core
+The fabric is simulated, at packet-train granularity and not per packet
+Stable order for view metadata in Apache Iceberg Rust
+merged as pull request #3954
+It covers the order of those two lists only
 Aug 2026 – Present
 lender operating in five countries
 Data Strategy 2026–2029
 one versioned file per source table
-Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering
+Manager, Data Infrastructure, AIOps and Cloud Engineering
 Aga Khan University
 Sep 2022 – Oct 2026
 teams in Kenya and Pakistan
@@ -373,9 +429,9 @@ NVIDIA and Red Hat (2024)
 Microsoft (2023): Certified: Azure Data Fundamentals
 ```
 
-## Appendix F: the eleven link targets
+## Appendix F: the fourteen link targets
 
-The complete set (AC-36). Targets 1 to 4 are the link bar, 5 to 10 the research section in order, 11 the writing section.
+The complete set (AC-36). Targets 1 to 4 are the link bar, 5 to 10 the research section in order, 11 the writing section, and 12 to 14 the infrastructure section in order (issue #19; numbered last so that no earlier target changes its number).
 
 ```text
 https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf
@@ -389,17 +445,20 @@ https://github.com/AmosBunde/Reward-Gaming_RL-safety-environments
 https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests
 https://github.com/AmosBunde/grounding-conditional-eval
 https://iam-amos.io/writing/
+https://github.com/AmosBunde/Cold-Restore_platform-recovery-topology-benchmark
+https://github.com/AmosBunde/GPU-Fabric-Congestion-Simulator-Router
+https://github.com/apache/iceberg-rust/pull/3954
 ```
 
 ## Appendix G: the text of `README.md`
 
-The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 and AC-57 still pass. The one item that AC-57 holds word for word is the exception.
+The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 and AC-57 to AC-59 still pass. The one item that AC-57 holds word for word is the exception. In the header block of this text the mission is that of issue #19; the title in the alt text is as delivered for issue #17 and changes with part (d) of scope item 9 (assumption A-36).
 
 `````markdown
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held." width="400">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
   </picture>
 </p>
 
@@ -412,7 +471,7 @@ The file as delivered, complete, from its first byte to its final newline. UTF-8
 
 ## `$ cat summary.txt`
 
-Empirical researcher with a statistics background and 12 years building production data and AI systems. I design experiments on AI systems and the measurements behind them, and I try hardest to break the results I most want to be true: every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held. My work spans psychometrics of AI evaluation (a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance), neuroscience methods (calcium imaging pipelines scored against simulated ground truth), and how agents, monitors and evaluation harnesses actually behave. Each study ends in a full written report with its argument, methods, figures and limits.
+AI systems engineer with a statistics background and 12 years building production data and AI systems. My work is in evaluation, ML infrastructure and reliability. In evaluation, I built the harness and safety gates for a clinical decision support system that reached daily use by doctors, and I have diagnosed evaluation defects in my own pipelines and in a public harness. In ML infrastructure, I shipped a recommendation API, built a release gate for that clinical system and built a research and clinical data platform with agreed service levels. In reliability, I ran a platform behind about 250,000 transactions a day at 99.95% uptime, and I measure what failure and recovery cost, most recently by timing deploys, rollbacks and database restores on one host and on Kubernetes. I also study how agents, monitors and evaluation harnesses actually behave, and I try hardest to break the results I most want to be true: each study begins with a plan whose numbered predictions are committed before the first result, and its report gives the failed predictions the same space as the supported ones.
 
 ## `$ ls ./research`
 
@@ -424,6 +483,12 @@ Empirical researcher with a statistics background and 12 years building producti
 - **[Stress tests for agent monitors.](https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests)** At a 1% alarm rate, monitors caught a minority of honest policy violations, and a new kind of violation at about chance.
 - **[Evaluation defects in public tools.](https://github.com/AmosBunde/grounding-conditional-eval)** Diagnosed a defect in EleutherAI's lm-evaluation-harness (issue #3930) in which 35 AfriXNLI task configurations across 18 languages rendered one identical prompt for every document, and proposed the patch. GC-Accuracy, an open metric that credits honest abstention: a retrieval fix that read as a 0.045 drop in standard accuracy showed as a 0.085 gain.
 
+## `$ ls ./infrastructure`
+
+- **[Cold-Restore: platform recovery and topology benchmark.](https://github.com/AmosBunde/Cold-Restore_platform-recovery-topology-benchmark)** Ran a small market-data platform of three services on one host with Docker Compose and on a three-node k3s cluster with the same images, and timed every deploy, rollback, failure and database restore. With 50 requests a second arriving, replacing a single replica in place failed a median of 154 requests per deploy; two replicas behind a proxy, and k3s, failed none. Restoring PostgreSQL to a chosen second was exact in 30 of 30 restores, and when the database and its disk were lost, streaming the log lost no acknowledged rows in 5 of 5 runs. Sixteen predictions fixed in advance: six supported, seven mixed, three not supported. Everything ran on one 8-core laptop with small services, and the cluster's nodes were containers on it, so the study says nothing about scale.
+- **[GPU fabric congestion simulator and router.](https://github.com/AmosBunde/GPU-Fabric-Congestion-Simulator-Router)** A deterministic discrete-event simulator of GPU training fabrics in C++20, with the routing policy behind one interface. On a simulated 64-host Clos fabric, 4:1 oversubscribed, over 20 paired seeds, congestion-aware flowlet routing halved p99 flow-completion time against static ECMP (15.9 ms to 7.9 ms), with the median unchanged. The learned router, a tabular contextual bandit, did worse than both baselines. The simulator reproduces the known incast throughput collapse and ran a 1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core. The fabric is simulated, at packet-train granularity and not per packet; no real hardware was measured.
+- **[Stable order for view metadata in Apache Iceberg Rust.](https://github.com/apache/iceberg-rust/pull/3954)** View metadata kept its schemas and versions in hash maps and wrote them in iteration order, so two writes of the same view could list them differently. The fix, merged as pull request #3954, writes both lists sorted by id, with a test over five schemas and five versions. It covers the order of those two lists only: the properties and each version's summary still follow hash map order.
+
 ## `$ cat experience.log`
 
 **Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
@@ -431,7 +496,7 @@ Empirical researcher with a statistics background and 12 years building producti
 - Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
 - Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
 
-**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
+**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
 
 *Model evaluation and investigation*
 

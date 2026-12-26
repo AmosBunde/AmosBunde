@@ -1,17 +1,18 @@
 # 04 Data and file schema
 
-This product has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the terms a data schema would use, so the tests and the implementation share one definition. It was rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20).
+This product has no backend: no database, no service, no API and no stored user data. The "schema" is the set of files in the repository and the fixed structure each must have. This document records that structure in the terms a data schema would use, so the tests and the implementation share one definition. It was rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). Issue #19 (2026-12-26) adds the infrastructure block and its record, renumbers the blocks after it and adds M-12 to M-14.
 
 ## Entities
 
 | Entity | Path | Kind | Owner of truth |
 |---|---|---|---|
-| Profile README | `README.md` | Markdown, UTF-8, LF | this repository; its facts come from the resume |
+| Profile README | `README.md` | Markdown, UTF-8, LF | this repository; its facts come from the resume and, for the infrastructure section, from the pages of PRD A-35 |
 | Header image, dark | `assets/header-dark.svg` | SVG 1.1, UTF-8 | this repository |
 | Header image, light | `assets/header-light.svg` | SVG 1.1, UTF-8 | this repository |
 | Button image, four names in two themes | `assets/btn-NAME-dark.svg`, `assets/btn-NAME-light.svg` for NAME in `resume`, `site`, `linkedin`, `orcid` | SVG 1.1, UTF-8 | this repository |
 | Resume | `Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf` in `AmosBunde/resume` | PDF | that repository; referenced, never copied |
 | Study repositories | six public repositories under `github.com/AmosBunde` | repositories | referenced |
+| Infrastructure pages | two public repositories under `github.com/AmosBunde` and pull request #3954 of `apache/iceberg-rust` | repositories, pull request | referenced; the source of the figures of the infrastructure section (PRD A-35) |
 | Site, LinkedIn profile, ORCID record | the addresses of PRD Appendix F | web pages | referenced |
 
 Removed entities: `assets/terminal-dark.svg`, `assets/terminal-light.svg` and the fixture `tests/acceptance/fixtures/readme-baseline.md`. No longer referenced by the README, and left in place: `analysis/held-out-distance/` with its two figures.
@@ -25,33 +26,37 @@ The file is a sequence of blocks in a fixed order. Its full text is PRD Appendix
 | 1 | Header | HTML `<p align="center">` holding one `<picture>` | `03-trd.md`, Interface 1; AC-30, AC-31 |
 | 2 | Link bar | HTML `<p align="center">` holding four `<a>`, each with one `<picture>` | `03-trd.md`, Interface 2; AC-32 |
 | 3 | Heading `$ cat summary.txt` | level 2 | exact text; AC-33 |
-| 4 | Summary | one paragraph | AC-34 |
+| 4 | Summary | one paragraph | AC-34, AC-59 |
 | 5 | Heading `$ ls ./research` | level 2 | exact text |
 | 6 | Studies | list of seven study records | AC-34 |
-| 7 | Heading `$ cat experience.log` | level 2 | exact text |
-| 8 | Roles | seven role records | AC-34 |
-| 9 | Heading `$ cat stack.txt` | level 2 | exact text |
-| 10 | Skills | table of four skill records | AC-34 |
-| 11 | Heading `$ ls ./writing` | level 2 | exact text |
-| 12 | Writing | list of three items | AC-34 |
-| 13 | Heading `$ cat education.txt` | level 2 | exact text |
-| 14 | Degrees | list of two items | AC-34 |
-| 15 | Languages | one line | exact text; AC-34 |
-| 16 | Executive and professional education | `<details>` with a list of six items | AC-34 |
-| 17 | Courses and certifications | `<details>` with a list of seven items | AC-34 |
+| 7 | Heading `$ ls ./infrastructure` | level 2 | exact text |
+| 8 | Infrastructure | list of three infrastructure records | AC-34, AC-58 |
+| 9 | Heading `$ cat experience.log` | level 2 | exact text |
+| 10 | Roles | seven role records | AC-34 |
+| 11 | Heading `$ cat stack.txt` | level 2 | exact text |
+| 12 | Skills | table of four skill records | AC-34 |
+| 13 | Heading `$ ls ./writing` | level 2 | exact text |
+| 14 | Writing | list of three items | AC-34 |
+| 15 | Heading `$ cat education.txt` | level 2 | exact text |
+| 16 | Degrees | list of two items | AC-34 |
+| 17 | Languages | one line | exact text; AC-34 |
+| 18 | Executive and professional education | `<details>` with a list of six items | AC-34 |
+| 19 | Courses and certifications | `<details>` with a list of seven items | AC-34 |
 
 Constraints on the whole file:
 
 | Constraint | Value | Criterion |
 |---|---|---|
-| Heading lines | exactly 6, all level 2, none inside `<details>` | AC-33 |
+| Heading lines | exactly 7, all level 2, none inside `<details>` | AC-33 |
 | `<picture>` elements | exactly 5 | AC-41 |
 | `<details>` elements | exactly 2, not nested, none open, both in the education section | AC-34 |
-| Link targets | exactly the 11 of PRD Appendix F | AC-36 |
-| Recorded facts | all 101 of PRD Appendix E; no number outside them | AC-35 |
+| Link targets | exactly the 14 of PRD Appendix F | AC-36 |
+| Recorded facts | all 121 of PRD Appendix E; no number outside them | AC-35 |
 | Allowed HTML tags | `p`, `picture`, `source`, `img`, `a`, `details`, `summary`, `b` | AC-42 |
 | Excluded | private repository names, email addresses, telephone numbers, the strings of AC-40 | AC-37, AC-38, AC-40 |
 | Clinical safety item | the fifth list item after the second role line; exactly the text given in AC-57; the only item that contains `judge-free release gate` | AC-57 |
+| Infrastructure limits | each of the three items of block 8 contains the two strings that AC-58 gives for it | AC-58 |
+| Summary | the paragraph of block 4 begins with `AI systems engineer with a statistics background` and contains the three strings of AC-59 and neither sentence of the mission | AC-59 |
 | Final byte | one LF | `03-trd.md`, Interface 3 |
 
 ### Study record
@@ -64,13 +69,24 @@ One list item of block 6.
 | Repository | URL, optional | present for studies 1, 2, 3, 4, 6 and 7 (targets 5 to 10 of Appendix F); absent for study 5 |
 | Findings | one to three sentences | words of the resume; every number is in Appendix E |
 
-### Role record
+### Infrastructure record
 
-One entry of block 8.
+One list item of block 8.
 
 | Field | Type | Rule |
 |---|---|---|
-| Opening | bold "Title, Organisation." then the dates and a full stop | one of the seven strings of PRD Appendix D, in order |
+| Title | text in bold, ending with its own full stop | a string of PRD Appendix E |
+| Page | URL, required | targets 12 to 14 of PRD Appendix F, in order: two public repositories of the owner, then pull request #3954 of `apache/iceberg-rust` |
+| Findings | two to four sentences | every number is in Appendix E and on the item's own page (PRD A-35) |
+| Limit | the last sentence of the item | holds the two strings that AC-58 gives for the item |
+
+### Role record
+
+One entry of block 10.
+
+| Field | Type | Rule |
+|---|---|---|
+| Opening | bold "Title, Organisation." then the dates and a full stop | one of the seven strings of PRD Appendix D, in order; the second carries the title `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39) |
 | Place | text ending with a full stop | on the same line; absent for "Earlier" |
 | Note | sentence | only for the second role: the promotions and the reporting line |
 | Group labels | italic line | only for the second role: two labels |
@@ -78,7 +94,7 @@ One entry of block 8.
 
 ### Skill record
 
-One data row of block 10.
+One data row of block 12.
 
 | Field | Type | Rule |
 |---|---|---|
@@ -159,6 +175,7 @@ Eight files.
 - Each button's `href` is a member of the link set. No link target occurs twice in the README except that `https://iam-amos.io` and `https://iam-amos.io/writing/` are distinct targets on the same site.
 - Each dark image has exactly one light counterpart with the same structure (AC-52, AC-44).
 - Every fact string of PRD Appendix E belongs to the README; the header images repeat a subset of them as drawn text (PRD Appendix A), and the alt text repeats that subset in the README.
+- Each of the three infrastructure records has exactly one link target, and no target of the research section is repeated in it.
 - Nothing in the repository refers to the two private repositories.
 
 ## Indexes
@@ -167,7 +184,7 @@ None. There is nothing to query. The lookups the tests perform are linear scans 
 
 ## Migrations
 
-M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15.
+M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. M-5 to M-9 are those of issue #15, M-10 and M-11 those of issue #17, and M-12 to M-14 those of issue #19.
 
 | Step | Change | Reversible by |
 |---|---|---|
@@ -182,5 +199,8 @@ M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. 
 | M-9 | Delete `assets/terminal-dark.svg` and `assets/terminal-light.svg` | `git revert` of the commit |
 | M-10 | Issue #17: add the tests of AC-57 | `git revert` of the commit |
 | M-11 | Issue #17: replace the one list item of `README.md` named in AC-57 with its text in PRD Appendix G | `git revert` of the commit; the earlier wording of that item is not reproduced here |
+| M-12 | Issue #19: amend the constants of AC-31 and AC-47, amend the constants and the tests of AC-33 to AC-36 and add the tests of AC-58 and AC-59 | `git revert` of the commit |
+| M-13 | Issue #19: in `README.md`, replace the mission in the header's alt text and the summary paragraph, insert the infrastructure section and change the title in the second role line, to the text of PRD Appendix G | `git revert` of the commit |
+| M-14 | Issue #19: in `assets/header-dark.svg` and `assets/header-light.svg`, replace the text of lines 15 to 19 with the lines of PRD Appendix A; the file names stay, since the slot and the structure are the same | `git revert` of the commit |
 
-M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).
+M-12 comes before M-13 and M-14, which belong together so that the alt text and the images never differ in their mission. The change to lines 4 and 5 of the two header images waits on PRD A-36 and gets its own steps when it is specified. M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).

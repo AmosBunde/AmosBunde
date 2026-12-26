@@ -1,6 +1,6 @@
 # 06 Implementation plan
 
-Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume. T-52 to T-56 are issue #17 on the branch `outcome-safety-fix`.
+Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume. T-52 to T-57 are issue #17 on the branch `outcome-safety-fix`. T-58 to T-65 are issue #19 on the branch `19-ai-systems-heading`, which is built on that branch.
 
 Criteria named in T-1 to T-31 are AC-1 to AC-27 as they stood when those tasks were written. All of them are withdrawn (`01-prd.md`, "Withdrawn criteria"); the tasks are kept as a record. The sections for T-32 onward use AC-30 to AC-56; AC-39 was withdrawn on 2026-12-23 (PRD decision D-35).
 
@@ -233,3 +233,46 @@ Appended on 2026-12-24. Decisions D-37 and D-38, assumptions A-33 and A-34 and c
 - `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
 - The diff against `main` touches only `README.md`, `tests/acceptance/` and `docs/spec/`. Nothing under `assets/`, `.github/` or `ci/` changes.
 - In `README.md` the diff is the one list item, which now equals the text of AC-57.
+
+## Tasks for issue #19: lead with AI systems engineering and add the infrastructure work
+
+Appended on 2026-12-26. Decisions D-39 to D-42, assumptions A-35 to A-37 and criteria AC-58 and AC-59 are in `01-prd.md`. No task above changes its number. AC-33, AC-34, AC-35, AC-36, AC-54 and AC-56 change their pass conditions as that document records, and AC-31 and AC-47 hold new text through Appendices B and A; no other criterion changes.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-58 | Specify the change: read the three source pages and record their figures (A-35); write the summary, the three infrastructure items and the new job title into PRD Appendix G; write the owner's mission into Appendices A, B and G and into the layout table of the design brief; amend Appendices D, E and F, AC-33 to AC-36, AC-54 and AC-56; define AC-58 and AC-59; record D-39 to D-42 and A-37; check the new header line against the line budget and record the result (A-36). Carry the change into the app flow (F-1, F-5, F-6, F-8, F-11), the TRD (deliverables, Interface 3, dependencies, test, performance, security and content rules), the schema (entities, blocks, constraints, infrastructure record, M-12, M-13) and the design brief (Surface 3). Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. List the changed sections in a comment on issue #19. | `docs/spec/` | `[spec]` | none directly: defines AC-58 and AC-59 and amends AC-33 to AC-36, AC-54, AC-56 | done in the commit that adds this row |
+| T-59 | Obtain the owner's choice on how the header line `Evaluation, ML Infrastructure and Reliability` is set (PRD A-36): two rows, a wider window, or shorter words. Then specify the header: PRD Appendices A and B, the header string of Appendix E, the criteria the choice touches among AC-31, AC-45, AC-47, AC-48, AC-53 and AC-54, the layout, line budget and colour tables of `05-design-brief.md`, and Interface 4 and the schedule of `03-trd.md`; add the tasks for its tests and its two images to this plan. Run `ci/check-spec.sh`. | issue #19; `docs/spec/` | none, then `[spec]` | precondition for the header part of issue #19 (AC-31, AC-47 and the others named) | open |
+| T-60 | Amend the constants in `tests/acceptance/_spec.py`: lines 15 to 19 of the header and the alt text (which the existing tests of AC-31 and AC-47 read), the seven headings, the second role opening, the 121 fact strings, the fourteen link targets, and the strings of AC-58 and AC-59. Amend the tests of AC-33, AC-34, AC-35 and AC-36 in `tests/acceptance/test_readme.py` to them, with the infrastructure section counted as three items that start with `- **[` and hold one link each. Add `test_ac58_...`, parametrised over the three items, and `test_ac59_...`, which also confirms that neither mission sentence is in the summary. Confirm that the amended and new tests fail on the present files for the right reason (six headings, eleven targets, the earlier summary, the earlier mission in the alt text and in both images) and that the tests of every unchanged criterion still pass. | `tests/acceptance/` | `[test]` | AC-31, AC-33, AC-34, AC-35, AC-36, AC-47, AC-58, AC-59 | open |
+| T-61 | Change `README.md` to the text of PRD Appendix G: replace the mission in the header's alt text, replace the summary paragraph, insert the heading `$ ls ./infrastructure` and its three items after the research section, and change the title in the second role line. Change no other byte: the rest of the header block, the link bar and the clinical safety item stay as they are. Confirm with a comparison against the appendix that no character differs. In `assets/header-dark.svg` and `assets/header-light.svg` replace the text of the five `<text>` elements of lines 15 to 19 with the lines of PRD Appendix A and change nothing else in either file, so that the two still differ only in colour. | `README.md`, `assets/header-dark.svg`, `assets/header-light.svg` | `[impl]` | AC-31, AC-33, AC-34, AC-35, AC-36, AC-47, AC-58, AC-59; keeps AC-30, AC-32, AC-37 to AC-46, AC-48 to AC-53 and AC-57 | open |
+| T-62 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39, AC-57, AC-58, AC-59 | open |
+| T-63 | On the GitHub page of the branch, signed out: check that the seven headings show as headings in monospace and none as mathematics; follow the three infrastructure links and confirm that the first two open public repositories and the third opens the merged pull request #3954 of `apache/iceberg-rust`; read the summary and the three items against PRD Appendix G; in the light and in the dark theme, read the five mission lines against PRD Appendix A and confirm that none runs outside the window. Record the result, with the fourteen targets, in the pull request. | the pull request | none | AC-54, AC-56 | open |
+| T-64 | Deliver the title of the header once T-59 has specified it: the tests, then the two header images and the alt text in `README.md`, by the tasks that T-59 adds. | as T-59 names | `[test]`, `[impl]` | the header criteria that T-59 names | open; waits on T-59 |
+| T-65 | Open the pull request for issue #19 when the owner asks for it, with the Checks workflow green. It is not merged before T-64 is done, so that `main` never shows the earlier title above the new summary (PRD A-36). The owner merges; no one else does. | the pull request | none | none: delivery | open |
+
+T-60 comes before T-61, so that the tests are seen to fail first. T-60 to T-63 do not depend on T-59 and may be carried out before it is closed; T-64 and the merge in T-65 do.
+
+## Coverage for issue #19
+
+| Criterion | Tasks |
+|---|---|
+| AC-31 | T-58, T-60, T-61; again in T-59 and T-64 for the title |
+| AC-33 | T-58, T-60, T-61 |
+| AC-34 | T-58, T-60, T-61 |
+| AC-35 | T-58, T-60, T-61 |
+| AC-36 | T-58, T-60, T-61 |
+| AC-47 | T-58, T-60, T-61; again in T-59 and T-64 for the title |
+| AC-54 | T-63 |
+| AC-56 | T-63 |
+| AC-58 | T-58, T-60, T-61 |
+| AC-59 | T-58, T-60, T-61 |
+| Header criteria for the title, to be named by T-59 | T-59, T-64 |
+
+## Done when, for issue #19
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- `README.md` equals the text of PRD Appendix G, and its diff against the branch of issue #17 is the mission in the header's alt text, the summary paragraph, the new section and the one job title, plus the title in the alt text once T-64 is done.
+- The two header images differ from those of issue #17 in the text of lines 15 to 19 only, plus lines 4 and 5 once T-64 is done.
+- The clinical safety item still equals the text of AC-57.
+- The header shows the title the owner decided (D-39), set as he chose (T-59, T-64).
+- The pull request carries the note for AC-54 and AC-56 on the parts this issue changes.
+- Nothing under `.github/` or `ci/` changes, and no button image changes.

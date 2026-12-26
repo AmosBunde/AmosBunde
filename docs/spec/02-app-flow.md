@@ -1,15 +1,15 @@
 # 02 Flows
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56.
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56. Issue #17 added F-10 and AC-57. Issue #19 (2026-12-26) adds F-11, amends F-1, F-5, F-6 and F-8, adds AC-58 and AC-59, and changes the mission text that the header shows and that its alt text carries.
 
 ## F-1. Visitor opens the profile, desktop, light theme
 
 1. The visitor opens `https://github.com/AmosBunde`. GitHub renders `README.md` of the repository `AmosBunde/AmosBunde` on the profile page.
 2. The browser does not report a dark colour scheme, so `<picture>` falls through to `<img>` and loads `assets/header-light.svg`, 400 px wide, centred.
 3. The window, its title and the first prompt are shown at once with a caret. `whoami` is typed one character at a time. Its output appears: the name, the title line in two rows, and the five keys with their values.
-4. The second prompt appears with the output. `cat mission.txt` is typed and the mission sentence appears, followed by a last prompt and a cursor. The cursor goes off once and returns. All motion has ended 3.26 seconds after the start.
+4. The second prompt appears with the output. `cat mission.txt` is typed and the mission appears, two sentences on five lines, followed by a last prompt and a cursor. The cursor goes off once and returns. All motion has ended 3.26 seconds after the start.
 5. Under the header the visitor sees four buttons in the light theme: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
-6. Below them: the summary paragraph, the seven studies, the experience, the stack table, the writing list and the education section with two closed blocks.
+6. Below them: the summary paragraph, the seven studies, the three pieces of infrastructure work, the experience, the stack table, the writing list and the education section with two closed blocks.
 
 Failure paths:
 
@@ -49,8 +49,8 @@ Failure path: the setting is emulated in developer tools only. Emulation does no
 
 1. The header is announced as one image with the alt text of PRD Appendix B: each command, then its output, as sentences.
 2. The link bar is announced as four links named `resume.pdf`, `iam-amos.io`, `linkedin` and `orcid`.
-3. The six headings are announced as level 2 headings. Each reads as a command and its argument, which names the section: summary, research, experience, stack, writing, education.
-4. The summary paragraph repeats in text what the header shows as a picture: field, years of experience and working method. The role, the place and the degrees are given again in the experience and education sections.
+3. The seven headings are announced as level 2 headings. Each reads as a command and its argument, which names the section: summary, research, infrastructure, experience, stack, writing, education.
+4. The summary paragraph gives in text the years of experience and the working method that the header shows as a picture, and names the field. From issue #19 the field it names is AI systems engineering (PRD decision D-39); until PRD assumption A-36 is settled the header still shows the earlier title, and the two differ. The role, the place and the degrees are given again in the experience and education sections.
 5. In the education section the two `<details>` controls are announced as collapsed, with the names "Executive and professional education" and "Courses and certifications".
 
 Failure path: a client that does not support `<details>` shows both blocks open, summary first. No content is lost.
@@ -59,12 +59,15 @@ Failure path: a client that does not support `<details>` shows both blocks open,
 
 1. A button of the link bar opens its target in the same tab: GitHub's page for the resume file, the owner's site, his LinkedIn profile or his ORCID record.
 2. A study title in the research section opens that study's public repository. The fifth study has no link; its title is plain bold text (decision D-25).
-3. The link in the writing section opens `https://iam-amos.io/writing/`.
+3. A title in the infrastructure section opens its page: the public repository of the Cold-Restore benchmark, the public repository of the GPU fabric congestion simulator, or the merged pull request #3954 in `apache/iceberg-rust`.
+4. The link in the writing section opens `https://iam-amos.io/writing/`.
 
 Failure paths:
 
 - The resume file is renamed or removed in `AmosBunde/resume`. The first button leads to GitHub's "not found" page. The owner restores the file or changes the target through a specification change to PRD Appendices C and F (decision D-30). AC-56 checks the target before merge; nothing checks it afterwards.
 - A study repository is made private later. Its link gives a 404 to visitors. The owner removes the link through a specification change to Appendix F and AC-34, as was done for the fifth study.
+- An infrastructure repository is renamed or made private, or the pull request page is no longer served. The link gives a 404. The owner changes or removes the item through a specification change to PRD Appendices E, F and G and AC-34.
+- A source page of an infrastructure item is edited and a figure on it changes. No test can see this, because no test reads a link target. The page stays true to the sources as read on 2026-12-26 (PRD A-35) until the owner asks for an update.
 - LinkedIn shows a sign-in wall to a visitor who is signed out. This is LinkedIn's behaviour and is outside the page.
 - LinkedIn shows "Profile Not Found" to a visitor who is signed out. This was seen on 2026-12-23 in the check for AC-56 and is an open finding (PRD A-32): either the profile's public visibility is off or the address has changed. The owner confirms which (plan task T-51). The link is not changed until he does.
 
@@ -81,12 +84,13 @@ Failure path: GitHub changes its sanitiser and drops `<picture>` or `<source>`. 
 1. The owner edits `README.md` as Markdown on a branch.
 2. `ci/test-acceptance.sh` runs in the Checks workflow.
 3. An edit that rewords prose without touching a recorded fact, a number, a link, a heading or the section structure passes every test.
-4. An edit that removes or alters a recorded fact fails AC-35, which names the string. An edit that adds a number not in the inventory fails the second part of AC-35, which names the number. The owner restores the text, or changes Appendix E through a specification change in the same pull request, after the resume itself has the new fact.
+4. An edit that removes or alters a recorded fact fails AC-35, which names the string. An edit that adds a number not in the inventory fails the second part of AC-35, which names the number. The owner restores the text, or changes Appendix E through a specification change in the same pull request, after the source of the fact has it: the resume, or for an infrastructure item its own page (PRD A-35).
 5. An edit that adds, removes or changes a link target fails AC-36. A link to either private repository fails AC-37 as well.
 6. An edit that adds an email address, a telephone number, an outside image or a disallowed tag fails AC-38, AC-41 or AC-42, each naming the offending value.
 7. An edit that rewords the list item on the clinical safety fix, moves it, or adds a second item that names the judge-free release gate, fails AC-57. The owner restores the item, or changes its wording through a specification change to PRD Appendix G and AC-57 first.
+8. An edit that takes a stated limit out of an infrastructure item fails AC-58, which names the item and the missing words. An edit that changes the opening of the summary, or takes the predictions practice out of it, fails AC-59. An edit that changes the title of the Aga Khan University role fails AC-34 and AC-35.
 
-Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20 until the owner asks for an update.
+Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20, apart from the departures of PRD decisions D-37 and D-39, until the owner asks for an update.
 
 ## F-9. Delivery of this change
 
@@ -122,3 +126,21 @@ Failure paths:
 - The new item fails an earlier test. It holds no number and no link, and keeps the string `a silent failure missed across four releases`, so AC-34, AC-35 and AC-36 are expected to pass; if one fails, the README is corrected to the text of Appendix G, not the test.
 - Part of the earlier wording of that item is found in an image or an alt text. None was found on 2026-12-24 (PRD A-33), and AC-31, AC-44 and AC-47 hold those texts word for word, so it cannot arrive without a specification change to PRD Appendix A, B or C.
 - A visitor follows the first button to the resume file and reads the resume's own wording of the item. The file is the owner's, in another repository, and is his to change (PRD A-34).
+
+## F-11. Delivery of issue #19
+
+Added on 2026-12-26. The change replaces the summary paragraph, changes one job title, adds one section of three items to the README and replaces the mission in the two header images and in the alt text (PRD decisions D-39 to D-42). The title of the header is to change as well, in a later step (PRD A-36). The branch `19-ai-systems-heading` is built on the branch of issue #17.
+
+1. Specification: PRD Appendices A, B, D, E, F and G carry the new text, AC-33 to AC-36, AC-54 and AC-56 are amended and AC-58 and AC-59 are defined. Committed with the prefix `[spec]`. The changed sections are listed in a comment on issue #19.
+2. The owner chooses how the header line `Evaluation, ML Infrastructure and Reliability` is set (PRD A-36, plan task T-59). The title of the header is then specified through a further `[spec]` commit: PRD Appendices A, B and E, the criteria on the header that the choice touches, and the layout tables of the design brief and the technical requirements.
+3. Tests: the constants of AC-31 and AC-47 (the alt text and lines 15 to 19) and the constants and tests of AC-33 to AC-36 are amended, and tests for AC-58 and AC-59 are added under `tests/acceptance/`, committed with the prefix `[test]`. At this point they fail, because `README.md` still has six headings, eleven link targets, the earlier summary and the earlier alt text, and the two header images still carry the earlier mission. Every test of a criterion that did not change still passes.
+4. Implementation: `README.md` is changed to the text of PRD Appendix G, and in both header images the text of lines 15 to 19 is replaced with that of PRD Appendix A, with no other change to either file. Committed with the prefix `[impl]`. Lines 4 and 5 of the images change only with step 2.
+5. `ci/check-spec.sh`, `ci/check-paths.sh origin/main` and `ci/test-acceptance.sh` exit 0.
+6. The owner opens the pull request. On the page of the branch the seven headings, the three new links and the summary are checked by eye (AC-54, AC-56), the result is recorded in the pull request, and he merges.
+
+Failure paths:
+
+- The owner has not yet chosen in step 2. Steps 3 and 4 may be carried out for the summary, the job title, the new section and the mission, which do not depend on the choice. The pull request is not merged until the header is specified and delivered, so that the page never shows the earlier title above the new summary on `main` (PRD A-36).
+- A figure in an infrastructure item is found to differ from its source. The source is read again; the item, Appendix E and Appendix G are corrected through a specification change before the tests are written against them.
+- A new item or the new summary fails an earlier test, for instance the number check of AC-35 or the link set of AC-36. The README is corrected to the text of Appendix G; if the appendix itself is at fault, it is corrected through a specification change, and the test is not edited to fit the page.
+- The clinical safety item changes by accident while the Aga Khan University line is edited. AC-57 fails and the item is restored to its text.
