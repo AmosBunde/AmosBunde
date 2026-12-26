@@ -82,8 +82,8 @@
 <rect class="caret at-750 for-250" x="83.2" y="43" width="8" height="16" fill="#E6EDF3" opacity="0"/>
 <g class="out at-1000">
 <text x="16" y="77" font-weight="700">Amos Bunde</text>
-<text x="16" y="98">Research Scientist</text>
-<text x="16" y="119" fill="#9198A1">Empirical AI Research and Measurement</text>
+<text x="16" y="98">AI Systems Engineer</text>
+<text x="16" y="119" fill="#9198A1">Evals, ML Infrastructure and Reliability</text>
 <text y="149"><tspan x="16" fill="#79C0FF">role</tspan> <tspan x="116.8">Head of Data and AI, Inkomoko</tspan></text>
 <text y="170"><tspan x="16" fill="#79C0FF">location</tspan> <tspan x="116.8">Nairobi, Kenya</tspan></text>
 <text x="116.8" y="191">open to relocation</text>
@@ -111,11 +111,11 @@
 <rect class="caret at-2340 for-70" x="150.4" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
 <rect class="caret at-2410 for-250" x="158.8" y="313" width="8" height="16" fill="#E6EDF3" opacity="0"/>
 <g class="out at-2660">
-<text x="16" y="347">Every study starts from a plan with</text>
-<text x="16" y="368">numbered predictions committed before any</text>
-<text x="16" y="389">result, and the write-ups report the</text>
-<text x="16" y="410">predictions that failed as plainly as the</text>
-<text x="16" y="431">ones that held.</text>
+<text x="16" y="347">I build AI systems and measure how they</text>
+<text x="16" y="368">fail. Predictions are written down before</text>
+<text x="16" y="389">any result, and the ones that failed are</text>
+<text x="16" y="410">reported as plainly as the ones that</text>
+<text x="16" y="431">held.</text>
 <text x="16" y="461"><tspan fill="#3FB950">$</tspan></text>
 <rect class="cursor at-2660 for-600" x="32.8" y="448" width="8" height="16" fill="#E6EDF3"/>
 </g>

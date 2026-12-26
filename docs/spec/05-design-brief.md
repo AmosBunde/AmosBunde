@@ -2,7 +2,7 @@
 
 Three surfaces: the header image, the link bar, and the README page body. The idea is one shell session read from top to bottom: the header is the session being typed, the bar holds the ways out of the page, and each section below is the output of a command named in its heading.
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume.
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume. Issue #19 (2026-12-26) adds the infrastructure section to Surface 3 and gives it a new summary (PRD decisions D-39 to D-42). On Surface 1 the title, lines 4 and 5, and the mission, lines 15 to 19, are new with issue #19 (PRD A-36, D-43).
 
 All measurements for images are in view-box units. The header is shown at 400 px on a desktop column, so one unit is one pixel there; on a phone one unit is about 0.75 to 0.8 px.
 
@@ -32,8 +32,8 @@ Text lines. `x` is the start of the line unless stated. All type is size 14. The
 | 1 | `amos@nairobi: ~` | 200 | 21 | `text-anchor="middle"`, inside the title bar |
 | 2 | `$ whoami` | 16 | 56 | typed |
 | 3 | `Amos Bunde` | 16 | 77 | weight 700 |
-| 4 | `Research Scientist` | 16 | 98 | |
-| 5 | `Empirical AI Research and Measurement` | 16 | 119 | |
+| 4 | `AI Systems Engineer` | 16 | 98 | 19 characters |
+| 5 | `Evals, ML Infrastructure and Reliability` | 16 | 119 | 40 characters |
 | 6 | `role` / `Head of Data and AI, Inkomoko` | 16 / 116.8 | 149 | key column, value column |
 | 7 | `location` / `Nairobi, Kenya` | 16 / 116.8 | 170 | |
 | 8 | `open to relocation` | 116.8 | 191 | continues line 7 |
@@ -43,16 +43,16 @@ Text lines. `x` is the start of the line unless stated. All type is size 14. The
 | 12 | `John Moores University` | 116.8 | 275 | continues line 11 |
 | 13 | `languages` / `English, Swahili` | 16 / 116.8 | 296 | |
 | 14 | `$ cat mission.txt` | 16 | 326 | typed |
-| 15 | `Every study starts from a plan with` | 16 | 347 | |
-| 16 | `numbered predictions committed before any` | 16 | 368 | |
-| 17 | `result, and the write-ups report the` | 16 | 389 | |
-| 18 | `predictions that failed as plainly as the` | 16 | 410 | |
-| 19 | `ones that held.` | 16 | 431 | |
+| 15 | `I build AI systems and measure how they` | 16 | 347 | |
+| 16 | `fail. Predictions are written down before` | 16 | 368 | |
+| 17 | `any result, and the ones that failed are` | 16 | 389 | |
+| 18 | `reported as plainly as the ones that` | 16 | 410 | |
+| 19 | `held.` | 16 | 431 | |
 | 20 | `$` | 16 | 461 | the cursor follows it |
 
 In lines 2, 14 and 20 the dollar sign is its own `<tspan>`. In lines 2 and 14 each character of the command is its own `<tspan>` on the typing grid (`03-trd.md`, "The typing grid"). The value column at 116.8 is grid column 12.
 
-The resume's title line, "Research Scientist · Empirical AI Research and Measurement", is set on two rows (lines 4 and 5) without its middle dot; the alt text has it whole. The resume's "Nairobi, Kenya · open to relocation" is likewise set on lines 7 and 8.
+The title, "AI Systems Engineer · Evals, ML Infrastructure and Reliability", is the owner's and not the resume's (PRD decisions D-39 and D-43). It is set on two rows (lines 4 and 5) without its middle dot, at the positions and in the colours of the title it replaces; the alt text has it whole. Line 5 says "Evals" so that the row fits the window: with "Evaluation" it would have 45 characters, three over the budget below. The resume's "Nairobi, Kenya · open to relocation" is likewise set on lines 7 and 8. The mission of lines 15 to 19 is the owner's own two sentences, given in issue #19 (PRD decision D-39), broken at word spaces so that no line passes 41 characters; its positions, size and colour are those of the mission it replaces.
 
 ### Line budget
 
@@ -60,7 +60,8 @@ The fonts in the stack have a character advance between 0.55 and 0.62 of the fon
 
 | Line kind | Starts at | Longest allowed | Longest used | Right edge at worst case |
 |---|---|---|---|---|
-| Full-width line | 16 | 42 characters | 41 (lines 16 and 18) | 372 |
+| Full-width line | 16 | 42 characters | 41 (line 16) | 372 |
+| of which line 5, the second title row | 16 | 42 characters | 40 | 363.2 |
 | Value in the key and value block | 116.8 | 30 characters | 29 (line 6) | 369 |
 | Key | 16 | 11 characters | 10 (`experience`) | 103, before the value column at 116.8 |
 | Window title, centred on 200 | n/a | 30 characters | 15 | spans 135 to 265, clear of the window dots |
@@ -105,7 +106,7 @@ The window colours sit one step away from GitHub's page background in each theme
 | The `$` in lines 2, 14 and 20 | `prompt` |
 | The typed command after `$` | `text` |
 | Line 3, the name | `text`, weight 700 |
-| Line 4, `Research Scientist` | `text` |
+| Line 4, `AI Systems Engineer` | `text` |
 | Line 5, the field | `muted` |
 | Keys in lines 6, 7, 9, 11 and 13 | `key` |
 | Values in lines 6 to 13 | `text` |
@@ -198,32 +199,34 @@ The gap between buttons is the one space the browser puts between inline images.
 |---|---|---|
 | 1 | Header image | the typed session |
 | 2 | Link bar | four buttons |
-| 3 | `$ cat summary.txt` | one paragraph: field, method, range of work |
+| 3 | `$ cat summary.txt` | one paragraph: field, the three areas of work, one fact for each, method |
 | 4 | `$ ls ./research` | seven studies, one list item each |
-| 5 | `$ cat experience.log` | seven roles, newest first, with their bullets |
-| 6 | `$ cat stack.txt` | a table of four skill areas |
-| 7 | `$ ls ./writing` | three lines on reports, articles and a paper |
-| 8 | `$ cat education.txt` | two degrees, languages, and two closed blocks |
+| 5 | `$ ls ./infrastructure` | three pieces of infrastructure work, one list item each, each ending with its limit |
+| 6 | `$ cat experience.log` | seven roles, newest first, with their bullets |
+| 7 | `$ cat stack.txt` | a table of four skill areas |
+| 8 | `$ ls ./writing` | three lines on reports, articles and a paper |
+| 9 | `$ cat education.txt` | two degrees, languages, and two closed blocks |
 
-Research comes before experience because the resume leads with it and its title line is "Research Scientist".
+Research comes first, as in the resume. The infrastructure work follows it directly, so that the two lists of work are read together and in the same form before the career history (PRD decision D-40).
 
 ### Headings
 
 - Each heading is one code span and nothing else. GitHub shows it in monospace on a tinted chip, which reads as a typed command in both themes without any colour of our own.
-- `ls` is used where the section is a set of things (studies, pieces of writing); `cat` where it is one text.
+- `ls` is used where the section is a set of things (studies, pieces of infrastructure work, pieces of writing); `cat` where it is one text.
 - The argument names the section in a plain word, so the heading still works as a label when read aloud.
-- All six are level 2. There is no level 1 heading, because GitHub shows the repository name above the README.
+- All seven are level 2. There is no level 1 heading, because GitHub shows the repository name above the README.
 
 ### Content
 
-- **Summary.** The first four sentences of the resume's Summary, whole. Its fifth and last sentence is left out (PRD decision D-23).
+- **Summary.** One paragraph of five sentences, the owner's text of 2026-12-26 and no longer the resume's (PRD decisions D-42 and D-43). The first sentence names the field, AI systems engineering, the statistics background and the 12 years. The second names the three areas of the header's title line in full words: evaluation, ML infrastructure and reliability. The third gives one fact for each, which the reader finds again lower on the page: the evaluation harness and release gate of the clinical system, the platform behind about 250,000 transactions a day, and the timing of deploys, failures and recovery. The fourth names what he studies, and the last is the working method: each study begins with numbered predictions, and its report gives the failed ones the same space as the supported ones. It says this in words of its own and does not repeat the header's mission word for word (AC-59), so a reader who has just read the header is not given the same sentence twice. It is plain, claims nothing the page does not show, and in particular does not claim work on GPU clusters. The tooling sentence of the resume stays out (PRD decision D-23).
 - **Research.** One list item per study, in the resume's order: the title in bold, linked to the repository where it is public, then the sentences that carry the headline numbers. Three passages of the resume are left out to keep each item short, and nothing is added:
   1. from the persuasion study, the clause on comparing scores across studies and on small language models used as judges;
   2. from the calcium imaging study, the opening words on building both pipelines and a simulator;
   3. from the reward-gaming study, the first sentence, which describes the environments.
 
   The other four studies are given whole. The fifth has no link (PRD decision D-25). The repository addresses that the resume prints after each study are not printed; they are the link targets.
-- **Experience.** Every role, date, place and bullet of the resume, whole. A role is one bold line; its bullets follow as a list. The Aga Khan University entry keeps the resume's two groups, "Model evaluation and investigation" and "Leadership and platform", as italic labels. One item is not in the resume's words: the fifth under "Model evaluation and investigation" opens with the owner's outcome-level sentence on the clinical safety fix and then keeps the resume's clause on the judge-free release gate (PRD decision D-37, AC-57). It reads as one sentence with a semicolon, like the item it replaces, and is no longer than it.
+- **Infrastructure.** Three list items in the form of the research items: the title in bold and linked, then what was built and what was measured, then the limit. In order: the Cold-Restore benchmark, the GPU fabric congestion simulator, and the fix to Apache Iceberg Rust. The first two titles are the titles of their own pages; the third says what the fix does. Every item ends with a sentence that says how far the result goes: one laptop with small services and nothing about scale; a simulated fabric with no real hardware measured; the order of two lists only. The limit is part of the item, not a footnote, and is not set in italics or in smaller type. The figures are those of the item's own page (PRD A-35) and no figure is rounded up.
+- **Experience.** Every role, date, place and bullet of the resume, whole. The title of the Aga Khan University role is the one the owner gave in issue #19, `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39). A role is one bold line; its bullets follow as a list. The Aga Khan University entry keeps the resume's two groups, "Model evaluation and investigation" and "Leadership and platform", as italic labels. One item is not in the resume's words: the fifth under "Model evaluation and investigation" opens with the owner's outcome-level sentence on the clinical safety fix and then keeps the resume's clause on the judge-free release gate (PRD decision D-37, AC-57). It reads as one sentence with a semicolon, like the item it replaces, and is no longer than it.
 - **Stack.** The resume's skills table, less the rows "Writing" (moved to its own section) and the row about research automation (PRD decision D-23).
 - **Writing.** The three parts of the resume's "Writing" row as three list items. The words `iam-amos.io` link to the site's writing page.
 - **Education.** The two degrees with the dissertation title and mark, then the languages line. "Executive and professional education" (six entries) and "Courses and certifications" (seven entries) are each inside a closed `<details>` block, because together they are longer than everything else in the section and matter to fewer readers.
@@ -234,7 +237,7 @@ Research comes before experience because the resume leads with it and its title 
 |---|---|
 | Folded blocks | Both closed on load. Each opens and closes on its own with pointer or keyboard through the browser's `<details>` control. |
 | Wide table on a narrow screen | Scrolls sideways inside its own box, as GitHub provides. |
-| Links | GitHub's own link colours, focus ring and visited state. |
+| Links | GitHub's own link colours, focus ring and visited state. The third infrastructure link leaves the owner's account for a pull request in `apache/iceberg-rust`; it is a plain link like the others. |
 | A client without `<details>` support | Both blocks shown open, summary first. |
 
 ## Accessibility requirements

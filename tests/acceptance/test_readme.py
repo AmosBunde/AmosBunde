@@ -1,4 +1,4 @@
-"""Acceptance tests AC-30 to AC-43 and AC-57: the profile README (docs/spec/01-prd.md).
+"""Acceptance tests AC-30 to AC-43 and AC-57 to AC-59: the profile README (docs/spec/01-prd.md).
 
 AC-39 is withdrawn (decision D-35) and has no test.
 """
@@ -181,7 +181,7 @@ def test_ac32_link_bar_block_has_four_buttons_in_order():
 # ---------------------------------------------------------------- AC-33
 
 
-def test_ac33_heading_lines_are_the_six_of_appendix_d():
+def test_ac33_heading_lines_are_the_seven_of_appendix_d():
     headings = [line for line in readme().split("\n") if line.startswith("#")]
     assert headings == spec.HEADINGS
 
@@ -234,8 +234,22 @@ def test_ac34_research_is_seven_items_with_links_in_order():
     assert targets == spec.LINK_TARGETS[4:10]
 
 
-def test_ac34_experience_roles_labels_and_items():
+def test_ac34_infrastructure_is_three_items_with_links_in_order():
     lines = nonempty(section(2))
+    assert len(lines) == 3, f"infrastructure section has {len(lines)} non-empty lines, not 3"
+    targets = []
+    for i, line in enumerate(lines, 1):
+        assert line.startswith("- **["), f"infrastructure item {i} does not start with '- **['"
+        found = sorted(all_link_targets(line))
+        assert len(markdown_links(line)) == 1 and len(found) == 1, (
+            f"infrastructure item {i} should contain exactly one link, found {found}"
+        )
+        targets.append(found[0])
+    assert targets == spec.LINK_TARGETS[11:14]
+
+
+def test_ac34_experience_roles_labels_and_items():
+    lines = nonempty(section(3))
     roles = [i for i, line in enumerate(lines) if line.startswith("**")]
     assert len(roles) == 7, f"experience has {len(roles)} lines starting with '**', not 7"
     for i, opening in zip(roles, spec.ROLE_OPENINGS):
@@ -253,7 +267,7 @@ def test_ac34_experience_roles_labels_and_items():
 
 
 def test_ac34_stack_table_has_four_rows():
-    lines = nonempty(section(3))
+    lines = nonempty(section(4))
     table_lines = [i for i, line in enumerate(lines) if line.lstrip().startswith("|")]
     assert table_lines, "stack section has no table"
     assert table_lines == list(range(table_lines[0], table_lines[0] + len(table_lines))), (
@@ -270,14 +284,14 @@ def test_ac34_stack_table_has_four_rows():
 
 
 def test_ac34_writing_is_three_items():
-    lines = nonempty(section(4))
+    lines = nonempty(section(5))
     assert len(lines) == 3 and all(is_item(line) for line in lines), (
         f"writing section should be exactly three list items, found {lines}"
     )
 
 
 def test_ac34_education_items_languages_and_two_details():
-    text = "\n".join(section(5))
+    text = "\n".join(section(6))
     details = list(re.finditer(r"<details\b([^>]*)>(.*?)</details\s*>", text, re.S | re.I))
     assert len(details) == 2, f"education section has {len(details)} <details> elements, not 2"
     assert len(re.findall(r"<details\b", text, re.I)) == 2, (
@@ -305,7 +319,7 @@ def test_ac34_education_items_languages_and_two_details():
 
 def test_ac34_no_details_outside_education():
     total = len(re.findall(r"<details\b", readme(), re.I))
-    inside = len(re.findall(r"<details\b", "\n".join(section(5)), re.I))
+    inside = len(re.findall(r"<details\b", "\n".join(section(6)), re.I))
     assert total == inside == 2, (
         f"README.md has {total} <details> elements, {inside} in the education section"
     )
@@ -316,7 +330,7 @@ def test_ac34_no_details_outside_education():
 
 def test_ac35_every_inventory_string_occurs():
     text = readme()
-    assert len(spec.FACTS) == 101
+    assert len(spec.FACTS) == 121
     missing = [fact for fact in spec.FACTS if fact not in text]
     assert not missing, f"{len(missing)} inventory strings missing, first: {missing[:5]}"
 
@@ -410,7 +424,7 @@ def test_ac40_earlier_content_removed():
 
 def experience_items_by_role():
     """The list items of the experience section, grouped under their role lines."""
-    lines = nonempty(section(2))
+    lines = nonempty(section(3))
     roles = [i for i, line in enumerate(lines) if line.startswith("**")]
     bounds = roles + [len(lines)]
     return [
@@ -435,7 +449,7 @@ def text_mismatch(actual, expected):
 
 
 def test_ac57_only_the_specified_item_names_the_release_gate():
-    items = [line for line in nonempty(section(2)) if is_item(line)]
+    items = [line for line in nonempty(section(3)) if is_item(line)]
     holding = [line for line in items if spec.GATE_STRING in line]
     assert len(holding) == 1, (
         f"{len(holding)} items of the experience section contain "
@@ -457,6 +471,42 @@ def test_ac57_fifth_item_after_second_role_is_the_specified_text():
     assert problem is None, (
         f"the fifth item after the second role line is not the text of Appendix G: {problem}"
     )
+
+
+# ---------------------------------------------------------------- AC-58
+
+
+@pytest.mark.parametrize("position", range(3), ids=["first", "second", "third"])
+def test_ac58_infrastructure_item_states_its_limit(position):
+    items = [line for line in nonempty(section(2)) if is_item(line)]
+    assert len(items) == 3, f"infrastructure section has {len(items)} list items, not 3"
+    limits = spec.INFRASTRUCTURE_LIMITS[position]
+    missing = [s for s in limits if s not in items[position]]
+    assert not missing, f"infrastructure item {position + 1} does not say: {missing}"
+
+
+# ---------------------------------------------------------------- AC-59
+
+
+def summary_paragraph():
+    lines = nonempty(section(0))
+    assert len(lines) == 1, f"summary section has {len(lines)} non-empty lines, not 1"
+    return lines[0]
+
+
+def test_ac59_summary_opens_with_ai_systems_engineering():
+    summary = summary_paragraph()
+    assert summary.startswith(spec.SUMMARY_OPENING), (
+        f"the summary begins with {summary[:len(spec.SUMMARY_OPENING)]!r}"
+    )
+
+
+def test_ac59_summary_states_the_field_and_the_practice_in_its_own_words():
+    summary = summary_paragraph()
+    missing = [s for s in spec.SUMMARY_STRINGS if s not in summary]
+    assert not missing, f"the summary does not say: {missing}"
+    repeated = [s for s in spec.MISSION_SENTENCES if s in summary]
+    assert not repeated, f"the summary repeats the header's mission: {repeated}"
 
 
 # ---------------------------------------------------------------- AC-41
