@@ -48,12 +48,12 @@ On the branch `19-ai-systems-heading`, for issue #19 (added on 2026-12-26):
 
 | Path | Action | Commit prefix |
 |---|---|---|
-| `docs/spec/*.md` | edit: PRD scope items 4 and 9, A-35 to A-37, D-39 to D-42, AC-33 to AC-36, AC-54, AC-56, AC-58, AC-59 and Appendices A, B and D to G; the matching parts of the other five documents | `[spec]` |
-| `tests/acceptance/_spec.py`, `tests/acceptance/test_readme.py` | amend the constants (lines 15 to 19 of the header, the alt text, seven headings, the second role opening, 121 fact strings, fourteen link targets) and the tests of AC-33 to AC-36; add the tests of AC-58 and AC-59. The tests of AC-31 and AC-47 need no change other than their constants | `[test]` |
-| `README.md` | replace the mission in the alt text of the header, replace the summary paragraph, insert the section `$ ls ./infrastructure` after the research section and change the title in the second role line, all to the text of PRD Appendix G; no other byte changes | `[impl]` |
-| `assets/header-dark.svg`, `assets/header-light.svg` | replace the text content of the five `<text>` elements of lines 15 to 19 with the lines of PRD Appendix A; every attribute, position, class and colour, and every other element, stays as it is | `[impl]` |
+| `docs/spec/*.md` | edit: PRD scope items 4 and 9, A-35 to A-37, D-39 to D-43, AC-33 to AC-36, AC-54, AC-56, AC-58, AC-59 and Appendices A, B and D to G; the matching parts of the other five documents | `[spec]` |
+| `tests/acceptance/_spec.py`, `tests/acceptance/test_readme.py` | amend the constants (lines 4, 5 and 15 to 19 of the header, the alt text, seven headings, the second role opening, 121 fact strings, fourteen link targets) and the tests of AC-33 to AC-36; add the tests of AC-58 and AC-59. The tests of AC-31 and AC-47 need no change other than their constants | `[test]` |
+| `README.md` | replace the title and the mission in the alt text of the header, replace the summary paragraph, insert the section `$ ls ./infrastructure` after the research section and change the title in the second role line, all to the text of PRD Appendix G; no other byte changes | `[impl]` |
+| `assets/header-dark.svg`, `assets/header-light.svg` | replace the text content of the seven `<text>` elements of lines 4, 5 and 15 to 19 with the lines of PRD Appendix A; every attribute, position, class and colour, and every other element, stays as it is | `[impl]` |
 
-No other path changes in this step. Lines 4 and 5 of the two header images and the title in the alt text change only after the owner's choice on PRD A-36, through a further specification change; the eight button images do not change at all.
+No other path changes. The tests come first, then the two images and the README in one `[impl]` step (PRD decision D-43). The eight button images do not change at all.
 
 ## Interface 1: the README header block
 
@@ -97,7 +97,7 @@ Structure:
 
 | Heading | Content, in order |
 |---|---|
-| `` ## `$ cat summary.txt` `` | One paragraph: the summary of PRD Appendix G, written for issue #19 (PRD decision D-42). It begins with `AI systems engineer with a statistics background` (AC-59). |
+| `` ## `$ cat summary.txt` `` | One paragraph of five sentences: the summary of PRD Appendix G, the owner's text for issue #19 (PRD decisions D-42 and D-43). It begins with `AI systems engineer with a statistics background` (AC-59). |
 | `` ## `$ ls ./research` `` | A list of seven items. Each is the study title in bold, ending with the title's own full stop or question mark inside the bold, then its findings. In six items the title is a link to the study's repository, written `**[Title.](URL)**`. The fifth item has no link. |
 | `` ## `$ ls ./infrastructure` `` | A list of three items, in the form of the research items: the title in bold, ending with its own full stop inside the bold, written `**[Title.](URL)**`, then the findings and the item's limit (AC-58). All three titles are links. |
 | `` ## `$ cat experience.log` `` | Seven roles. Each is one line that begins with the role opening of PRD Appendix D, followed, for the first six, by the place. After the line of a role comes an empty line and its list of bullets. The second role has two italic labels, each on its own line, each followed by its own list. The seventh role, "Earlier", is one line with no list. |
@@ -139,6 +139,7 @@ Text:
 - Where a line has a key and a value (lines 6, 7, 9, 11 and 13), each is a `<tspan>` with its own `x`, with one space between the two `<tspan>` elements in the source.
 - Colour and font are presentation attributes on elements (`fill`, `stroke`, `font-family`, `font-size`, `font-weight`, `text-anchor`). The style sheet holds motion only (AC-48, AC-50).
 - Positions and colours are in `05-design-brief.md`, "Layout" and "Colour by line".
+- Lines 4 and 5, the title, are plain `<text>` elements with no `<tspan>`, no class and no attribute other than those shown. In the dark theme they are `<text x="16" y="98">AI Systems Engineer</text>` and `<text x="16" y="119" fill="#9198A1">Evals, ML Infrastructure and Reliability</text>`; in the light theme the `fill` of line 5 is `#57606A`. Line 4 takes the `text` colour from the group that encloses it. Neither has a `textLength` or a `letter-spacing`, and both are inside output group 1, so they appear with the rest of the first output at 1000 and are not typed (PRD A-36).
 
 ### The typing grid
 
@@ -379,7 +380,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Each button SVG is at most 2,000 bytes (AC-44). A page view loads one header and four buttons.
 - The page makes no request to any host other than GitHub's own for the README and its images (AC-41).
 - Motion uses `opacity` and `fill-opacity` only, with no layout work, and ends within 5 seconds.
-- `README.md` is about 14,800 bytes with the text of issue #19 (PRD Appendix G is 14,813 bytes). Each header SVG stays about 9,000 bytes: the new mission is seven characters shorter than the old.
+- `README.md` is about 14,300 bytes with the text of issue #19 (PRD Appendix G is 14,340 bytes). Each header SVG stays about 9,000 bytes: the new mission is seven characters shorter than the old and the new title four characters longer.
 - The acceptance suite completes in under 10 seconds on the workflow runner, excluding the time uv takes to fetch pytest.
 
 ## Security and privacy requirements
@@ -415,7 +416,7 @@ Target: WCAG 2.2 level AA for the parts the owner controls.
 
 ## Content and style rules
 
-- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section and the mission of the header, with the title of the header to follow once assumption A-36 is settled.
+- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The exceptions are the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37), and the departures of issue #19 (decision D-39): the summary, the title of the Aga Khan University role, the infrastructure section, and the title and the mission of the header.
 - Spellings are as in the resume, including American spellings inside titles.
-- No hype and no claim beyond the resume and, for the infrastructure section, the pages of PRD A-35. The summary is in the first person and uses only facts that are elsewhere on the page or on those pages (decision D-42).
+- No hype and no claim beyond the resume and, for the infrastructure section, the pages of PRD A-35. The summary is the owner's text, in the first person, and uses only facts that are elsewhere on the page (decisions D-42 and D-43).
 - Commit subjects are imperative sentences with the node prefix. No trailer and no footer on commits or on the pull request.

@@ -1,6 +1,6 @@
 # 02 Flows
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56. Issue #17 added F-10 and AC-57. Issue #19 (2026-12-26) adds F-11, amends F-1, F-5, F-6 and F-8, adds AC-58 and AC-59, and changes the mission text that the header shows and that its alt text carries.
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56. Issue #17 added F-10 and AC-57. Issue #19 (2026-12-26) adds F-11, amends F-1, F-5, F-6 and F-8, adds AC-58 and AC-59, and changes the title and the mission text that the header shows and that its alt text carries.
 
 ## F-1. Visitor opens the profile, desktop, light theme
 
@@ -50,7 +50,7 @@ Failure path: the setting is emulated in developer tools only. Emulation does no
 1. The header is announced as one image with the alt text of PRD Appendix B: each command, then its output, as sentences.
 2. The link bar is announced as four links named `resume.pdf`, `iam-amos.io`, `linkedin` and `orcid`.
 3. The seven headings are announced as level 2 headings. Each reads as a command and its argument, which names the section: summary, research, infrastructure, experience, stack, writing, education.
-4. The summary paragraph gives in text the years of experience and the working method that the header shows as a picture, and names the field. From issue #19 the field it names is AI systems engineering (PRD decision D-39); until PRD assumption A-36 is settled the header still shows the earlier title, and the two differ. The role, the place and the degrees are given again in the experience and education sections.
+4. The summary paragraph gives in text the years of experience and the working method that the header shows as a picture, and names the field. From issue #19 the field it names is AI systems engineering, as the title of the header does (PRD decision D-39). The role, the place and the degrees are given again in the experience and education sections.
 5. In the education section the two `<details>` controls are announced as collapsed, with the names "Executive and professional education" and "Courses and certifications".
 
 Failure path: a client that does not support `<details>` shows both blocks open, summary first. No content is lost.
@@ -129,18 +129,18 @@ Failure paths:
 
 ## F-11. Delivery of issue #19
 
-Added on 2026-12-26. The change replaces the summary paragraph, changes one job title, adds one section of three items to the README and replaces the mission in the two header images and in the alt text (PRD decisions D-39 to D-42). The title of the header is to change as well, in a later step (PRD A-36). The branch `19-ai-systems-heading` is built on the branch of issue #17.
+Added on 2026-12-26. The change replaces the summary paragraph, changes one job title, adds one section of three items to the README and replaces the title and the mission in the two header images and in the alt text (PRD decisions D-39 to D-43). The branch `19-ai-systems-heading` is built on the branch of issue #17.
 
 1. Specification: PRD Appendices A, B, D, E, F and G carry the new text, AC-33 to AC-36, AC-54 and AC-56 are amended and AC-58 and AC-59 are defined. Committed with the prefix `[spec]`. The changed sections are listed in a comment on issue #19.
-2. The owner chooses how the header line `Evaluation, ML Infrastructure and Reliability` is set (PRD A-36, plan task T-59). The title of the header is then specified through a further `[spec]` commit: PRD Appendices A, B and E, the criteria on the header that the choice touches, and the layout tables of the design brief and the technical requirements.
-3. Tests: the constants of AC-31 and AC-47 (the alt text and lines 15 to 19) and the constants and tests of AC-33 to AC-36 are amended, and tests for AC-58 and AC-59 are added under `tests/acceptance/`, committed with the prefix `[test]`. At this point they fail, because `README.md` still has six headings, eleven link targets, the earlier summary and the earlier alt text, and the two header images still carry the earlier mission. Every test of a criterion that did not change still passes.
-4. Implementation: `README.md` is changed to the text of PRD Appendix G, and in both header images the text of lines 15 to 19 is replaced with that of PRD Appendix A, with no other change to either file. Committed with the prefix `[impl]`. Lines 4 and 5 of the images change only with step 2.
+2. The owner reads the specification. Done: he approved it on 2026-12-26 with two decisions, the second title line `Evals, ML Infrastructure and Reliability` and a shorter summary (PRD decision D-43), which are made in a further `[spec]` commit. Nothing in the specification waits on him after that.
+3. Tests: the constants of AC-31 and AC-47 (the alt text and lines 4, 5 and 15 to 19) and the constants and tests of AC-33 to AC-36 are amended, and tests for AC-58 and AC-59 are added under `tests/acceptance/`, committed with the prefix `[test]`. At this point they fail, because `README.md` still has six headings, eleven link targets, the earlier summary and the earlier alt text, and the two header images still carry the earlier title and the earlier mission. Every test of a criterion that did not change still passes.
+4. Implementation, in the same pass: in both header images the text of lines 4, 5 and 15 to 19 is replaced with that of PRD Appendix A, with no other change to either file, and `README.md` is changed to the text of PRD Appendix G. Committed with the prefix `[impl]`, so that the title, the mission and the summary arrive together.
 5. `ci/check-spec.sh`, `ci/check-paths.sh origin/main` and `ci/test-acceptance.sh` exit 0.
 6. The owner opens the pull request. On the page of the branch the seven headings, the three new links and the summary are checked by eye (AC-54, AC-56), the result is recorded in the pull request, and he merges.
 
 Failure paths:
 
-- The owner has not yet chosen in step 2. Steps 3 and 4 may be carried out for the summary, the job title, the new section and the mission, which do not depend on the choice. The pull request is not merged until the header is specified and delivered, so that the page never shows the earlier title above the new summary on `main` (PRD A-36).
+- The new line 5 is seen to run close to the window edge in a wide monospace face. It is budgeted at the widest advance and ends at x 363.2 against a limit of 384 (PRD A-36), so this is not expected; if it is seen on the branch page, both header files are corrected alike within AC-45 to AC-53 and the evidence is retaken, as in F-9.
 - A figure in an infrastructure item is found to differ from its source. The source is read again; the item, Appendix E and Appendix G are corrected through a specification change before the tests are written against them.
 - A new item or the new summary fails an earlier test, for instance the number check of AC-35 or the link set of AC-36. The README is corrected to the text of Appendix G; if the appendix itself is at fault, it is corrected through a specification change, and the test is not edited to fit the page.
 - The clinical safety item changes by accident while the Aga Khan University line is edited. AC-57 fails and the item is restored to its text.

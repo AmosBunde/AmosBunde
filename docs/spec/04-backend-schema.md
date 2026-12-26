@@ -56,7 +56,7 @@ Constraints on the whole file:
 | Excluded | private repository names, email addresses, telephone numbers, the strings of AC-40 | AC-37, AC-38, AC-40 |
 | Clinical safety item | the fifth list item after the second role line; exactly the text given in AC-57; the only item that contains `judge-free release gate` | AC-57 |
 | Infrastructure limits | each of the three items of block 8 contains the two strings that AC-58 gives for it | AC-58 |
-| Summary | the paragraph of block 4 begins with `AI systems engineer with a statistics background` and contains the three strings of AC-59 and neither sentence of the mission | AC-59 |
+| Summary | the paragraph of block 4 begins with `AI systems engineer with a statistics background` and contains the three strings of AC-59, which are those of the owner's paragraph of 2026-12-26, and neither sentence of the mission | AC-59 |
 | Final byte | one LF | `03-trd.md`, Interface 3 |
 
 ### Study record
@@ -123,7 +123,7 @@ Both files; values in view-box units.
 | Field | Type | Rule |
 |---|---|---|
 | Number | 1 to 20 | document order |
-| Content | string of at most 41 characters | PRD Appendix A |
+| Content | string of at most 41 characters | PRD Appendix A; line 4 has 19 characters and line 5 has 40 |
 | `x`, `y` | numbers | `05-design-brief.md`, "Layout"; 16 ≤ x ≤ 384, 0 ≤ y ≤ 486 |
 | Columns | zero or two `<tspan>` with their own `x` | lines 6, 7, 9, 11 and 13: key at 16, value at 116.8 |
 | Fill | one of `text`, `prompt`, `key`, `muted` | `05-design-brief.md`, "Colour by line" |
@@ -200,7 +200,7 @@ M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. 
 | M-10 | Issue #17: add the tests of AC-57 | `git revert` of the commit |
 | M-11 | Issue #17: replace the one list item of `README.md` named in AC-57 with its text in PRD Appendix G | `git revert` of the commit; the earlier wording of that item is not reproduced here |
 | M-12 | Issue #19: amend the constants of AC-31 and AC-47, amend the constants and the tests of AC-33 to AC-36 and add the tests of AC-58 and AC-59 | `git revert` of the commit |
-| M-13 | Issue #19: in `README.md`, replace the mission in the header's alt text and the summary paragraph, insert the infrastructure section and change the title in the second role line, to the text of PRD Appendix G | `git revert` of the commit |
-| M-14 | Issue #19: in `assets/header-dark.svg` and `assets/header-light.svg`, replace the text of lines 15 to 19 with the lines of PRD Appendix A; the file names stay, since the slot and the structure are the same | `git revert` of the commit |
+| M-13 | Issue #19: in `README.md`, replace the title and the mission in the header's alt text and the summary paragraph, insert the infrastructure section and change the title in the second role line, to the text of PRD Appendix G | `git revert` of the commit |
+| M-14 | Issue #19: in `assets/header-dark.svg` and `assets/header-light.svg`, replace the text of lines 4, 5 and 15 to 19 with the lines of PRD Appendix A; the file names stay, since the slot and the structure are the same | `git revert` of the commit |
 
-M-12 comes before M-13 and M-14, which belong together so that the alt text and the images never differ in their mission. The change to lines 4 and 5 of the two header images waits on PRD A-36 and gets its own steps when it is specified. M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).
+M-12 comes before M-13 and M-14, which belong together so that the alt text and the images never differ in their title or their mission. Lines 4 and 5 change in the same step as lines 15 to 19: the new line 5 has 40 characters and needs no change to any other field of the image (PRD A-36, D-43). M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).
