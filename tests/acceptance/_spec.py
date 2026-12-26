@@ -35,7 +35,7 @@ HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Eval
 
 # Appendix C: the link bar, in order: (NAME, LABEL, W, href).
 BUTTONS = [
-    ('resume', 'resume.pdf', 134, 'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf'),
+    ('resume', 'resume.pdf', 134, 'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf'),
     ('site', 'iam-amos.io', 142, 'https://iam-amos.io'),
     ('linkedin', 'linkedin', 116, 'https://www.linkedin.com/in/amos-bunde'),
     ('orcid', 'orcid', 90, 'https://orcid.org/0009-0003-3419-5715'),
@@ -191,7 +191,7 @@ FACTS = [
 # Appendix F: the fourteen link targets. 1-4 link bar, 5-10 research, 11 writing,
 # 12-14 infrastructure.
 LINK_TARGETS = [
-    'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_AI_Systems_Engineer.pdf',
+    'https://github.com/AmosBunde/resume/blob/main/Amos_Bunde_Resume_ReciprocalResearch_ResearchScientist.pdf',
     'https://iam-amos.io',
     'https://www.linkedin.com/in/amos-bunde',
     'https://orcid.org/0009-0003-3419-5715',
