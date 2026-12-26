@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. Research Scientist · Empirical AI Research and Measurement. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: Every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held." width="400">
+    <img src="assets/header-light.svg" alt="Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held." width="400">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 
 ## `$ cat summary.txt`
 
-Empirical researcher with a statistics background and 12 years building production data and AI systems. I design experiments on AI systems and the measurements behind them, and I try hardest to break the results I most want to be true: every study starts from a plan with numbered predictions committed before any result, and the write-ups report the predictions that failed as plainly as the ones that held. My work spans psychometrics of AI evaluation (a reanalysis of Anthropic's public persuasion dataset with a mixed model of rater variance), neuroscience methods (calcium imaging pipelines scored against simulated ground truth), and how agents, monitors and evaluation harnesses actually behave. Each study ends in a full written report with its argument, methods, figures and limits.
+AI systems engineer with a statistics background and 12 years building production data and AI systems. I work on evaluation, ML infrastructure and reliability. I built the evaluation harness and release gate for a clinical assistant that reached daily use by doctors, ran a platform behind about 250,000 transactions a day at 99.95% uptime, and have timed what deploys, failures and recovery cost on one host and on Kubernetes. I also study how agents, monitors and evaluation harnesses actually behave. Each study begins with numbered predictions, and its report gives the failed ones the same space as the supported ones.
 
 ## `$ ls ./research`
 
@@ -26,6 +26,12 @@ Empirical researcher with a statistics background and 12 years building producti
 - **[Stress tests for agent monitors.](https://github.com/AmosBunde/Honest-Mistake_agent-monitor-stress-tests)** At a 1% alarm rate, monitors caught a minority of honest policy violations, and a new kind of violation at about chance.
 - **[Evaluation defects in public tools.](https://github.com/AmosBunde/grounding-conditional-eval)** Diagnosed a defect in EleutherAI's lm-evaluation-harness (issue #3930) in which 35 AfriXNLI task configurations across 18 languages rendered one identical prompt for every document, and proposed the patch. GC-Accuracy, an open metric that credits honest abstention: a retrieval fix that read as a 0.045 drop in standard accuracy showed as a 0.085 gain.
 
+## `$ ls ./infrastructure`
+
+- **[Cold-Restore: platform recovery and topology benchmark.](https://github.com/AmosBunde/Cold-Restore_platform-recovery-topology-benchmark)** Ran a small market-data platform of three services on one host with Docker Compose and on a three-node k3s cluster with the same images, and timed every deploy, rollback, failure and database restore. With 50 requests a second arriving, replacing a single replica in place failed a median of 154 requests per deploy; two replicas behind a proxy, and k3s, failed none. Restoring PostgreSQL to a chosen second was exact in 30 of 30 restores, and when the database and its disk were lost, streaming the log lost no acknowledged rows in 5 of 5 runs. Sixteen predictions fixed in advance: six supported, seven mixed, three not supported. Everything ran on one 8-core laptop with small services, and the cluster's nodes were containers on it, so the study says nothing about scale.
+- **[GPU fabric congestion simulator and router.](https://github.com/AmosBunde/GPU-Fabric-Congestion-Simulator-Router)** A deterministic discrete-event simulator of GPU training fabrics in C++20, with the routing policy behind one interface. On a simulated 64-host Clos fabric, 4:1 oversubscribed, over 20 paired seeds, congestion-aware flowlet routing halved p99 flow-completion time against static ECMP (15.9 ms to 7.9 ms), with the median unchanged. The learned router, a tabular contextual bandit, did worse than both baselines. The simulator reproduces the known incast throughput collapse and ran a 1024-host ring all-reduce of 2.1 million flows in 5.5 s on one core. The fabric is simulated, at packet-train granularity and not per packet; no real hardware was measured.
+- **[Stable order for view metadata in Apache Iceberg Rust.](https://github.com/apache/iceberg-rust/pull/3954)** View metadata kept its schemas and versions in hash maps and wrote them in iteration order, so two writes of the same view could list them differently. The fix, merged as pull request #3954, writes both lists sorted by id, with a test over five schemas and five versions. It covers the order of those two lists only: the properties and each version's summary still follow hash map order.
+
 ## `$ cat experience.log`
 
 **Head of Data and AI, Inkomoko.** Aug 2026 – Present. Nairobi, Kenya · lender operating in five countries.
@@ -33,7 +39,7 @@ Empirical researcher with a statistics background and 12 years building producti
 - Wrote the Data Strategy 2026–2029 with capability gates; set fairness principles and a human review route for lending analytics.
 - Designed data contracts as one versioned file per source table, compiled to tests and locked in CI, with drift detection and quarantine so a failing load never reaches a decision.
 
-**Manager, Data Infrastructure, AIOps, MLOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
+**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026. Nairobi, Kenya · teams in Kenya and Pakistan. Promoted from senior engineer (2022) to lead (2023) to manager (2025); reported to the Chief Data Officer.
 
 *Model evaluation and investigation*
 
