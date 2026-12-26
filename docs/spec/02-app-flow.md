@@ -1,12 +1,12 @@
 # 02 Flows
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56. Issue #17 added F-10 and AC-57. Issue #19 (2026-12-26) adds F-11, amends F-1, F-5, F-6 and F-8, adds AC-58 and AC-59, and changes the title and the mission text that the header shows and that its alt text carries.
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The flows of the earlier direction (command bar to page sections, collapsed sections, first-screen list) are withdrawn with it. Criteria are those of `01-prd.md`, AC-30 to AC-56. Issue #17 added F-10 and AC-57. Issue #19 (2026-12-26) adds F-11, amends F-1, F-5, F-6 and F-8, adds AC-58 and AC-59, and changes the title and the mission text that the header shows and that its alt text carries. Issue #21 (2026-12-26) adds F-12 and AC-60, amends F-6, F-8 and F-10, and changes the role and the location that the header shows and that its alt text carries.
 
 ## F-1. Visitor opens the profile, desktop, light theme
 
 1. The visitor opens `https://github.com/AmosBunde`. GitHub renders `README.md` of the repository `AmosBunde/AmosBunde` on the profile page.
 2. The browser does not report a dark colour scheme, so `<picture>` falls through to `<img>` and loads `assets/header-light.svg`, 400 px wide, centred.
-3. The window, its title and the first prompt are shown at once with a caret. `whoami` is typed one character at a time. Its output appears: the name, the title line in two rows, and the five keys with their values.
+3. The window, its title and the first prompt are shown at once with a caret. `whoami` is typed one character at a time. Its output appears: the name, the title line in two rows, and the five keys with their values, of which the role, the experience and the education each take two rows.
 4. The second prompt appears with the output. `cat mission.txt` is typed and the mission appears, two sentences on five lines, followed by a last prompt and a cursor. The cursor goes off once and returns. All motion has ended 3.26 seconds after the start.
 5. Under the header the visitor sees four buttons in the light theme: `[ resume.pdf ]`, `[ iam-amos.io ]`, `[ linkedin ]`, `[ orcid ]`.
 6. Below them: the summary paragraph, the seven studies, the three pieces of infrastructure work, the experience, the stack table, the writing list and the education section with two closed blocks.
@@ -65,6 +65,7 @@ Failure path: a client that does not support `<details>` shows both blocks open,
 Failure paths:
 
 - The resume file is renamed or removed in `AmosBunde/resume`. The first button leads to GitHub's "not found" page. The owner restores the file or changes the target through a specification change to PRD Appendices C and F (decision D-30). AC-56 checks the target before merge; nothing checks it afterwards.
+- The content of the resume file has not yet been replaced when the page is looked at, because pull request #4 of `AmosBunde/resume` is not merged. The first button opens the earlier content at the same address. The link is not broken at any moment, and nothing in this repository changes when the content does (PRD decision D-44).
 - A study repository is made private later. Its link gives a 404 to visitors. The owner removes the link through a specification change to Appendix F and AC-34, as was done for the fifth study.
 - An infrastructure repository is renamed or made private, or the pull request page is no longer served. The link gives a 404. The owner changes or removes the item through a specification change to PRD Appendices E, F and G and AC-34.
 - A source page of an infrastructure item is edited and a figure on it changes. No test can see this, because no test reads a link target. The page stays true to the sources as read on 2026-12-26 (PRD A-35) until the owner asks for an update.
@@ -90,7 +91,7 @@ Failure path: GitHub changes its sanitiser and drops `<picture>` or `<source>`. 
 7. An edit that rewords the list item on the clinical safety fix, moves it, or adds a second item that names the judge-free release gate, fails AC-57. The owner restores the item, or changes its wording through a specification change to PRD Appendix G and AC-57 first.
 8. An edit that takes a stated limit out of an infrastructure item fails AC-58, which names the item and the missing words. An edit that changes the opening of the summary, or takes the predictions practice out of it, fails AC-59. An edit that changes the title of the Aga Khan University role fails AC-34 and AC-35.
 
-Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays true to the resume of assumption A-20, apart from the departures of PRD decisions D-37 and D-39, until the owner asks for an update.
+Failure path: the resume changes and the page is not updated. No test can see this, because the tests do not read the resume. The page stays as it was read from the file of assumption A-20, apart from the departures of PRD decisions D-37 and D-39 and the changes of D-45 to D-47, until the owner asks for an update. From issue #21 the file that the first button opens, under its unchanged name, holds the general resume, a different document from the one the page was built from; PRD A-39 records where the two agree and where they do not.
 
 ## F-9. Delivery of this change
 
@@ -125,7 +126,7 @@ Failure paths:
 
 - The new item fails an earlier test. It holds no number and no link, and keeps the string `a silent failure missed across four releases`, so AC-34, AC-35 and AC-36 are expected to pass; if one fails, the README is corrected to the text of Appendix G, not the test.
 - Part of the earlier wording of that item is found in an image or an alt text. None was found on 2026-12-24 (PRD A-33), and AC-31, AC-44 and AC-47 hold those texts word for word, so it cannot arrive without a specification change to PRD Appendix A, B or C.
-- A visitor follows the first button to the resume file and reads the resume's own wording of the item. The file is the owner's, in another repository, and is his to change (PRD A-34).
+- A visitor follows the first button to the resume file and reads the resume's own wording of the item. The file is the owner's, in another repository, and is his to change (PRD A-34). From issue #21 the button opens the general resume, which gives the item by its outcome, in the same words as the page (PRD A-39).
 
 ## F-11. Delivery of issue #19
 
@@ -144,3 +145,32 @@ Failure paths:
 - A figure in an infrastructure item is found to differ from its source. The source is read again; the item, Appendix E and Appendix G are corrected through a specification change before the tests are written against them.
 - A new item or the new summary fails an earlier test, for instance the number check of AC-35 or the link set of AC-36. The README is corrected to the text of Appendix G; if the appendix itself is at fault, it is corrected through a specification change, and the test is not edited to fit the page.
 - The clinical safety item changes by accident while the Aga Khan University line is edited. AC-57 fails and the item is restored to its text.
+
+## F-12. Delivery of issue #21
+
+Added on 2026-12-26. The change gives the location as the city and country only, gives the present role its title `Head of Data and Applied AI` and corrects three earlier job titles (PRD decisions D-45 to D-48). The first button is not changed: the resume file keeps its name, and its content is replaced by the general resume in `AmosBunde/resume` (PRD decision D-44). The branch `21-resume-and-titles` is built on `main`, where issue #19 is merged.
+
+1. Specification: PRD Appendices A, B, D, E and G carry the new text and AC-60 is defined. Committed with the prefix `[spec]`. A first `[spec]` commit gave the first button a new target; a second restores the target of `main` after the owner's decision that the file keeps its name. `ci/check-spec.sh` and `ci/check-paths.sh origin/main` pass.
+2. Tests: the constants of the header lines, the alt text, the role openings and the fact strings are amended, and tests for AC-60 are added under `tests/acceptance/`, committed with the prefix `[test]`. The constants of the link bar and of the link targets are as on `main`. At this point 11 of the 148 tests fail, because `README.md` and the two header images still carry the earlier role, location and titles, and 137 pass.
+3. Implementation, in one pass: in both header images the three rows of lines 6, 7 and 8 are changed as `03-trd.md`, Interface 4, gives them, with no other change to either file, and `README.md` is changed to the text of PRD Appendix G. Committed with the prefix `[impl]`, so that the alt text and the images never differ. No button image changes.
+4. `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` exit 0.
+5. On the page of the branch, in the light and in the dark theme and at 360 px, the role on its two rows and the location on the row below are read against PRD Appendix A, and the first role line, the sixth role line and the "Earlier" line against PRD Appendix G (AC-54). The first button is followed and its target loads (AC-56).
+6. The owner merges this change. Pull request #4 of `AmosBunde/resume`, which replaces the content of the resume file, is merged by the owner before or after it; neither waits on the other. Once it is merged, the first button is followed again and the general resume is seen at the unchanged address, and that is noted in the pull request of this issue or on the issue.
+
+Amendment of 2026-12-26 (PRD decision D-49). The owner added three corrections in a comment on the issue, and they are delivered on the same branch before the merge of step 6:
+
+7. Specification: PRD scope item 10 (e), D-49, AC-61 and AC-62 are written, and Appendices D, E and G carry the three lines. Committed with the prefix `[spec]`.
+8. Tests: the fifth role opening and three fact strings are amended in `tests/acceptance/_spec.py`, and tests for AC-61 and AC-62 are added, committed with the prefix `[test]`. At this point the tests of AC-34, AC-35, AC-61 and AC-62 fail, because `README.md` still carries the earlier wording of the three lines, and every other test passes.
+9. Implementation: the three lines of `README.md` are changed to the text of PRD Appendix G, committed with the prefix `[impl]`. No image changes.
+10. The four scripts of step 4 exit 0, and the three lines are read on the page of the branch against PRD Appendix G and noted in the pull request.
+
+Failure paths:
+
+- Pull request #4 of `AmosBunde/resume` is not merged when this change is. The first button opens the earlier content of the file until it is. The link works throughout.
+- The file name of the resume is taken for a description of its content. The file name is historical and is kept because existing links use it; the content is the general resume (PRD decision D-44). The label on the button is `resume.pdf` and does not show the file name.
+- The resume file is later renamed or removed in `AmosBunde/resume` after all. The first button then leads to GitHub's "not found" page, as in F-6, and the target is changed through a specification change to PRD Appendices C, F and G.
+- After the merge the profile still shows the earlier header picture for a while, with the earlier role and location rows. The two header images keep their file names, so GitHub's image cache can serve the earlier copy until it expires (`04-backend-schema.md`, "Migrations"). The alt text and the body of the README are new at once. Nothing is done; the picture follows by itself.
+- A row of the key and value block is drawn on the wrong line, for instance the location above the organisation. AC-47 or AC-60 fails, and both header files are corrected alike.
+- The title of the present role is changed in one place and not in another. AC-31, AC-34, AC-35 or AC-47 fails and names the place; the page is corrected to PRD Appendices A, B and G.
+- One of the three lines of the amendment is corrected and another word of it is changed with it, or the earlier dissertation title is left beside the new one. AC-61 or AC-62 fails, since each holds its whole line; the line is corrected to PRD Appendix G.
+- The resume or the owner's site words one of the three facts differently. No test can see this, as in F-8. The owner's comment on the issue is the source for the page (PRD D-49); the other documents are the owner's to change, outside this repository.

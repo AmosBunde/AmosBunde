@@ -1,5 +1,5 @@
 """Values copied from docs/spec/01-prd.md (appendices A to G, criteria AC-34,
-AC-37, AC-40 and AC-57 to AC-59) and docs/spec/05-design-brief.md (section "Palette").
+AC-37, AC-40 and AC-57 to AC-62) and docs/spec/05-design-brief.md (section "Palette").
 
 They pin what the product must contain. A change here is a specification change.
 The phone number and email address of the resume are deliberately not here:
@@ -13,9 +13,9 @@ HEADER_LINES = [
     'Amos Bunde',
     'AI Systems Engineer',
     'Evals, ML Infrastructure and Reliability',
-    'role Head of Data and AI, Inkomoko',
+    'role Head of Data and Applied AI',
+    'Inkomoko',
     'location Nairobi, Kenya',
-    'open to relocation',
     'experience 12 years building production',
     'data and AI systems',
     'education MSc Distinction, Liverpool',
@@ -31,7 +31,7 @@ HEADER_LINES = [
 ]
 
 # Appendix B: alt text of the header image.
-HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and AI, Inkomoko. location: Nairobi, Kenya · open to relocation. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.'
+HEADER_ALT = 'Terminal window. $ whoami: Amos Bunde. AI Systems Engineer · Evals, ML Infrastructure and Reliability. role: Head of Data and Applied AI, Inkomoko. location: Nairobi, Kenya. experience: 12 years building production data and AI systems. education: MSc Distinction, Liverpool John Moores University. languages: English, Swahili. $ cat mission.txt: I build AI systems and measure how they fail. Predictions are written down before any result, and the ones that failed are reported as plainly as the ones that held.'
 
 # Appendix C: the link bar, in order: (NAME, LABEL, W, href).
 BUTTONS = [
@@ -54,12 +54,12 @@ HEADINGS = [
 
 # Appendix D: the seven role openings of the experience section, in order.
 ROLE_OPENINGS = [
-    '**Head of Data and AI, Inkomoko.** Aug 2026 – Present.',
+    '**Head of Data and Applied AI, Inkomoko.** Aug 2026 – Present.',
     '**Manager, Data Infrastructure, AIOps and Cloud Engineering, Aga Khan University.** Sep 2022 – Oct 2026.',
     '**Senior Data Warehouse and Data Platform Manager, Copia Global.** Feb 2020 – Aug 2022.',
     '**Data Engineering Lead (Contract), Zubale.** Sep 2020 – Aug 2021.',
-    '**Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions.** May 2019 – Jan 2020.',
-    '**Senior Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
+    '**Business Intelligence and Analytics Consultant, Zealtech Data Solutions.** May 2019 – Jan 2020.',
+    '**Data Analytics and Support Engineer, Cropnuts.** Jan 2018 – Apr 2019.',
     '**Earlier, 2014–2017.**',
 ]
 
@@ -67,8 +67,8 @@ ROLE_OPENINGS = [
 FACTS = [
     'Amos Bunde',
     'AI Systems Engineer · Evals, ML Infrastructure and Reliability',
-    'Head of Data and AI, Inkomoko',
-    'Nairobi, Kenya · open to relocation',
+    'Head of Data and Applied AI, Inkomoko',
+    'Nairobi, Kenya',
     '12 years building production data and AI systems',
     'MSc Distinction, Liverpool John Moores University',
     'English, Swahili',
@@ -149,17 +149,17 @@ FACTS = [
     'Data Engineering Lead (Contract), Zubale',
     'Sep 2020 – Aug 2021',
     'Kafka, Spark Structured Streaming and ClickHouse, cutting cost by about 25%',
-    'Business Intelligence and Analytics Consultant (Contract), Zealtech Data Solutions',
+    'Business Intelligence and Analytics Consultant, Zealtech Data Solutions',
     'May 2019 – Jan 2020',
     'customer-360 data marts',
-    'Senior Data Analytics and Support Engineer, Cropnuts',
+    'Data Analytics and Support Engineer, Cropnuts',
     'Jan 2018 – Apr 2019',
     'soil data collection across Kenya, Senegal and Nigeria',
     'Earlier, 2014–2017',
     'Software Developer, SkyTOP Technologies',
-    'Data Systems Analyst, Kenya National Examinations Council',
-    'Research Assistant, Redbric Consultancy',
-    'Health Information Officer, Ahero Sub-County Hospital (DHIS2/KHIS)',
+    'Data Systems Analyst (Contract), Kenya National Examinations Council',
+    'Assistant Research Officer, Redbric Consultancy',
+    'Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)',
     'PPO (Stable-Baselines3)',
     'exact, Clopper-Pearson, Wilson and cluster-bootstrap intervals',
     'Suite2p, Neurofinder',
@@ -168,7 +168,7 @@ FACTS = [
     'A paper on failure and recovery measured on a computing platform',
     'MSc, Computing and Information Systems, Distinction',
     'Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026',
-    'Dissertation (77%): Reinforcement Learning and Bayesian Optimization for Workload Scheduling on HPC and Exascale Infrastructure',
+    'Dissertation (77%): AI-Driven Workload and Energy Optimization for Exascale Scientific Computing',
     'BSc, Applied Statistics with Computing',
     'University of Kabianga, Kericho, Kenya, 2010 – 2014, conferred 2015',
     'English (fluent), Swahili (native)',
@@ -238,6 +238,30 @@ SAFETY_FIX_ITEM = (
 )
 SAFETY_FIX_ROLE = 1  # zero-based: the second role line
 SAFETY_FIX_POSITION = 4  # zero-based: the fifth item after that line
+
+# AC-61 and Appendix G: two role lines of the experience section held word for word.
+ZEALTECH_ROLE = 4  # zero-based: the fifth role line
+ZEALTECH_ROLE_LINE = (
+    "**Business Intelligence and Analytics Consultant, Zealtech Data Solutions.** "
+    "May 2019 – Jan 2020. Nairobi, Kenya."
+)
+EARLIER_ROLE = 6  # zero-based: the seventh role line, the last line of the section
+EARLIER_ROLE_LINE = (
+    "**Earlier, 2014–2017.** Software Developer, SkyTOP Technologies; "
+    "Data Systems Analyst (Contract), Kenya National Examinations Council; "
+    "Assistant Research Officer, Redbric Consultancy; "
+    "Health Information Systems Assistant, Ahero Sub-County Hospital (DHIS2/KHIS)."
+)
+
+# AC-62 and Appendix G: the first item of the education section, and the word
+# that occurs once in the whole file.
+MASTERS_ITEM = (
+    "- **MSc, Computing and Information Systems, Distinction.** "
+    "Liverpool John Moores University, Liverpool, United Kingdom, 2024 – 2026. "
+    "Dissertation (77%): AI-Driven Workload and Energy Optimization for "
+    "Exascale Scientific Computing."
+)
+DISSERTATION_WORD = "Dissertation"
 
 # AC-58: the two strings that state the limit of each infrastructure item, in order.
 INFRASTRUCTURE_LIMITS = [
@@ -358,3 +382,20 @@ LINES_OUTSIDE_OUTPUT = (0, 1, 13)
 KEY_X0 = 16
 KEY_ADVANCE = 8.4
 MAX_MOTION_SECONDS = 5
+
+# AC-60: lines 6 to 13 of Appendix A, the key and value block, one row each.
+KEY_BLOCK_Y = {6: 149, 7: 170, 8: 191, 9: 212, 10: 233, 11: 254, 12: 275, 13: 296}
+KEYED_ROWS = {
+    6: ("role", "Head of Data and Applied AI"),
+    8: ("location", "Nairobi, Kenya"),
+    9: ("experience", "12 years building production"),
+    11: ("education", "MSc Distinction, Liverpool"),
+    13: ("languages", "English, Swahili"),
+}
+CONTINUATION_ROWS = {
+    7: "Inkomoko",
+    10: "data and AI systems",
+    12: "John Moores University",
+}
+VALUE_X = 116.8
+COORDINATE_TOLERANCE = 0.05

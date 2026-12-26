@@ -2,7 +2,7 @@
 
 Three surfaces: the header image, the link bar, and the README page body. The idea is one shell session read from top to bottom: the header is the session being typed, the bar holds the ways out of the page, and each section below is the output of a command named in its heading.
 
-Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume. Issue #19 (2026-12-26) adds the infrastructure section to Surface 3 and gives it a new summary (PRD decisions D-39 to D-42). On Surface 1 the title, lines 4 and 5, and the mission, lines 15 to 19, are new with issue #19 (PRD A-36, D-43).
+Rewritten on 2026-12-23 for issue #15 as redirected by the owner (PRD decision D-20). The palette, the type and the typing motion are carried over from the earlier specification; the content of every surface is new and comes from the resume. Issue #19 (2026-12-26) adds the infrastructure section to Surface 3 and gives it a new summary (PRD decisions D-39 to D-42). On Surface 1 the title, lines 4 and 5, and the mission, lines 15 to 19, are new with issue #19 (PRD A-36, D-43). Issue #21 (2026-12-26) changes lines 6, 7 and 8 of Surface 1, the role on two rows and the location on one (PRD A-40, D-45, D-47), what the first button of Surface 2 opens, at its unchanged address (PRD D-44), and four job titles of Surface 3 (PRD D-46, D-47).
 
 All measurements for images are in view-box units. The header is shown at 400 px on a desktop column, so one unit is one pixel there; on a phone one unit is about 0.75 to 0.8 px.
 
@@ -34,9 +34,9 @@ Text lines. `x` is the start of the line unless stated. All type is size 14. The
 | 3 | `Amos Bunde` | 16 | 77 | weight 700 |
 | 4 | `AI Systems Engineer` | 16 | 98 | 19 characters |
 | 5 | `Evals, ML Infrastructure and Reliability` | 16 | 119 | 40 characters |
-| 6 | `role` / `Head of Data and AI, Inkomoko` | 16 / 116.8 | 149 | key column, value column |
-| 7 | `location` / `Nairobi, Kenya` | 16 / 116.8 | 170 | |
-| 8 | `open to relocation` | 116.8 | 191 | continues line 7 |
+| 6 | `role` / `Head of Data and Applied AI` | 16 / 116.8 | 149 | key column, value column; the value has 27 characters |
+| 7 | `Inkomoko` | 116.8 | 170 | continues line 6 |
+| 8 | `location` / `Nairobi, Kenya` | 16 / 116.8 | 191 | one row |
 | 9 | `experience` / `12 years building production` | 16 / 116.8 | 212 | |
 | 10 | `data and AI systems` | 116.8 | 233 | continues line 9 |
 | 11 | `education` / `MSc Distinction, Liverpool` | 16 / 116.8 | 254 | |
@@ -52,7 +52,7 @@ Text lines. `x` is the start of the line unless stated. All type is size 14. The
 
 In lines 2, 14 and 20 the dollar sign is its own `<tspan>`. In lines 2 and 14 each character of the command is its own `<tspan>` on the typing grid (`03-trd.md`, "The typing grid"). The value column at 116.8 is grid column 12.
 
-The title, "AI Systems Engineer · Evals, ML Infrastructure and Reliability", is the owner's and not the resume's (PRD decisions D-39 and D-43). It is set on two rows (lines 4 and 5) without its middle dot, at the positions and in the colours of the title it replaces; the alt text has it whole. Line 5 says "Evals" so that the row fits the window: with "Evaluation" it would have 45 characters, three over the budget below. The resume's "Nairobi, Kenya · open to relocation" is likewise set on lines 7 and 8. The mission of lines 15 to 19 is the owner's own two sentences, given in issue #19 (PRD decision D-39), broken at word spaces so that no line passes 41 characters; its positions, size and colour are those of the mission it replaces.
+The title, "AI Systems Engineer · Evals, ML Infrastructure and Reliability", is the owner's and not the resume's (PRD decisions D-39 and D-43). It is set on two rows (lines 4 and 5) without its middle dot, at the positions and in the colours of the title it replaces; the alt text has it whole. Line 5 says "Evals" so that the row fits the window: with "Evaluation" it would have 45 characters, three over the budget below. The role value, "Head of Data and Applied AI, Inkomoko", has 37 characters, seven over the budget of a value, so it is set on lines 6 and 7 and broken after its comma, which is not drawn; the alt text has it whole (PRD decision D-47). The location is the city and country only and takes one row, line 8 (PRD decision D-45). Lines 6 to 13 follow one another at the line step of 21, with no row left empty. The mission of lines 15 to 19 is the owner's own two sentences, given in issue #19 (PRD decision D-39), broken at word spaces so that no line passes 41 characters; its positions, size and colour are those of the mission it replaces.
 
 ### Line budget
 
@@ -62,7 +62,8 @@ The fonts in the stack have a character advance between 0.55 and 0.62 of the fon
 |---|---|---|---|---|
 | Full-width line | 16 | 42 characters | 41 (line 16) | 372 |
 | of which line 5, the second title row | 16 | 42 characters | 40 | 363.2 |
-| Value in the key and value block | 116.8 | 30 characters | 29 (line 6) | 369 |
+| Value in the key and value block | 116.8 | 30 characters | 28 (line 9) | 360 |
+| of which the value of line 6, the title of the present role | 116.8 | 30 characters | 27 | 351.2 |
 | Key | 16 | 11 characters | 10 (`experience`) | 103, before the value column at 116.8 |
 | Window title, centred on 200 | n/a | 30 characters | 15 | spans 135 to 265, clear of the window dots |
 
@@ -108,8 +109,8 @@ The window colours sit one step away from GitHub's page background in each theme
 | Line 3, the name | `text`, weight 700 |
 | Line 4, `AI Systems Engineer` | `text` |
 | Line 5, the field | `muted` |
-| Keys in lines 6, 7, 9, 11 and 13 | `key` |
-| Values in lines 6 to 13 | `text` |
+| Keys in lines 6, 8, 9, 11 and 13 | `key` |
+| Values in lines 6 to 13, the continued values of lines 7, 10 and 12 among them | `text` |
 | Lines 15 to 19, the mission | `text` |
 | Window dots | `muted` |
 | Typing carets and the cursor | `text` |
@@ -186,7 +187,7 @@ The gap between buttons is the one space the browser puts between inline images.
 
 | Button | Leads to | Why this target |
 |---|---|---|
-| `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume` | the document the page is built from; GitHub shows the PDF and offers the download |
+| `[ resume.pdf ]` | GitHub's page for the resume file in `AmosBunde/resume`, at the address the button has always had | the owner's current general resume; GitHub shows the PDF and offers the download. The file name is historical and is kept because existing links use it; the content is the general resume (PRD decision D-44). The page was built from the earlier content of that file (PRD A-20, A-39) |
 | `[ iam-amos.io ]` | `https://iam-amos.io` | the owner's site, as printed in the resume |
 | `[ linkedin ]` | `https://www.linkedin.com/in/amos-bunde` | as printed in the resume; on 2026-12-23 it showed "Profile Not Found" to a signed-out visitor, an open finding pending the owner's confirmation (PRD A-32), and the target is unchanged |
 | `[ orcid ]` | `https://orcid.org/0009-0003-3419-5715` | as printed in the resume |
@@ -226,10 +227,10 @@ Research comes first, as in the resume. The infrastructure work follows it direc
 
   The other four studies are given whole. The fifth has no link (PRD decision D-25). The repository addresses that the resume prints after each study are not printed; they are the link targets.
 - **Infrastructure.** Three list items in the form of the research items: the title in bold and linked, then what was built and what was measured, then the limit. In order: the Cold-Restore benchmark, the GPU fabric congestion simulator, and the fix to Apache Iceberg Rust. The first two titles are the titles of their own pages; the third says what the fix does. Every item ends with a sentence that says how far the result goes: one laptop with small services and nothing about scale; a simulated fabric with no real hardware measured; the order of two lists only. The limit is part of the item, not a footnote, and is not set in italics or in smaller type. The figures are those of the item's own page (PRD A-35) and no figure is rounded up.
-- **Experience.** Every role, date, place and bullet of the resume, whole. The title of the Aga Khan University role is the one the owner gave in issue #19, `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39). A role is one bold line; its bullets follow as a list. The Aga Khan University entry keeps the resume's two groups, "Model evaluation and investigation" and "Leadership and platform", as italic labels. One item is not in the resume's words: the fifth under "Model evaluation and investigation" opens with the owner's outcome-level sentence on the clinical safety fix and then keeps the resume's clause on the judge-free release gate (PRD decision D-37, AC-57). It reads as one sentence with a semicolon, like the item it replaces, and is no longer than it.
+- **Experience.** Every role, date, place and bullet of the resume the page was built from, whole. The title of the Aga Khan University role is the one the owner gave in issue #19, `Manager, Data Infrastructure, AIOps and Cloud Engineering` (PRD decision D-39). Four titles are those of issue #21: the present role is `Head of Data and Applied AI` (PRD decision D-47), the Cropnuts role is `Data Analytics and Support Engineer`, and in the "Earlier" line the Redbric Consultancy entry is `Assistant Research Officer` and the Ahero entry `Health Information Systems Assistant` (PRD decision D-46). Two more are those of its amendment (PRD decision D-49): the Zealtech Data Solutions role is `Business Intelligence and Analytics Consultant`, with no `(Contract)` after it, and in the "Earlier" line the Kenya National Examinations Council entry is `Data Systems Analyst (Contract)`, with the word in round brackets after the title and before the comma, as in the Zubale role line. They are set exactly as the titles they replace, with no mark that they changed. A role is one bold line; its bullets follow as a list. The Aga Khan University entry keeps the resume's two groups, "Model evaluation and investigation" and "Leadership and platform", as italic labels. One item is not in the resume's words: the fifth under "Model evaluation and investigation" opens with the owner's outcome-level sentence on the clinical safety fix and then keeps the resume's clause on the judge-free release gate (PRD decision D-37, AC-57). It reads as one sentence with a semicolon, like the item it replaces, and is no longer than it.
 - **Stack.** The resume's skills table, less the rows "Writing" (moved to its own section) and the row about research automation (PRD decision D-23).
 - **Writing.** The three parts of the resume's "Writing" row as three list items. The words `iam-amos.io` link to the site's writing page.
-- **Education.** The two degrees with the dissertation title and mark, then the languages line. "Executive and professional education" (six entries) and "Courses and certifications" (seven entries) are each inside a closed `<details>` block, because together they are longer than everything else in the section and matter to fewer readers.
+- **Education.** The two degrees with the dissertation title and mark, then the languages line. The dissertation title is `AI-Driven Workload and Energy Optimization for Exascale Scientific Computing` (PRD decision D-49, AC-62); it follows `Dissertation (77%): ` in plain type, with no quotation marks and no italics, and ends the item with a full stop. "Executive and professional education" (six entries) and "Courses and certifications" (seven entries) are each inside a closed `<details>` block, because together they are longer than everything else in the section and matter to fewer readers.
 
 ### States
 
@@ -254,7 +255,7 @@ Research comes first, as in the resume. The infrastructure work follows it direc
 
 ## What the design deliberately leaves out
 
-- A telephone number, an email address and a contact button. The resume file carries the contact details; the page does not repeat them (PRD decision D-22).
+- A telephone number, an email address and a contact button (PRD decision D-22).
 - Typing that withholds text when animation is not applied. The resting state is the complete header.
 - A typing effect made by clipping or sliding a cover across the text. It depends on the width of the reader's font and can cut letters in half.
 - A looping session or a cursor that blinks for ever: it would breach the five-second limit.

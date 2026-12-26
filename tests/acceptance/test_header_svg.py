@@ -1,4 +1,4 @@
-"""Acceptance tests AC-45 to AC-53: the two header images (docs/spec/01-prd.md)."""
+"""Acceptance tests AC-45 to AC-53 and AC-60: the two header images (docs/spec/01-prd.md)."""
 
 import re
 
@@ -523,3 +523,75 @@ def test_ac53_pace(theme):
     assert 150 <= o1 - k[0][-1] <= 600, f"first command to output: {o1 - k[0][-1]} ms"
     assert 150 <= o2 - k[1][-1] <= 600, f"second command to output: {o2 - k[1][-1]} ms"
     assert 200 <= k[1][0] - o1 <= 800, f"first output to second command: {k[1][0] - o1} ms"
+
+
+# ---------------------------------------------------------------- AC-60
+
+
+def header_line(root, number):
+    """The <text> element of one line of Appendix A, by its number there."""
+    texts = svg_elements(root, "text")
+    assert len(texts) == 20, f"expected 20 <text> elements, found {len(texts)}"
+    return texts[number - 1]
+
+
+def assert_coordinate(elem, name, expected, where):
+    value = elem.get(name)
+    assert value is not None, f"{where}: no {name} on the <{local(elem.tag)}>"
+    found = numbers(value)
+    assert len(found) == 1 and abs(found[0] - expected) <= spec.COORDINATE_TOLERANCE, (
+        f"{where}: {name}={value!r}, expected {expected}"
+    )
+
+
+@theme_param
+def test_ac60_each_line_of_the_block_is_on_its_row(theme):
+    _, root = svg(theme)
+    for number, y in spec.KEY_BLOCK_Y.items():
+        where = f"line {number}"
+        text = header_line(root, number)
+        found = collapse("".join(text.itertext()))
+        assert found == spec.HEADER_LINES[number - 1], f"{where} reads {found!r}"
+        assert_coordinate(text, "y", y, where)
+        for tspan in svg_elements(text, "tspan"):
+            moved = [a for a in ("y", "dy") if a in tspan.attrib]
+            assert not moved, f"{where}: a <tspan> leaves the row with {moved}"
+
+
+@theme_param
+def test_ac60_keyed_lines_hold_a_key_and_a_value(theme):
+    _, root = svg(theme)
+    key_colour = spec.PALETTES[theme]["key"]
+    for number, (key, value) in spec.KEYED_ROWS.items():
+        where = f"line {number}"
+        text = header_line(root, number)
+        assert "x" not in text.attrib, f"{where}: the <text> has x={text.get('x')!r}"
+        tspans = svg_elements(text, "tspan")
+        assert len(tspans) == 2, (
+            f"{where} ({collapse(''.join(text.itertext()))!r}) has {len(tspans)} <tspan>, not 2"
+        )
+        first, second = tspans
+        assert "".join(first.itertext()) == key, f"{where}: the key is {first.text!r}, not {key!r}"
+        assert "".join(second.itertext()) == value, (
+            f"{where}: the value is {second.text!r}, not {value!r}"
+        )
+        assert_coordinate(first, "x", spec.KEY_X0, f"{where}, key")
+        assert_coordinate(second, "x", spec.VALUE_X, f"{where}, value")
+        assert same_colour(first.get("fill", ""), key_colour), (
+            f"{where}: the key is filled {first.get('fill')!r}, not {key_colour}"
+        )
+        assert "fill" not in second.attrib, f"{where}: the value has a fill attribute"
+
+
+@theme_param
+def test_ac60_continuation_lines_stand_in_the_value_column(theme):
+    _, root = svg(theme)
+    for number, value in spec.CONTINUATION_ROWS.items():
+        where = f"line {number}"
+        text = header_line(root, number)
+        found = "".join(text.itertext())
+        assert found == value, f"{where} holds {found!r}, not {value!r}"
+        assert not svg_elements(text, "tspan"), f"{where} has a <tspan>"
+        assert_coordinate(text, "x", spec.VALUE_X, where)
+        for attr in ("class", "fill"):
+            assert attr not in text.attrib, f"{where}: the <text> has a {attr} attribute"

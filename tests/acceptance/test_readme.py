@@ -1,4 +1,5 @@
-"""Acceptance tests AC-30 to AC-43 and AC-57 to AC-59: the profile README (docs/spec/01-prd.md).
+"""Acceptance tests AC-30 to AC-43, AC-57 to AC-59, AC-61 and AC-62: the profile
+README (docs/spec/01-prd.md).
 
 AC-39 is withdrawn (decision D-35) and has no test.
 """
@@ -444,7 +445,7 @@ def text_mismatch(actual, expected):
     )
     return (
         f"first difference at character {first}; "
-        f"the item has {len(actual)} characters, the specification {len(expected)}"
+        f"the page has {len(actual)} characters, the specification {len(expected)}"
     )
 
 
@@ -507,6 +508,44 @@ def test_ac59_summary_states_the_field_and_the_practice_in_its_own_words():
     assert not missing, f"the summary does not say: {missing}"
     repeated = [s for s in spec.MISSION_SENTENCES if s in summary]
     assert not repeated, f"the summary repeats the header's mission: {repeated}"
+
+
+# ---------------------------------------------------------------- AC-61
+
+
+def role_lines():
+    """The seven role lines of the experience section, in order."""
+    roles = [line for line in section(3) if line.startswith("**")]
+    assert len(roles) == 7, f"experience has {len(roles)} lines starting with '**', not 7"
+    return roles
+
+
+def test_ac61_fifth_role_line_is_the_specified_text():
+    problem = text_mismatch(role_lines()[spec.ZEALTECH_ROLE], spec.ZEALTECH_ROLE_LINE)
+    assert problem is None, f"the fifth role line is not the text of AC-61: {problem}"
+
+
+def test_ac61_seventh_role_line_is_the_specified_text_and_ends_the_section():
+    line = role_lines()[spec.EARLIER_ROLE]
+    assert nonempty(section(3))[-1] == line, (
+        "the seventh role line is not the last non-empty line of the experience section"
+    )
+    problem = text_mismatch(line, spec.EARLIER_ROLE_LINE)
+    assert problem is None, f"the seventh role line is not the text of AC-61: {problem}"
+
+
+# ---------------------------------------------------------------- AC-62
+
+
+def test_ac62_first_education_item_is_the_specified_text_and_names_the_dissertation_once():
+    items = [line for line in section(6) if is_item(line)]
+    assert items, "the education section has no list item"
+    count = readme().count(spec.DISSERTATION_WORD)
+    assert count == 1, f"{spec.DISSERTATION_WORD!r} occurs {count} times in README.md, not once"
+    problem = text_mismatch(items[0], spec.MASTERS_ITEM)
+    assert problem is None, (
+        f"the first item of the education section is not the text of AC-62: {problem}"
+    )
 
 
 # ---------------------------------------------------------------- AC-41

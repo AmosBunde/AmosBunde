@@ -1,6 +1,6 @@
 # 06 Implementation plan
 
-Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume. T-52 to T-57 are issue #17 on the branch `outcome-safety-fix` (pull request #18, merged on 2026-12-26). T-58 to T-66 are issue #19 on the branch `19-ai-systems-heading` (pull request #20, against `main`).
+Tasks run in this order. Each lists the criteria of `01-prd.md` it satisfies, the paths it touches and the commit prefix that `ci/check-paths.sh` expects. One issue, one branch, one pull request: T-1 to T-15 were issue #13 on the branch `13-terminal-profile` (pull request #14, merged). T-16 to T-31 were the first direction of issue #15 on the branch `15-profile-upgrade`, which the owner withdrew on 2026-12-23; only T-16 was carried out. T-32 to T-46 are issue #15 as redirected: the README rebuilt from the resume. T-52 to T-57 are issue #17 on the branch `outcome-safety-fix` (pull request #18, merged on 2026-12-26). T-58 to T-66 are issue #19 on the branch `19-ai-systems-heading` (pull request #20, merged on 2026-12-26). T-67 to T-74 are issue #21 on the branch `21-resume-and-titles`.
 
 Criteria named in T-1 to T-31 are AC-1 to AC-27 as they stood when those tasks were written. All of them are withdrawn (`01-prd.md`, "Withdrawn criteria"); the tasks are kept as a record. The sections for T-32 onward use AC-30 to AC-56; AC-39 was withdrawn on 2026-12-23 (PRD decision D-35).
 
@@ -247,7 +247,7 @@ Appended on 2026-12-26. Decisions D-39 to D-43, assumptions A-35 to A-37 and cri
 | T-62 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39, AC-57, AC-58, AC-59 | done on 2026-12-26: 142 acceptance tests pass and all four scripts exit 0 |
 | T-63 | On the GitHub page of the branch, signed out: check that the seven headings show as headings in monospace and none as mathematics; follow the three infrastructure links and confirm that the first two open public repositories and the third opens the merged pull request #3954 of `apache/iceberg-rust`; read the summary and the three items against PRD Appendix G; in the light and in the dark theme, and at a viewport 360 px wide, read the two title lines and the five mission lines against PRD Appendix A and confirm that none runs outside the window. Record the result, with the fourteen targets, in the pull request. | the pull request | none | AC-54, AC-56 | recorded in the pull request: the check of 2026-12-26 is in the description of pull request #20 |
 | T-64 | Confirm the title of the header as delivered by T-60 and T-61, in the same pass: in both images lines 4 and 5 read as PRD Appendix A gives them and stand at x 16, y 98 and y 119; the diff of each image against the branch of issue #17 is the text of seven `<text>` elements and nothing else; the view box is still 400 by 486, and the file still holds 20 keys, 23 carets and one cursor; the alt text in `README.md` equals PRD Appendix B. No separate test or image step remains for the title. | none | none | AC-31, AC-45, AC-47, AC-48, AC-52, AC-53 | done on 2026-12-26: confirmed in both images and in the alt text |
-| T-65 | Open the pull request for issue #19 when the owner asks for it, with the Checks workflow green. The title, the mission and the summary are delivered together by T-61, so `main` never shows the earlier title above the new summary. The owner merges; no one else does. | the pull request | none | none: delivery | pull request #20 is open against `main`; the merge is the owner's |
+| T-65 | Open the pull request for issue #19 when the owner asks for it, with the Checks workflow green. The title, the mission and the summary are delivered together by T-61, so `main` never shows the earlier title above the new summary. The owner merges; no one else does. | the pull request | none | none: delivery | done: pull request #20 was merged into `main` on 2026-12-26 |
 | T-66 | Record the owner's approval of 2026-12-26 and his two decisions (PRD D-43). Specify the title of the header: PRD scope item 9 (d), A-36 (closed), A-37, D-39, D-41, Appendices A, B, E and G; the app flow (F-5, F-11); the TRD (deliverables, Interface 3, Interface 4, performance, content rules); the schema (constraints, text line record, M-13, M-14); the design brief (Surface 1 layout, line budget and colour tables). Replace the summary paragraph of Appendix G with the owner's text and amend D-42, AC-59, the three summary strings of Appendix E and the design brief's note on the summary. Confirm that AC-45, AC-48, AC-50, AC-52, AC-53 and AC-57 keep their pass conditions. Rewrite T-59 to T-65. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. | `docs/spec/` | `[spec]` | none directly: amends AC-59 and the text held by AC-31, AC-35 and AC-47 | done in the commit that adds this row |
 
 T-66 comes first. T-60 to T-64 then run in one pass and in this order: the tests (T-60), which are seen to fail; the two images and the README (T-61); the four scripts (T-62); the confirmation of the title (T-64); and the check on the branch page (T-63). Nothing in them waits on a further decision.
@@ -277,3 +277,78 @@ T-66 comes first. T-60 to T-64 then run in one pass and in this order: the tests
 - The header shows the title the owner decided (D-39, D-43): `AI Systems Engineer` on line 4 and `Evals, ML Infrastructure and Reliability` on line 5.
 - The pull request carries the note for AC-54 and AC-56 on the parts this issue changes.
 - Nothing under `.github/` or `ci/` changes, and no button image changes.
+
+## Tasks for issue #21: the general resume, the location and four job titles
+
+Appended on 2026-12-26. Decisions D-44 to D-48, assumptions A-38 to A-40 and criterion AC-60 are in `01-prd.md`. T-74 was appended on the same day with the owner's decision that the resume file keeps its name; it rewrites T-68, T-69, T-72 and T-73. No task above changes its number. AC-31, AC-34, AC-35 and AC-47 hold new text through Appendices A, B, D and E; AC-32, AC-36 and AC-56 are as on `main`; no other criterion changes.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-67 | Specify the change: read the general resume and the owner's site and record what they give (A-38, A-39); write a new target for the first button into PRD Appendices C, F and G (withdrawn by T-74); write the role on two rows and the location on one into Appendices A, B and G, and the title of the present role, the location and the three earlier titles into Appendices D, E and G; work out the three changed rows of the header and record them (A-40); define AC-60; record D-44 to D-48 and the dated notes on A-20, A-29, A-34, A-37, D-22, D-23, D-27 and D-30. Carry the change into the app flow (F-1, F-6, F-8, F-10, F-12), the TRD (deliverables, Interfaces 2 and 4, dependencies, test, performance and content rules), the schema (entities, role record, header fields, text line record, M-15 to M-17, the last paragraphs of "Migrations") and the design brief (Surface 1 layout, line budget and colour tables; Surface 2 content; Surface 3 content). Correct the account of cached images in the schema. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. | `docs/spec/` | `[spec]` | none directly: defines AC-60 | done in `1dcb259` |
+| T-68 | Amend the constants in `tests/acceptance/_spec.py`: lines 6, 7 and 8 of the header and the alt text (which the existing tests of AC-31 and AC-47 read), the first and the sixth role opening, and five fact strings (the present title, the location and the three earlier titles). The `href` of the first row of the link bar table and the first link target are as on `main`. Add the tests `test_ac60_...` to `tests/acceptance/test_header_svg.py`, parametrised over both header files; they also hold that no `<tspan>` of lines 6 to 13 has `y` or `dy`. No other test is edited: the view box, the count of 20 lines, the keys, the carets and the output groups are as they were. Confirm that the tests of AC-31, AC-34, AC-35, AC-47 and AC-60 fail on the present files for the right reason (the earlier role, location and titles) and that the tests of every unchanged criterion still pass. The tests fetch no link target. | `tests/acceptance/` | `[test]` | AC-31, AC-34, AC-35, AC-47, AC-60 | done in `5db1346` and `d6dfd4b`, the second of which restores the resume target of `main`; before T-69, 11 of the 148 tests failed, all on the new text, and 137 passed |
+| T-69 | In `assets/header-dark.svg` and `assets/header-light.svg` change the three `<text>` elements of lines 6, 7 and 8 to those of `03-trd.md`, Interface 4: the role row with its new value at y 149, then `Inkomoko` at x 116.8, y 170, then the location row at y 191. Change nothing else in either file, so that the two still differ only in colour and each is 7,638 bytes. Then change `README.md` to the text of PRD Appendix G: the role and the location in the header's alt text, the title in the first role line, the title in the sixth role line and the two titles in the "Earlier" line. Change no other byte: the link bar block stays as it is, and the file is 14,345 bytes. Confirm with a comparison against the appendix that no character differs. | `README.md`, `assets/header-dark.svg`, `assets/header-light.svg` | `[impl]` | AC-31, AC-34, AC-35, AC-47, AC-60; keeps AC-30, AC-32, AC-33, AC-36 to AC-46, AC-48 to AC-53 and AC-57 to AC-59 | done in `827dc71` |
+| T-70 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39, AC-57 to AC-60 | done on `827dc71`: all four exit 0, and the 148 acceptance tests pass |
+| T-71 | On the GitHub page of the branch, signed out, in the light and in the dark theme and at a viewport 360 px wide: read lines 6, 7 and 8 of the header against PRD Appendix A and confirm that the organisation stands under the title in the value column, that the location follows on the next row, that no row is empty and that no line runs outside the window; read the first role line, the sixth role line and the "Earlier" line against PRD Appendix G; follow the first button and confirm that its target loads. Record the result in the pull request. If the earlier picture is shown from GitHub's image cache, open the image file of the branch itself. | the pull request | none | AC-54, AC-56 | done on 2026-12-26; the result is recorded in the description of pull request #22 |
+| T-72 | Once pull request #4 of `AmosBunde/resume` is merged, follow the first button again, signed out, and confirm that the unchanged address now shows the general resume. Note the result in the pull request of this issue, or on the issue if the pull request is already merged. This is a record of what the button opens; it changes no file here and nothing waits on it. | the pull request or issue #21 | none | none: a record for D-44 | done on 2026-12-26: pull requests #4 and #6 of `AmosBunde/resume` are merged, the unchanged address answers 200 signed out and its file is the general resume; the description of pull request #22 names both |
+| T-73 | Open the pull request for issue #21 when the owner asks for it, with the Checks workflow green. It does not wait on `AmosBunde/resume`: the target of the first button is the one already on `main` and is never broken (D-44). The owner merges; no one else does. | the pull request | none | none: delivery | pull request #22 is open; the merge is the owner's |
+| T-74 | Record the owner's decision of 2026-12-26 that the resume keeps its file name and that its content is the general resume (PRD D-44): restore the target of `main` in PRD Appendices C, F and G and in `03-trd.md`, Interface 2; restore AC-56; rewrite scope item 10 (a), A-38, D-44 and D-48 and the notes on A-20, A-37, D-22, D-23 and D-30; note in AC-60 that no `<tspan>` carries `y` or `dy`; correct the size of `README.md` to 14,345 bytes; carry the decision into the app flow (F-6, F-8, F-12), the TRD (deliverables, dependencies, test and performance requirements), the schema (resume entity, M-15, M-16, "Migrations") and the design brief (Surface 2 content); rewrite T-68, T-69, T-72 and T-73, the coverage table and the "done when" list. Confirm in a copy outside the repository that the text of PRD Appendix G as `README.md`, with the three header rows of `03-trd.md`, passes all 148 acceptance tests. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. | `docs/spec/` | `[spec]` | none directly: keeps AC-32, AC-36 and AC-56 as on `main` | done in the commit that adds this row |
+
+T-67 and T-74 come first. T-68 to T-71 then run in this order: the tests, which are seen to fail; the two images and the README; the four scripts; the check on the branch page. T-72 follows the merge in the other repository, whenever that is, and T-73 does not wait on it.
+
+## Coverage for issue #21
+
+| Criterion | Tasks |
+|---|---|
+| AC-31 | T-67, T-68, T-69 |
+| AC-34 | T-67, T-68, T-69 |
+| AC-35 | T-67, T-68, T-69 |
+| AC-47 | T-67, T-68, T-69 |
+| AC-32, AC-36 (as on `main`; the resume target is unchanged) | T-74, T-70 |
+| AC-45, AC-48 to AC-53 (pass conditions unchanged; confirmed for the changed rows) | T-70 |
+| AC-54 | T-71 |
+| AC-56 (as on `main`) | T-74, T-71 |
+| AC-60 | T-67, T-74, T-68, T-69 |
+
+## Done when, for issue #21
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- `README.md` equals the text of PRD Appendix G, and its diff against `main` is the role and the location in the header's alt text and four job titles. The link bar block is the same as on `main`.
+- The two header images differ from those on `main` in the three `<text>` elements of lines 6, 7 and 8 only; each still has 20 lines and the view box 400 by 486.
+- The first button opens the address it has on `main`, and that address loads. That it shows the general resume once pull request #4 of `AmosBunde/resume` is merged is noted afterwards (T-72) and does not hold up this change.
+- The clinical safety item still equals the text of AC-57.
+- The pull request carries the note for AC-54 and AC-56 on the parts this issue changes.
+- Nothing under `.github/` or `ci/` changes, and no button image changes.
+
+## Tasks for the amendment to issue #21: the dissertation title and two contract marks
+
+Appended on 2026-12-26. Decision D-49 and criteria AC-61 and AC-62 are in `01-prd.md`. No task above changes its number or its status. AC-34 and AC-35 hold new text through Appendices D and E; no other criterion changes. T-73 stands: the pull request is open, and these tasks are done on its branch before the owner merges.
+
+| # | Task | Paths | Prefix | Satisfies | Status |
+|---|---|---|---|---|---|
+| T-75 | Specify the amendment: record D-49 and the dated notes on A-39, D-46 and D-48; add scope item 10 (e); define AC-61 and AC-62; write the three lines into PRD Appendices D, E and G; carry the change into the app flow (F-12), the TRD (deliverables, test, performance and content rules), the schema (M-18, M-19) and the design brief (Surface 3 content). Search `README.md`, `assets/` and `docs/` for any other statement of the three facts. Run `ci/check-spec.sh` and `ci/check-paths.sh origin/main`. | `docs/spec/` | `[spec]` | none directly: defines AC-61 and AC-62 | done in the commit that adds this row; the search found the three facts in the three lines only |
+| T-76 | In `tests/acceptance/_spec.py` amend the fifth entry of `ROLE_OPENINGS` and the three entries of `FACTS` that carry the Zealtech title, the Examinations Council entry and the dissertation string, to PRD Appendices D and E; `FACTS` keeps 121 entries. Add constants for the two lines of AC-61 and the line of AC-62, and add the tests `test_ac61_...` and `test_ac62_...` to `tests/acceptance/test_readme.py`. No other constant or test is edited. Confirm that the tests of AC-34, AC-35, AC-61 and AC-62 fail on the present `README.md` for the right reason (the earlier wording of the three lines) and that every other test passes. | `tests/acceptance/` | `[test]` | AC-34, AC-35, AC-61, AC-62 | done in `9f900d4`: on the earlier `README.md` five tests fail, those of AC-34 and AC-35, two of AC-61 and one of AC-62, and the other 146 pass |
+| T-77 | Change three lines of `README.md` to the text of PRD Appendix G: the fifth role line loses ` (Contract)`; the second entry of the "Earlier" line gains it; the dissertation title is replaced, with `Dissertation (77%): ` and the full stop kept. Change no other byte: the file is 14,314 bytes. Confirm with a comparison against the appendix that no character differs. No image changes. | `README.md` | `[impl]` | AC-34, AC-35, AC-61, AC-62; keeps every other automated criterion | done in `3f29ecb`: three lines change and the file is 14,314 bytes |
+| T-78 | Run `ci/test-acceptance.sh`, `ci/test.sh`, `ci/check-spec.sh` and `ci/check-paths.sh origin/main`; all exit 0. | none | none | AC-30 to AC-53 other than AC-39, AC-57 to AC-62 | done on `3f29ecb`: all four exit 0, and the 151 acceptance tests pass |
+| T-79 | On the GitHub page of the branch, signed out, read the fifth role line, the "Earlier" line and the first item of the education section against PRD Appendix G, and note the result in pull request #22. | the pull request | none | AC-54 | done on 2026-12-26; the note is in the description of pull request #22 |
+
+T-75 comes first. T-76 to T-79 then run in this order: the tests, which are seen to fail; the README; the four scripts; the reading on the branch page.
+
+## Coverage for the amendment to issue #21
+
+| Criterion | Tasks |
+|---|---|
+| AC-34 | T-75, T-76, T-77 |
+| AC-35 | T-75, T-76, T-77 |
+| AC-61 | T-75, T-76, T-77 |
+| AC-62 | T-75, T-76, T-77 |
+| AC-30 to AC-33, AC-36 to AC-53 other than AC-39, AC-57 to AC-60 (pass conditions unchanged) | T-78 |
+| AC-54 | T-79 |
+
+## Done when, for the amendment to issue #21
+
+- `ci/check-spec.sh`, `ci/check-paths.sh origin/main`, `ci/test.sh` and `ci/test-acceptance.sh` all exit 0 on the branch.
+- `README.md` equals the text of PRD Appendix G, and its diff against the commit `827dc71` is the three lines of D-49 and nothing else.
+- No file under `assets/` differs from the commit `827dc71`.
+- The clinical safety item still equals the text of AC-57.
+- The pull request carries the note of T-79.
+- Nothing under `.github/` or `ci/` changes.
