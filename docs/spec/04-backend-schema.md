@@ -51,6 +51,7 @@ Constraints on the whole file:
 | Recorded facts | all 101 of PRD Appendix E; no number outside them | AC-35 |
 | Allowed HTML tags | `p`, `picture`, `source`, `img`, `a`, `details`, `summary`, `b` | AC-42 |
 | Excluded | private repository names, email addresses, telephone numbers, the strings of AC-40 | AC-37, AC-38, AC-40 |
+| Clinical safety item | the fifth list item after the second role line; exactly the text given in AC-57; the only item that contains `judge-free release gate` | AC-57 |
 | Final byte | one LF | `03-trd.md`, Interface 3 |
 
 ### Study record
@@ -177,7 +178,9 @@ M-1 to M-4 were carried out by issue #13 in pull request #14 and are on `main`. 
 | M-5 | Replace the acceptance tests with tests for AC-30 to AC-53; delete the fixture and its folder | `git revert` of the commit |
 | M-6 | Add `assets/header-dark.svg` and `assets/header-light.svg` | deleting the two files |
 | M-7 | Add the eight `assets/btn-*.svg` files | deleting the eight files |
-| M-8 | Replace `README.md` with the text of PRD Appendix G | `git revert` of the commit; the earlier README remains in history at commit `29e5843` |
+| M-8 | Replace `README.md` with the text of PRD Appendix G | `git revert` of the commit |
 | M-9 | Delete `assets/terminal-dark.svg` and `assets/terminal-light.svg` | `git revert` of the commit |
+| M-10 | Issue #17: add the tests of AC-57 | `git revert` of the commit |
+| M-11 | Issue #17: replace the one list item of `README.md` named in AC-57 with its text in PRD Appendix G | `git revert` of the commit; the earlier wording of that item is not reproduced here |
 
-M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).
+M-10 comes before M-11, and neither touches an image. M-6 and M-7 come before M-8, and M-9 after it, so that the README never points to a missing image on the branch. No data is converted and no visitor-side state exists, so there is no rollout or backfill step: the change takes effect when the pull request is merged to `main`. A browser or proxy that has cached an old image cannot show it in a new slot, because every new image has a new file name (assumption A-29).

@@ -4,6 +4,8 @@ Issue: #15, "Rebuild the profile as a terminal page built from the resume". Bran
 
 History. Issue #13 (pull request #14, merged) gave the README a terminal-window header and command-style headings. An earlier specification for #15, commit `d79fac6` on this branch, kept the research narrative of that README and restyled it (typed header, command bar, collapsed sections). The owner rejected that direction on 2026-12-23 ("not what I want") and asked for the resume to be mapped onto a terminal-style personal page. This document replaces the content of `d79fac6` in full. Nothing from `d79fac6` was implemented.
 
+Issue #17, "Describe the clinical safety fix by its outcome", branch `outcome-safety-fix`, changes one list item of the README on 2026-12-24. Its parts of this document are scope item 8, the note on the first non-goal, assumptions A-33 and A-34, decisions D-37 and D-38, criterion AC-57 and one line of Appendix G. Nothing else in this document changes.
+
 ## Problem
 
 The profile README of `AmosBunde/AmosBunde` is the first page a visitor to the owner's GitHub account sees. As merged in #14 it reads as one research essay: a figure, an analysis of error against distance, predictions that failed, open questions, a learning log. It does not say what the owner does, where he has worked, or what he has studied until far down the page, and its content differs from the resume he sends with applications.
@@ -29,10 +31,11 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 5. The content of the present README that is not in the resume is removed, and the two header images of #13 are deleted (decision D-24).
 6. The phone number and the email address of the resume are not on the page (decision D-22). The two resume passages named in decision D-23 are not on the page.
 7. Acceptance tests in Python under `tests/acceptance/`, run by `ci/test-acceptance.sh`, written to the criteria below. The tests of #13 are superseded.
+8. Issue #17: the fifth item under "Model evaluation and investigation" in the Aga Khan University entry describes the clinical safety fix by its outcome, in place of the earlier wording of that item (decision D-37). The second half of the item, on the judge-free release gate, stays. Every other fact, link, heading and image of the page stays as it is.
 
 ## Non-goals
 
-- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim.
+- No fact, number, name, date or claim that is not in the resume. No rewording that strengthens a claim. The one exception is the wording the owner gave in issue #17 (decision D-37).
 - No badges, counters, statistics cards, activity widgets or visitor counts.
 - No image, font, script or style sheet loaded from outside this repository. No third-party image service.
 - No scheduled workflow, and no change to any file under `.github/` or `ci/`.
@@ -58,13 +61,15 @@ The owner wants the page to be his resume, presented as a shell session: who he 
 - A-30. GitHub does not turn `#3930` into a link in a README file, so the text "issue #3930" adds no link target.
 - A-31. In the resume the row label "Experiments on AI systems" and several role lines are set in two columns or on two lines. The README writes each as one run of text, with the words of the resume and no others (decision D-32).
 - A-32. **Open finding, pending the owner's confirmation.** On 2026-12-23 the LinkedIn address of A-22, `https://www.linkedin.com/in/amos-bunde`, showed "Profile Not Found" to a visitor who was not signed in to LinkedIn (recorded in pull request #16 under AC-56). The same address is printed in the resume and used on `iam-amos.io`. It is not known whether the profile's public visibility is off or the address has changed; that is for the owner to confirm (plan task T-51). Until he does, the address stays as it is in Appendices C, F and G, and no criterion changes.
+- A-33. On 2026-12-24 the two header images, the eight button images and every `alt` attribute of `README.md` were read against the earlier wording of that item. None of them carries any part of it. In `README.md` on `main` before issue #17 that wording is in one place only, the list item that issue #17 replaces, so that item is the only text of the page that changes. The earlier wording is not reproduced here.
+- A-34. The resume of assumption A-20, as read on 2026-12-23, words this item in its own way, and the first button of the link bar opens that file. The file was not read again on 2026-12-24. It is in another repository and is not changed by this issue (non-goal "No change to the resume").
 
 ## Decisions
 
 All dated 2026-12-23. D-20 is the owner's. The others are choices made inside his direction and are open to his correction; those marked "to confirm" change what a visitor reads and needed his answer before merge; his approval of 2026-12-23 (D-35) is that answer.
 
 - D-20. **Direction (owner).** The README is rebuilt from the resume as a terminal-style page. The research-narrative direction of commit `d79fac6` is withdrawn: its typed three-command header, its command bar of `[ studies ]`, `[ writing ]`, `[ contact ]`, `[ cv ]`, its first-screen block and its ten collapsed sections are not built. Its decisions D-1 to D-13 and assumptions A-1 to A-19 no longer apply; the ones that still hold are restated here under new numbers.
-- D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
+- D-21. **One source.** Every number, name, date and claim on the page is in the resume of assumption A-20, with the one exception of decision D-37. Appendix E records the exact strings, and criterion AC-35 holds the page to them.
 - D-22. **Contact details left out.** The resume's phone number and email address are not on the page, in any image or in any alt text. The criterion that checks this (AC-38) uses patterns, so that neither value is written in this repository. The page links to the resume file, which does carry both; that is the owner's published file and is his to change.
 - D-23. **House rule on tooling (confirmed, D-35).** The profile does not describe the tools used to produce the work. The tooling lines of the resume are therefore left out of the README text in Appendix G: the last sentence of the resume Summary and the skills row about research automation are left out. No criterion and no list in this repository checks for them (D-35). Kept, because they are subjects of study or course titles and not tooling: "Anthropic's public persuasion dataset", the word "agents" where the studies are about them, and the course "Stanford University, Agentic AI". The linked resume file still carries the two passages.
 - D-24. **Removed content (confirmed, D-35).** These parts of the present README are not in the resume and are removed: the section `$ cat held-out-distance.md` with the distance figure, its caption and its four paragraphs; the studies table and its "Built with" column; `$ cat predictions-i-got-wrong.md`; `$ cat open-questions.md`; the eight-row skills table; the blocks "Production systems I have led", "Open source", "Writing" and "Learning log"; the line on work in progress; `$ cat how-i-work.md`. Deleted files: `assets/terminal-dark.svg` and `assets/terminal-light.svg`. Kept but no longer linked from the README: the folder `analysis/held-out-distance/` with its two figures, which holds code and data and is not an asset of the page.
@@ -80,6 +85,8 @@ All dated 2026-12-23. D-20 is the owner's. The others are choices made inside hi
 - D-34. **Not changed, for the owner's attention.** The resume gives "Aug 2026 – Present" for Inkomoko and "Sep 2022 – Oct 2026" for Aga Khan University, which overlap by three months. The page prints both as the resume has them.
 - D-35. **Approval (owner).** The owner approved the specification on 2026-12-23, with one change: criterion AC-39 is withdrawn and Appendix H is deleted, so that the repository holds no list of strings to keep off the page. The number AC-39 and the letter H are not reused. D-23 stands: the two passages stay out of the README text in Appendix G, and AC-30, which holds `README.md` to that text, is what keeps them out. The approval also answers the three decisions that were marked "to confirm" (D-23, D-24, D-31).
 - D-36. **Merge (owner).** Pull request #16 will be squash-merged, so `main` receives the whole change as one commit and the commits of the branch are not carried into its history.
+- D-37. **The clinical safety fix is described by its outcome (owner, issue #17, 2026-12-24).** The page says that a clinical AI safety defect was identified and resolved, that release controls were strengthened and that residual risk was escalated through clinical governance. It states the outcome and nothing of the earlier wording of that item. The first half of the list item, up to the semicolon, is the owner's wording from issue #17 and replaces the resume's wording; this is the one place where the page does not use the words of the resume (D-21, D-32). The second half, "built a judge-free release gate that caught a silent failure missed across four releases", is unchanged. The item keeps its place as the fifth under "Model evaluation and investigation", so the counts of AC-34 do not change. It holds no number, so the second part of AC-35 is not affected, and Appendix E keeps its 101 strings, none of which comes from the replaced words.
+- D-38. **How the change is held.** AC-57 holds the item to its exact text, and requires that it is the only item naming the judge-free release gate, so the earlier wording of that item cannot return beside it. The alt text of the header is already held word for word by AC-31, the 20 lines of the header images by AC-47 and the button labels by AC-44; none of them carries the earlier wording (A-33) and none is edited. The specification, the tests and the plan do not quote the earlier wording or list words from it; they refer to it only as "the earlier wording of that item". This follows the owner's choice in D-35 that the repository holds no list of strings to keep off the page.
 
 ## Acceptance criteria
 
@@ -109,6 +116,7 @@ Each criterion names how it is tested. "Automated" means a Python test under `te
 - **AC-38. No contact details.** `README.md`, and the text content (`<title>`, `<text>` and `<tspan>`) of each of the ten images, contain: no match of the email pattern `[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}`; no match of the telephone pattern `\+?\d[\d ]{8,}\d`; and neither `mailto:` nor `tel:`. *Test: automated; the patterns are applied to the whole README and to the text nodes of each image.*
 - **AC-39. Withdrawn.** Withdrawn on 2026-12-23 at the owner's direction (decision D-35). It has no test and no successor, and its number is not reused.
 - **AC-40. Earlier content removed.** None of these strings occurs in `README.md`: `held-out-distance`, `distance-dark`, `distance-light`, `analysis/`, `predictions-i-got-wrong`, `open-questions`, `how-i-work`, `technical-skills`, `./background`, `./studies`, `Learning log`, `Built with`, `crop-map`, `Novel-View`, `Tensor-Workload`, `Procedural-Multimodal`, `UdaciMed`, `Agent-Arena`, `terminal-`, `banner-`. *Test: automated.*
+- **AC-57. The clinical safety fix is described by its outcome.** Added for issue #17 (decision D-37); placed here with the other content criteria. In the section `$ cat experience.log`, exactly one list item contains the string `judge-free release gate`. That item is the fifth of the seven that follow the second role line, and is, character for character: `- Identified and resolved a critical clinical AI safety defect, strengthened release controls and escalated residual risk through clinical governance; built a judge-free release gate that caught a silent failure missed across four releases.` *Test: automated; count the items that contain the string, then string equality on the fifth item after the second role line.*
 - **AC-41. Images.** `README.md` contains exactly five `<picture>` elements (the header and the four buttons) and no Markdown image syntax. Every `src` and `srcset` value is a relative path that starts with `assets/`, contains no `:`, and names a file that exists. Every `<img>` has a non-empty `alt`. *Test: automated.*
 - **AC-42. HTML allowed.** The only HTML tags in `README.md` are `p`, `picture`, `source`, `img`, `a`, `details`, `summary` and `b`. No tag has a `style` attribute or an attribute whose name begins with `on`. *Test: automated; tokenise tags.*
 - **AC-43. Files.** The folder `assets/` holds exactly the ten images and nothing else; in particular `assets/terminal-dark.svg`, `assets/terminal-light.svg`, `assets/banner-dark.svg` and `assets/banner-light.svg` do not exist. No file exists under `tests/acceptance/fixtures/`. *Test: automated.*
@@ -182,7 +190,7 @@ AC-1 to AC-27 are withdrawn (decision D-33). AC-28 and AC-29 were never used.
 | AC-26 | Collapsed sections | AC-34 |
 | AC-27 | Buttons and sections work | AC-56 |
 
-New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
+New with no predecessor: AC-38 (no contact details), AC-40 (earlier content removed), AC-57 (the clinical safety fix described by its outcome, issue #17). AC-39 was defined and withdrawn on 2026-12-23 (decision D-35).
 
 ## Appendix A: the 20 text lines of the header
 
@@ -385,7 +393,7 @@ https://iam-amos.io/writing/
 
 ## Appendix G: the text of `README.md`
 
-The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 still pass.
+The file as delivered, complete, from its first byte to its final newline. UTF-8, LF line endings. The automated criteria hold its structure, facts, links and exclusions; they do not pin every word, so the owner can later reword a sentence without a specification change as long as AC-30 to AC-43 and AC-57 still pass. The one item that AC-57 holds word for word is the exception.
 
 `````markdown
 <p align="center">
@@ -431,7 +439,7 @@ Empirical researcher with a statistics background and 12 years building producti
 - Reading 37 transcripts showed the accuracy metric was paying the model to guess, so a safer retrieval fix scored as a regression; this led to GC-Accuracy.
 - Found that abbreviation expansion left parentheses attached to tokens: recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer.
 - Built a stage-attribution harness over 165 queries in 4 arms that assigns each loss to the retrievers, the fusion or the reranker; after a label audit, 7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers).
-- Traced unit-less dosing tables to a duplicated Python function that turned a blocking safety check into a warning, and designed a deterministic kill switch; built a judge-free release gate that caught a silent failure missed across four releases.
+- Identified and resolved a critical clinical AI safety defect, strengthened release controls and escalated residual risk through clinical governance; built a judge-free release gate that caught a silent failure missed across four releases.
 
 *Leadership and platform*
 

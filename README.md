@@ -41,7 +41,7 @@ Empirical researcher with a statistics background and 12 years building producti
 - Reading 37 transcripts showed the accuracy metric was paying the model to guess, so a safer retrieval fix scored as a regression; this led to GC-Accuracy.
 - Found that abbreviation expansion left parentheses attached to tokens: recall@10 rose from 0.508 to 0.758 with the string fixed and to 0.824 with a normalised tokenizer.
 - Built a stage-attribution harness over 165 queries in 4 arms that assigns each loss to the retrievers, the fusion or the reranker; after a label audit, 7 production losses remained (3 at rerank, 2 at fusion, 2 at the retrievers).
-- Traced unit-less dosing tables to a duplicated Python function that turned a blocking safety check into a warning, and designed a deterministic kill switch; built a judge-free release gate that caught a silent failure missed across four releases.
+- Identified and resolved a critical clinical AI safety defect, strengthened release controls and escalated residual risk through clinical governance; built a judge-free release gate that caught a silent failure missed across four releases.
 
 *Leadership and platform*
 

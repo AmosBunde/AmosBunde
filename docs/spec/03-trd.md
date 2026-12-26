@@ -34,6 +34,16 @@ On the branch `15-profile-upgrade`:
 
 No other path changes. Nothing is added or changed under `.github/` or `ci/`. No workflow is scheduled. No `pyproject.toml` is added at the repository root: `ci/test-acceptance.sh` then runs `uv run --with pytest pytest -q tests/acceptance`, and `ci/test.sh` reports that there is nothing to test. The folder `analysis/held-out-distance/` is not touched.
 
+On the branch `outcome-safety-fix`, for issue #17 (added on 2026-12-24):
+
+| Path | Action | Commit prefix |
+|---|---|---|
+| `docs/spec/*.md` | edit: PRD scope item 8, A-33, A-34, D-37, D-38, AC-57 and Appendix G; the matching notes in the other five documents | `[spec]` |
+| `tests/acceptance/test_readme.py`, `tests/acceptance/_spec.py` | add the tests and the constants of AC-57 (the item text only); no existing test or constant changes | `[test]` |
+| `README.md` | replace the one list item named in AC-57 with its text in PRD Appendix G; no other byte changes | `[impl]` |
+
+No other path changes. The ten images are not edited.
+
 ## Interface 1: the README header block
 
 The file begins with this block, followed by one empty line. `ALT` stands for the text of PRD Appendix B.
@@ -342,6 +352,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - Tests do not call `git`, do not use the network, do not read the resume and read no fixture.
 - AC-30 to AC-53, other than the withdrawn AC-39, each have at least one automated test. AC-45 to AC-51 and AC-53 are parametrised over both header files, and AC-44 over the eight button files. AC-37 is parametrised over the README and the ten images.
 - Constants are copied from the PRD's appendices and from the palette of the design brief into the test modules: the 20 header lines, the alt text, the link bar table, the six headings, the seven role openings, the 101 fact strings and the eleven link targets. The tests hold no telephone number and no email address: AC-38 is tested with its two patterns only.
+- AC-57 has automated tests named `test_ac57_...`: one that exactly one list item of the experience section contains `judge-free release gate`, and one that the fifth item after the second role line equals the item text of AC-57. The only constant is that item text. The tests hold no part of the earlier wording of that item and no list of words taken from it.
 - The schedule tables of this document are a reference for the implementation; the tests check the rules of AC-53, not the individual times.
 - Before implementation the new tests fail for the right reason (missing files, old header block, old headings), not on import or collection.
 - AC-54, AC-55 and AC-56 are manual and are recorded in pull request #16.
@@ -363,6 +374,7 @@ No runtime dependency exists: the delivered product is eleven static files. The 
 - No tracking pixel, counter, badge service, analytics or third-party image service in the README (AC-41, AC-42).
 - No link or text that identifies either private repository (AC-37).
 - No telephone number and no email address in the README, in any alt text or in any image (AC-38). The specification and the tests do not write those values either; they use patterns.
+- The page states the outcome of the clinical safety fix only (PRD decision D-37). The README item is held word for word by AC-57, the header alt text by AC-31, the header lines by AC-47 and the button labels by AC-44. The earlier wording of that item is not quoted in the specification, in the tests or in any commit message or pull request text.
 - No workflow is added, scheduled or given new permissions.
 - The files contain no mention of how they were produced: no generator comment, editor metadata or tool signature in the SVG source, and none in commit messages or in the pull request.
 
@@ -388,7 +400,7 @@ Target: WCAG 2.2 level AA for the parts the owner controls.
 
 ## Content and style rules
 
-- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32).
+- The wording is the resume's. Where the page shortens it, it removes words and adds none (decisions D-27, D-32). The one exception is the first half of the list item on the clinical safety fix, which is the owner's wording from issue #17 (decision D-37).
 - Spellings are as in the resume, including American spellings inside titles.
 - No hype and no claim beyond the resume.
 - Commit subjects are imperative sentences with the node prefix. No trailer and no footer on commits or on the pull request.

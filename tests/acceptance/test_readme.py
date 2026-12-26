@@ -1,4 +1,4 @@
-"""Acceptance tests AC-30 to AC-43: the profile README (docs/spec/01-prd.md).
+"""Acceptance tests AC-30 to AC-43 and AC-57: the profile README (docs/spec/01-prd.md).
 
 AC-39 is withdrawn (decision D-35) and has no test.
 """
@@ -403,6 +403,60 @@ def test_ac40_earlier_content_removed():
     text = readme()
     found = [s for s in spec.REMOVED_STRINGS if s in text]
     assert not found, f"README.md still contains: {found}"
+
+
+# ---------------------------------------------------------------- AC-57
+
+
+def experience_items_by_role():
+    """The list items of the experience section, grouped under their role lines."""
+    lines = nonempty(section(2))
+    roles = [i for i, line in enumerate(lines) if line.startswith("**")]
+    bounds = roles + [len(lines)]
+    return [
+        [line for line in lines[bounds[r] + 1: bounds[r + 1]] if is_item(line)]
+        for r in range(len(roles))
+    ]
+
+
+def text_mismatch(actual, expected):
+    """Where two strings first differ, described by position and length only,
+    so that a failure does not print the page's wording."""
+    if actual == expected:
+        return None
+    first = next(
+        (i for i, (a, b) in enumerate(zip(actual, expected)) if a != b),
+        min(len(actual), len(expected)),
+    )
+    return (
+        f"first difference at character {first}; "
+        f"the item has {len(actual)} characters, the specification {len(expected)}"
+    )
+
+
+def test_ac57_only_the_specified_item_names_the_release_gate():
+    items = [line for line in nonempty(section(2)) if is_item(line)]
+    holding = [line for line in items if spec.GATE_STRING in line]
+    assert len(holding) == 1, (
+        f"{len(holding)} items of the experience section contain "
+        f"{spec.GATE_STRING!r}, not exactly 1"
+    )
+    problem = text_mismatch(holding[0], spec.SAFETY_FIX_ITEM)
+    assert problem is None, (
+        f"the item that contains {spec.GATE_STRING!r} is not the text of "
+        f"Appendix G: {problem}"
+    )
+
+
+def test_ac57_fifth_item_after_second_role_is_the_specified_text():
+    groups = experience_items_by_role()
+    assert len(groups) > spec.SAFETY_FIX_ROLE, "the experience section has no second role line"
+    group = groups[spec.SAFETY_FIX_ROLE]
+    assert len(group) == 7, f"the second role line is followed by {len(group)} items, not 7"
+    problem = text_mismatch(group[spec.SAFETY_FIX_POSITION], spec.SAFETY_FIX_ITEM)
+    assert problem is None, (
+        f"the fifth item after the second role line is not the text of Appendix G: {problem}"
+    )
 
 
 # ---------------------------------------------------------------- AC-41

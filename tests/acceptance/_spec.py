@@ -1,5 +1,5 @@
-"""Values copied from docs/spec/01-prd.md (appendices A to F, criteria AC-34,
-AC-37 and AC-40) and docs/spec/05-design-brief.md (section "Palette").
+"""Values copied from docs/spec/01-prd.md (appendices A to G, criteria AC-34,
+AC-37, AC-40 and AC-57) and docs/spec/05-design-brief.md (section "Palette").
 
 They pin what the product must contain. A change here is a specification change.
 The phone number and email address of the resume are deliberately not here:
@@ -201,6 +201,18 @@ STACK_FIRST_CELLS = [
     "**Neuroscience and modelling**",
     "**Computing**",
 ]
+
+# AC-57 and Appendix G: the one experience item held word for word, and the
+# string that only it may contain. It is the fifth item after the second role line.
+GATE_STRING = "judge-free release gate"
+SAFETY_FIX_ITEM = (
+    "- Identified and resolved a critical clinical AI safety defect, "
+    "strengthened release controls and escalated residual risk through "
+    "clinical governance; built a judge-free release gate that caught a "
+    "silent failure missed across four releases."
+)
+SAFETY_FIX_ROLE = 1  # zero-based: the second role line
+SAFETY_FIX_POSITION = 4  # zero-based: the fifth item after that line
 
 # AC-34: the education section.
 LANGUAGES_LINE = "Languages: English (fluent), Swahili (native)."
